@@ -21,5 +21,5 @@ A personal, all-in-one app for learning data analysis from zero to job-ready: Ex
 ## Notes
 
 - AI features use Claude on claude.ai. Here, add a free Gemini or Groq key in Setup. The key stays in your browser.
-- Progress is saved in your browser. Use Setup > Download backup to move it.
+- Progress is saved in your browser. Turn on Setup > Automatic backup (Chrome or Edge) to keep a copy in a file you choose, e.g. in OneDrive.
 - The sample dataset is made up for practice.

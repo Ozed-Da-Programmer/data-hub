@@ -117,6 +117,7 @@ span.ok{display:inline-block;animation:pop .35s ease-out}
 <div class="card"><div class="big" id="sMoney">$0</div><div class="muted">earned this month (goal $500)</div><div class="meter"><i id="moneyBar" style="width:0%"></i></div></div>
 </div>
 </div>
+<p class="note hide" id="abNote">Automatic backup is paused until you allow it again. <button class="btn sky" id="abNoteBtn" type="button" style="min-height:36px;margin-left:8px">Resume backup</button></p>
 <div class="grid" style="margin-bottom:14px">
 <div class="card"><h3>Today’s missions</h3><p class="muted">Finish all four to keep your streak strong.</p><div id="missions"></div></div>
 <div class="card"><h3>Focus timer</h3><p class="muted">Can’t start? Commit to just one 25-minute block. Starting is the hard part.</p>
@@ -295,6 +296,11 @@ span.ok{display:inline-block;animation:pop .35s ease-out}
 <div class="row" style="margin-top:10px"><button class="btn" id="aiSave" type="button">Save and test</button><button class="btn ghost" id="aiDel" type="button">Remove key</button></div>
 <div class="out" id="aiOut"></div>
 <p class="note">Your key is saved only in this browser on this laptop. It is never put in your backup file or sent anywhere except to the AI provider. Don’t paste it on any other website.</p></div>
+<div class="card" id="abCard"><h3>Automatic backup</h3>
+<p>Pick a file once, in your OneDrive Documents folder. After that, the app saves your progress into it automatically after every change, and OneDrive uploads it to the cloud. If your laptop or browser is ever wiped, press “Restore” to get everything back.</p>
+<p class="muted" id="abState"></p>
+<div class="row"><button class="btn" id="abOn" type="button">Turn on automatic backup</button><button class="btn sky hide" id="abResume" type="button">Resume automatic backup</button><button class="btn ghost hide" id="abRestore" type="button">Restore from it</button><button class="btn ghost hide" id="abOff" type="button">Turn off</button></div>
+<div class="out" id="abOut"></div></div>
 <div class="card"><h3>Backup your progress</h3>
 <p>Progress (lessons, XP, notes, flashcards, trackers) is saved in this browser. Download a backup now and then, and load it on another laptop, phone or browser.</p>
 <div class="row"><button class="btn sky" id="bkDl" type="button">Download backup</button><label class="btn ghost" for="bkIn">Load a backup</label><input type="file" id="bkIn" accept=".json,application/json" class="sr"></div>
@@ -578,7 +584,7 @@ const BLANK=()=>({lessons:{},chal:{},proj:{},days:[],xp:0,apps:[],focus:{},quiz:
 let S=BLANK();let E=[];
 try{const l=JSON.parse(localStorage.getItem('dh-state')||'null');if(l)S=Object.assign(S,l);E=JSON.parse(localStorage.getItem('dh-earn')||'[]')}catch(e){}
 let dbDoc=null,earnCol=null,writing=Promise.resolve(),saveT=0;
-const saveLocal=()=>{try{localStorage.setItem('dh-state',JSON.stringify(S));localStorage.setItem('dh-earn',JSON.stringify(E))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem('dh-state',JSON.stringify(S));localStorage.setItem('dh-earn',JSON.stringify(E))}catch(e){}queueAutoBk()};
 const save=()=>{saveLocal();clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc){const copy=JSON.parse(JSON.stringify(S));writing=writing.then(()=>dbDoc.set(copy)).catch(()=>{})}},700)};
 const touch=(xp,kind)=>{S.xp+=xp||0;const t=today();if(kind){S.act=S.act||{};const a=S.act[t]=S.act[t]||{};a[kind]=(a[kind]||0)+1;const ks=Object.keys(S.act).sort();if(ks.length>60)ks.slice(0,ks.length-60).forEach(k=>delete S.act[k])}if(!S.days.includes(t)){S.days.push(t);if(S.days.length>400)S.days=S.days.slice(-400)}save();renderToday()};
 const streak=()=>{const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n};
@@ -620,7 +626,7 @@ catch(e){outEl.classList.add('err');outEl.textContent=e&&e.code==='rate_limited'
 
 /* ---------- tabs ---------- */
 const TABS=['today','learn','practice','play','review','quiz','cheats','projects','siwes','money','setup'];
-const show=()=>{let h=location.hash.slice(1);if(!TABS.includes(h))h='today';TABS.forEach(t=>document.getElementById('tab-'+t).classList.toggle('on',t===h));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));if(h==='money')renderMoney();if(h==='projects')renderProjects();if(h==='quiz')renderQuizBest();if(h==='cheats')renderCheats();if(h==='siwes')renderApps();if(h==='review'){fcBuild();renderNotes()}if(h==='setup')renderSetup()};
+const show=()=>{let h=location.hash.slice(1);if(!TABS.includes(h))h='today';TABS.forEach(t=>document.getElementById('tab-'+t).classList.toggle('on',t===h));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));if(h==='money')renderMoney();if(h==='projects')renderProjects();if(h==='quiz')renderQuizBest();if(h==='cheats')renderCheats();if(h==='siwes')renderApps();if(h==='review'){fcBuild();renderNotes()}if(h==='setup'){renderSetup();abRender()}};
 addEventListener('hashchange',show);
 
 /* ---------- today ---------- */
@@ -1242,12 +1248,39 @@ document.getElementById('aiDel').onclick=()=>{AIC={p:AIC.p,key:'',model:''};save
 const updateAiNote=()=>document.getElementById('noAi').classList.toggle('hide',aiReady());
 document.getElementById('bkDl').onclick=()=>{download('data-hub-backup-'+today()+'.json',JSON.stringify({app:'data-hub',v:1,at:new Date().toISOString(),S,E}),'application/json');document.getElementById('bkOut').textContent='Backup downloaded. Keep it somewhere safe, like Google Drive.'};
 document.getElementById('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const out=document.getElementById('bkOut');out.classList.remove('err');
-try{const d=JSON.parse(await f.text());if(!d||d.app!=='data-hub'||!d.S||typeof d.S!=='object')throw new Error('x');
+try{loadBackup(JSON.parse(await f.text()));out.textContent='Backup loaded: '+Object.keys(S.lessons).length+' lessons, '+S.xp+' XP.'}
+catch(err){out.classList.add('err');out.textContent='That isn’t a Data Hub backup file.'}});
+function loadBackup(d){if(!d||d.app!=='data-hub'||!d.S||typeof d.S!=='object')throw new Error('not a backup');
 try{localStorage.setItem('dh-state-before-import',JSON.stringify(S))}catch(err){}
 S=Object.assign(BLANK(),d.S);E=Array.isArray(d.E)?d.E.filter(x=>x&&x.id&&typeof x.amt==='number'):[];save();saveLocal();
 if(earnCol)E.forEach(it=>{const c=Object.assign({},it);writing=writing.then(()=>earnCol(it.id).set(c)).catch(()=>{})});
-xcRecalc();renderGrid();openLesson(nextLesson().id);renderToday();out.textContent='Backup loaded: '+Object.keys(S.lessons).length+' lessons, '+S.xp+' XP.'}
-catch(err){out.classList.add('err');out.textContent='That isn’t a Data Hub backup file.'}});
+xcRecalc();renderGrid();openLesson(nextLesson().id);renderToday()}
+/* ---------- automatic backup to a file the user picks (Chrome/Edge) ---------- */
+let abH=null,abT=0,abBusy=false;
+const abTop=(()=>{try{return window.self===window.top}catch(e){return false}})();
+const abCan=()=>typeof window.showSaveFilePicker==='function'&&abTop;
+const idb=(mode,fn)=>new Promise((res,rej)=>{const q=indexedDB.open('dh-files',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onerror=()=>rej(q.error);
+q.onsuccess=()=>{const tx=q.result.transaction('h',mode);const r=fn(tx.objectStore('h'));tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)}});
+const abPerm=async()=>{if(!abH)return 'none';try{return await abH.queryPermission({mode:'readwrite'})}catch(e){return 'prompt'}};
+const abData=()=>JSON.stringify({app:'data-hub',v:1,at:new Date().toISOString(),S,E});
+const abWrite=async()=>{if(!abH||abBusy)return;if(await abPerm()!=='granted'){abRender();return}abBusy=true;
+try{const w=await abH.createWritable();await w.write(abData());await w.close();localStorage.setItem('dh-bk-at',new Date().toISOString())}catch(e){document.getElementById('abOut').textContent='Couldn’t write the backup file: '+e.message}abBusy=false;abRender()};
+function queueAutoBk(){if(!abH)return;clearTimeout(abT);abT=setTimeout(abWrite,2500)}
+const abRender=async()=>{const $=id=>document.getElementById(id);if(!abCan()){$('abState').textContent=abTop?'Automatic backup works in Chrome or Edge on a laptop. Here, use “Download backup” below.':'On claude.ai your progress already syncs to your Claude account automatically. Automatic file backup is for the GitHub version.';['abOn','abResume','abRestore','abOff'].forEach(i=>$(i).classList.add('hide'));$('abNote').classList.add('hide');return}
+const p=await abPerm();const at=localStorage.getItem('dh-bk-at');
+$('abOn').classList.toggle('hide',!!abH);$('abOn').textContent='Turn on automatic backup';['abRestore','abOff'].forEach(i=>$(i).classList.toggle('hide',!abH));$('abResume').classList.toggle('hide',!abH||p==='granted');$('abNote').classList.toggle('hide',!abH||p==='granted');
+$('abState').className=abH&&p==='granted'?'ok':'muted';
+$('abState').textContent=!abH?'Off.':p==='granted'?'On: saving to “'+abH.name+'”.'+(at?' Last saved '+new Date(at).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})+'.':''):'Paused: your browser needs you to allow the file again. Press “Resume automatic backup”.'};
+document.getElementById('abOn').onclick=async()=>{const out=document.getElementById('abOut');out.classList.remove('err');
+try{const h=await window.showSaveFilePicker({suggestedName:'data-hub-backup.json',types:[{description:'Data Hub backup',accept:{'application/json':['.json']}}]});abH=h;await idb('readwrite',st=>st.put(h,'backup'));await abWrite();out.textContent='Automatic backup is on. Tip: choose “Allow on every visit” if Chrome asks, so it never pauses.'}
+catch(e){if(e.name!=='AbortError'){out.classList.add('err');out.textContent='Couldn’t set up the backup file: '+e.message}}abRender()};
+const abResume=async()=>{if(!abH)return;try{const p=await abH.requestPermission({mode:'readwrite'});if(p==='granted')await abWrite()}catch(e){}abRender()};
+document.getElementById('abResume').onclick=abResume;document.getElementById('abNoteBtn').onclick=abResume;
+document.getElementById('abOff').onclick=async()=>{abH=null;try{await idb('readwrite',st=>st.delete('backup'))}catch(e){}document.getElementById('abOut').textContent='Automatic backup is off. Your backup file is still in its folder.';abRender()};
+document.getElementById('abRestore').onclick=async()=>{const out=document.getElementById('abOut');out.classList.remove('err');if(!abH)return;
+try{if(await abH.queryPermission({mode:'read'})!=='granted'&&await abH.requestPermission({mode:'read'})!=='granted')return;const d=JSON.parse(await (await abH.getFile()).text());loadBackup(d);out.textContent='Restored: '+Object.keys(S.lessons).length+' lessons, '+S.xp+' XP.'}
+catch(e){out.classList.add('err');out.textContent='Couldn’t restore from that file: '+e.message}};
+(async()=>{if(!abCan()){abRender();return}try{abH=(await idb('readonly',st=>st.get('backup')))||null}catch(e){abH=null}abRender()})();
 
 /* ---------- rank ---------- */
 const RANKS=[[0,'Rookie'],[150,'Data Explorer'],[500,'Junior Analyst'],[1200,'Analyst'],[2500,'Senior Analyst'],[5000,'Data Scientist'],[9000,'Data Legend']];
