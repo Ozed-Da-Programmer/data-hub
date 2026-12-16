@@ -1170,7 +1170,8 @@ document.getElementById('pgChart').onclick=()=>{const el=document.getElementById
 const vi=t.cols.findIndex((c,i)=>i>0&&t.rows.some(r=>typeof r[i]==='number'));if(vi<0){el.textContent='I need a table with a label column and a number column, e.g. branch and revenue.';return}
 const rows=t.rows.slice(0,25),mx=Math.max(...rows.map(r=>Math.abs(+r[vi]||0)),1);
 el.innerHTML='<p class="muted" style="margin-top:12px">'+esc(t.cols[vi])+' by '+esc(t.cols[0])+(t.rows.length>25?' (first 25)':'')+'</p>'+rows.map(r=>'<div class="b"><span title="'+esc(r[0])+'">'+esc(r[0])+'</span><div class="t"><i style="width:'+(Math.abs(+r[vi]||0)/mx*100)+'%"></i></div><span>'+(+r[vi]||0).toLocaleString(undefined,{maximumFractionDigits:2})+'</span></div>').join('')};
-const download=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+let dlNs=null;
+const download=(name,text,type)=>{if(dlNs){dlNs.save({filename:name,data:text}).catch(()=>{});return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 document.getElementById('pgDl').onclick=()=>{if(!pgLast||!pgLast.csv){document.getElementById('pgRes').textContent='Run something that returns a table first.';return}download('result.csv',pgLast.csv,'text/csv')};
 document.getElementById('pgAi').onclick=async()=>{const out=document.getElementById('pgAiOut');if(!pgLast){out.textContent='Run something that returns a table first.';return}
 const p=PROFILE+'\n\nThey ran this '+(pgMode==='sql'?'SQL':'Python')+':\n'+document.getElementById('pgCode').value+'\n\nResult (CSV, may be cut):\n'+pgLast.csv.slice(0,4000)+'\n\nWrite: 3 to 5 clear business insights a manager would care about, each with the number that supports it; the one chart that would show it best; and one follow-up question worth analysing next. Plain text, under 230 words.';
@@ -1256,6 +1257,7 @@ openLesson(nextLesson().id);openC(0);show();renderToday();
 (async()=>{
 const w=window.claude;if(!w||!w.use){updateAiNote();return}
 w.use('sample').then(s=>{sample=s;updateAiNote()}).catch(()=>{});
+w.use('downloads').then(x=>{dlNs=x}).catch(()=>{});
 try{const [user,db]=await Promise.all([w.use('user'),w.use('db')]);if(!user||!db)return;const id=await user.id();if(!id)return;
 const base='data/users/'+id;const doc=db.doc(base+'/state');
 const timer=new Promise(r=>setTimeout(()=>r('timeout'),10000));
