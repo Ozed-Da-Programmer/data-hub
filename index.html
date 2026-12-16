@@ -792,7 +792,7 @@ pyLoading=new Promise((res,rej)=>{const s=document.createElement('script');s.src
 const drawTable=(json,id)=>{const el=document.getElementById(id||'tbl');el.textContent='';if(!json||json==='null')return;const t=JSON.parse(json);
 const tb=document.createElement('table');const hr=tb.insertRow();t.cols.forEach(c=>{const th=document.createElement('th');th.textContent=c;hr.appendChild(th)});
 t.rows.forEach(r=>{const tr=tb.insertRow();r.forEach(v=>{tr.insertCell().textContent=v===null?'':typeof v==='number'?v.toLocaleString():v})});el.appendChild(tb)};
-const pyRun=(fn,arg)=>{py.globals.set('ARG',arg);const r=py.runPython(fn+'(ARG)');const a=r.toJs();r.destroy&&r.destroy();return a};
+const pyRun=(fn,arg)=>{py.globals.set('ARG',arg);const r=py.runPython(fn+'(ARG)');if(!r||typeof r.toJs!=='function')return r;const a=r.toJs();r.destroy&&r.destroy();return a};
 
 document.getElementById('run').onclick=async()=>{
 const res=document.getElementById('res');res.classList.remove('err');
