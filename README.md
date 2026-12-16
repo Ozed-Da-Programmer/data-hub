@@ -11,9 +11,15 @@ A personal, all-in-one app for learning data analysis from zero to job-ready: Ex
 - **Projects:** 5 portfolio projects with checklists
 - **SIWES tracker:** track internship applications
 - **Money:** log income and see which data gigs your skills unlock
-- **Today:** daily missions, focus timer, streaks and badges
+- **Today:** daily missions, focus timer, streaks, badges and ranks
+- **Built-in sheet:** real Excel formulas (SUMIFS, XLOOKUP, FILTER, CORREL and more) right in the app
+- **Playground:** run any SQL or Python on the practice data or your own CSV files, chart and download results
+- **Review:** spaced-repetition flashcards and searchable lesson notes
+- **Mock interview coach** for SIWES and data roles
+- **Setup:** free AI (Google Gemini or Groq key) and progress backup
 
 ## Notes
 
-- The Claude tutor, quizzes and feedback only work in the claude.ai version. On this GitHub Pages version, everything else works, and progress is saved in your browser.
+- AI features use Claude on claude.ai. Here, add a free Gemini or Groq key in Setup. The key stays in your browser.
+- Progress is saved in your browser. Use Setup > Download backup to move it.
 - The sample dataset is made up for practice.

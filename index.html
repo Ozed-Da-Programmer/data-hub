@@ -72,13 +72,31 @@ th{color:var(--sky)}
 .bars .t{height:14px;background:var(--deep);border-radius:999px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--sky)}
 .note{font-size:14px;color:var(--soft);border-left:3px solid var(--pink);padding-left:12px;margin:12px 0}
 .hide{display:none!important}
+.rank{margin-left:auto;font-weight:600;color:var(--sky);font-size:14px;align-self:center}
+.sheet{max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px;background:var(--bg)}
+.sheet table{font:13px/1.3 Consolas,'Courier New',monospace}
+.sheet th,.sheet td{border:1px solid var(--line);padding:4px 8px;cursor:pointer}
+.sheet thead th{position:sticky;top:0;background:var(--card);z-index:1;text-align:center}
+.sheet tbody th{position:sticky;left:0;background:var(--card);color:var(--soft);text-align:right}
+.sheet td:hover{background:var(--card)}
+.sheet tr.hd td{color:var(--sky);font-weight:700}
+.mono{font-family:Consolas,'Courier New',monospace}
+details summary{cursor:pointer;color:var(--sky);font-weight:600;min-height:44px;display:flex;align-items:center}
+.bars.wide .b{grid-template-columns:minmax(0,170px) minmax(0,1fr) 120px}
+.bars.wide .b span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc{min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.fc .face{font-size:24px;color:#fff;font-weight:600}
+.fc code{display:block;color:var(--sky);font:17px/1.5 Consolas,monospace;overflow-wrap:anywhere;background:var(--deep);border-radius:10px;padding:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@keyframes pop{0%{transform:scale(.9);opacity:.3}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+span.ok{display:inline-block;animation:pop .35s ease-out}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Data Hub</h1><p>Learn it, practise it, use it, get paid for it. All in one place.</p></header>
+<header><h1>Data Hub</h1><p>Learn it, practise it, use it, get paid for it. All in one place.</p><span class="rank" id="rank"></span></header>
 <nav id="nav" aria-label="App sections">
-<a href="#today">Today</a><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#quiz">Quiz</a><a href="#cheats">Cheat sheets</a><a href="#projects">Projects</a><a href="#siwes">SIWES</a><a href="#money">Money</a>
+<a href="#today">Today</a><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#play">Playground</a><a href="#review">Review</a><a href="#quiz">Quiz</a><a href="#cheats">Cheat sheets</a><a href="#projects">Projects</a><a href="#siwes">SIWES</a><a href="#money">Money</a><a href="#setup">Setup</a>
 </nav>
 <main>
 
@@ -100,7 +118,7 @@ th{color:var(--sky)}
 </div>
 </div>
 <div class="grid" style="margin-bottom:14px">
-<div class="card"><h3>Today’s missions</h3><p class="muted">Finish all three to keep your streak strong.</p><div id="missions"></div></div>
+<div class="card"><h3>Today’s missions</h3><p class="muted">Finish all four to keep your streak strong.</p><div id="missions"></div></div>
 <div class="card"><h3>Focus timer</h3><p class="muted">Can’t start? Commit to just one 25-minute block. Starting is the hard part.</p>
 <div class="big" id="tmr" aria-live="polite">25:00</div>
 <div class="seg" style="margin:12px 0 8px" id="tmrLen"><button type="button" data-t="25" class="on">25 min</button><button type="button" data-t="50">50 min</button><button type="button" data-t="5">5 min break</button></div>
@@ -113,8 +131,8 @@ th{color:var(--sky)}
 <p class="muted">Stuck on a formula, a concept, your CV, a gig? Ask here.</p>
 <div class="out chat" id="askOut" aria-live="polite"></div>
 <textarea id="askIn" placeholder="e.g. What’s the difference between a mean and a median, and when should I use each at work?"></textarea>
-<div class="row" style="margin-top:10px"><button class="btn" id="askBtn" type="button">Ask Claude</button><button class="btn ghost" id="askClear" type="button">New conversation</button></div>
-<p class="note hide" id="noAi">Claude features work when this app is opened on claude.ai. Everything else works here too.</p>
+<div class="row" style="margin-top:10px"><button class="btn" id="askBtn" type="button">Ask AI</button><button class="btn ghost" id="askClear" type="button">New conversation</button></div>
+<p class="note hide" id="noAi">The AI tutor is off in this browser. <a href="#setup">Open Setup</a> and paste a free Gemini key (takes 2 minutes) to turn on the tutor, quizzes, hints, code reviews and feedback.</p>
 </div>
 </section>
 
@@ -132,6 +150,8 @@ th{color:var(--sky)}
 <textarea id="lIn" placeholder="Type your answer or question…"></textarea>
 <div class="row" style="margin-top:10px"><button class="btn" id="lSend" type="button">Send to tutor</button></div>
 <p class="note" id="lUse"></p>
+<label class="f" for="lNote" style="margin-top:14px">My notes for this lesson (saved automatically, searchable in Review)</label>
+<textarea id="lNote" placeholder="Write what you learnt in your own words. It helps you remember."></textarea>
 </div>
 </div>
 </div>
@@ -148,8 +168,18 @@ th{color:var(--sky)}
 <h3 id="cQ"></h3>
 <p class="muted" id="cTip"></p>
 <div id="excelBox">
-<p class="muted">Copy the data, paste it into Excel or Google Sheets (click cell A1, then paste), and work out the answer with formulas.</p>
-<div class="row"><button class="btn sky" id="copySales" type="button">Copy sales data</button><button class="btn ghost" id="copyBranches" type="button">Copy branches data</button></div>
+<p class="muted">Work it out in the built-in sheet below with real Excel formulas. No need to leave the app. (You can still copy the data into Excel or Google Sheets.)</p>
+<div class="card" style="padding:12px;background:var(--deep)">
+<div class="row" style="justify-content:space-between"><h3 style="margin:0">Built-in sheet</h3><div class="seg" id="shTabs" style="margin:0"><button type="button" data-sh="sales" class="on">sales</button><button type="button" data-sh="branches">branches</button></div></div>
+<p class="muted" style="margin-top:6px">Type a formula like in Excel. Click a cell to insert it, or a column letter to insert the whole column. Use branches!A:D for the other sheet.</p>
+<div class="row"><input id="fx" class="mono" placeholder="=SUMPRODUCT(F2:F301,G2:G301)" autocomplete="off" spellcheck="false" aria-label="Formula" style="flex:1 1 260px"><button class="btn sky" id="fxGo" type="button">Calculate</button><button class="btn ghost" id="fxUse" type="button">Use as my answer</button></div>
+<div class="out" id="fxOut"></div>
+<details><summary>Add a calculated column (like filling a formula down)</summary>
+<div class="row"><input id="xcName" placeholder="Column name, e.g. revenue" autocomplete="off" aria-label="New column name" style="flex:1 1 160px"><input id="xcF" class="mono" placeholder="=F2*G2" autocomplete="off" spellcheck="false" aria-label="Formula for row 2" style="flex:2 1 200px"><button class="btn ghost" id="xcAdd" type="button">Add column</button></div>
+<p class="muted" id="xcList" style="margin-top:8px"></p></details>
+<div class="sheet" id="grid"></div>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="copySales" type="button">Copy sales data</button><button class="btn ghost" id="copyBranches" type="button">Copy branches data</button></div>
+</div>
 <label class="f" for="xAns" style="margin-top:12px">Your answer (a number)</label>
 <input id="xAns" inputmode="decimal" autocomplete="off">
 </div>
@@ -157,7 +187,7 @@ th{color:var(--sky)}
 <label class="f" for="code" id="codeLab">Your code</label>
 <textarea class="code" id="code" spellcheck="false"></textarea>
 </div>
-<div class="row" style="margin-top:10px"><button class="btn" id="run" type="button">Check my answer</button><button class="btn ghost" id="hint" type="button">Ask Claude for a hint</button><button class="btn ghost" id="show" type="button">Show solution</button></div>
+<div class="row" style="margin-top:10px"><button class="btn" id="run" type="button">Check my answer</button><button class="btn ghost" id="hint" type="button">AI hint</button><button class="btn ghost" id="aiRev" type="button">AI review my work</button><button class="btn ghost" id="show" type="button">Show solution</button></div>
 <p class="muted" id="pyStatus"></p>
 <div class="out" id="res"></div>
 <div class="scroll" id="tbl"></div>
@@ -174,7 +204,7 @@ th{color:var(--sky)}
 
 <section class="tab" id="tab-quiz">
 <h2>Quiz yourself</h2>
-<p>Testing yourself is the fastest way to remember. Pick a module and Claude writes a fresh 5-question quiz from the lessons, every time.</p>
+<p>Testing yourself is the fastest way to remember. Pick a module and the AI writes a fresh 5-question quiz from the lessons, every time.</p>
 <div class="card">
 <div class="row"><div style="flex:1 1 260px"><label class="f" for="qzMod">Module</label><select id="qzMod"></select></div>
 <div style="flex:1 1 200px"><label class="f" for="qzLvl">Level</label><select id="qzLvl"><option>Beginner</option><option>Intermediate</option><option>Interview level</option></select></div>
@@ -208,6 +238,68 @@ th{color:var(--sky)}
 </div>
 <div class="card"><div class="scroll"><table><thead><tr><th>Organisation</th><th>Unit</th><th>How</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody id="apList"></tbody></table></div>
 <div class="out chat" id="apOut" aria-live="polite"></div></div>
+<div class="card" style="margin-top:14px"><h3>Mock interview coach</h3>
+<p class="muted">Practise before the real thing. The AI interviewer asks one question at a time, scores your answer out of 10, shows a model answer, then asks the next. Five questions per round.</p>
+<div class="row"><div style="flex:1 1 260px"><label class="f" for="ivType">Interview type</label><select id="ivType"><option>SIWES data/IT intern at a bank or company (general)</option><option>Excel and reporting skills</option><option>SQL skills</option><option>Statistics and data interpretation</option><option>Python and pandas</option><option>Behavioural: tell me about yourself, strengths, teamwork</option><option>Freelance client discovery call</option></select></div>
+<div style="align-self:flex-end"><button class="btn" id="ivGo" type="button">Start interview</button></div></div>
+<div class="out chat" id="ivOut" aria-live="polite"></div>
+<label class="f" for="ivIn">Your answer</label><textarea id="ivIn" placeholder="Answer as you would in the room…"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn" id="ivSend" type="button">Send answer</button></div></div>
+</section>
+
+<section class="tab" id="tab-play">
+<h2>Playground</h2>
+<p>Your own workspace. Run any SQL or Python on the practice data or on your own CSV files, see tables and charts, download the result, and get AI insights. Use it for real client work too.</p>
+<div class="lab">
+<div class="card"><h3>Data</h3>
+<p class="muted">Ready to use: <b style="color:#fff">sales</b>, <b style="color:#fff">branches</b><span id="myTables"></span></p>
+<label class="btn sky" for="csvIn" style="margin-top:6px">Upload a CSV file</label><input type="file" id="csvIn" accept=".csv,text/csv" class="sr">
+<p class="muted" id="csvMsg" style="margin-top:8px">Your file stays on your laptop. It isn’t uploaded anywhere, and it’s cleared when you close the page.</p>
+<h3 style="margin-top:16px">Quick starts</h3><div id="pgSnips" class="row" style="gap:6px"></div></div>
+<div class="card">
+<div class="seg" id="pgMode"><button type="button" data-pm="sql" class="on">SQL</button><button type="button" data-pm="py">Python</button></div>
+<label class="f" for="pgCode" id="pgLab">SQL query (any table above)</label>
+<textarea class="code" id="pgCode" spellcheck="false"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn" id="pgRun" type="button">Run</button><button class="btn ghost" id="pgChart" type="button">Chart it</button><button class="btn ghost" id="pgDl" type="button">Download CSV</button><button class="btn ghost" id="pgAi" type="button">AI insights</button><button class="btn ghost" id="pgFix" type="button">AI explain or fix</button></div>
+<p class="muted" id="pgStatus"></p>
+<div class="out" id="pgRes"></div>
+<div class="bars wide" id="pgBars"></div>
+<div class="scroll" id="pgTbl"></div>
+<div class="out chat" id="pgAiOut" aria-live="polite"></div>
+</div></div>
+</section>
+
+<section class="tab" id="tab-review">
+<h2>Review</h2>
+<p>Flashcards that come back just before you’d forget them. Ten minutes a day locks everything in. Your lesson notes are here too.</p>
+<div class="hero">
+<div class="card">
+<div class="row" style="justify-content:space-between"><div style="flex:1 1 200px"><label class="f" for="fcDeck">Deck</label><select id="fcDeck"></select></div><p class="muted" id="fcLeft" style="margin:0;align-self:flex-end"></p></div>
+<div class="fc" id="fcBox"><p class="muted" id="fcTag"></p><div class="face" id="fcFront"></div><p class="muted" id="fcHint"></p><code id="fcBack" class="hide"></code></div>
+<div class="row"><button class="btn" id="fcShow" type="button">Show answer</button><button class="btn ghost hide" id="fcAgain" type="button">Again</button><button class="btn sky hide" id="fcGot" type="button">Got it</button><button class="btn ghost" id="fcAi" type="button">AI: explain with an example</button></div>
+<div class="out chat" id="fcAiOut" aria-live="polite"></div>
+</div>
+<div class="card"><h3>My notes</h3><input id="ntSearch" type="search" placeholder="Search your notes" aria-label="Search notes"><div id="ntList" style="margin-top:10px"></div></div>
+</div>
+</section>
+
+<section class="tab" id="tab-setup">
+<h2>Setup</h2>
+<div class="grid">
+<div class="card"><h3>Free AI tutor</h3>
+<p class="muted" id="aiState"></p>
+<p>On claude.ai the app uses Claude automatically. Anywhere else, like your GitHub site, add a free key once and every AI feature works: tutor, lessons, hints, code reviews, quizzes, interview coach, insights.</p>
+<div class="row"><div style="flex:1 1 200px"><label class="f" for="aiProv">Free AI provider</label><select id="aiProv"><option value="gemini">Google Gemini (recommended)</option><option value="groq">Groq (backup)</option></select></div></div>
+<p class="muted" id="aiHow" style="margin-top:10px"></p>
+<label class="f" for="aiKey">Paste your key</label><input id="aiKey" type="password" autocomplete="off" spellcheck="false">
+<div class="row" style="margin-top:10px"><button class="btn" id="aiSave" type="button">Save and test</button><button class="btn ghost" id="aiDel" type="button">Remove key</button></div>
+<div class="out" id="aiOut"></div>
+<p class="note">Your key is saved only in this browser on this laptop. It is never put in your backup file or sent anywhere except to the AI provider. Don’t paste it on any other website.</p></div>
+<div class="card"><h3>Backup your progress</h3>
+<p>Progress (lessons, XP, notes, flashcards, trackers) is saved in this browser. Download a backup now and then, and load it on another laptop, phone or browser.</p>
+<div class="row"><button class="btn sky" id="bkDl" type="button">Download backup</button><label class="btn ghost" for="bkIn">Load a backup</label><input type="file" id="bkIn" accept=".json,application/json" class="sr"></div>
+<div class="out" id="bkOut"></div></div>
+</div>
 </section>
 
 <section class="tab" id="tab-money">
@@ -235,7 +327,7 @@ th{color:var(--sky)}
 </div>
 <div class="grid">
 <div class="card"><h3>Recent income</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Source</th><th>Amount</th><th></th></tr></thead><tbody id="mList"></tbody></table></div></div>
-<div class="card"><h3>Gigs your skills unlock</h3><p class="muted">Finish more of a module to unlock its gig. Then let Claude draft your offer.</p><div id="gigs"></div><div class="out chat" id="gigOut" aria-live="polite"></div></div>
+<div class="card"><h3>Gigs your skills unlock</h3><p class="muted">Finish more of a module to unlock its gig. Then let the AI draft your offer.</p><div id="gigs"></div><div class="out chat" id="gigOut" aria-live="polite"></div></div>
 </div>
 </section>
 
@@ -482,7 +574,7 @@ const GIGS=[
 
 /* ---------- state ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const BLANK=()=>({lessons:{},chal:{},proj:{},days:[],xp:0,apps:[],focus:{},quiz:{},act:{}});
+const BLANK=()=>({lessons:{},chal:{},proj:{},days:[],xp:0,apps:[],focus:{},quiz:{},act:{},notes:{},cards:{},rev:0,iv:0,xcols:[],calc:0});
 let S=BLANK();let E=[];
 try{const l=JSON.parse(localStorage.getItem('dh-state')||'null');if(l)S=Object.assign(S,l);E=JSON.parse(localStorage.getItem('dh-earn')||'[]')}catch(e){}
 let dbDoc=null,earnCol=null,writing=Promise.resolve(),saveT=0;
@@ -491,18 +583,42 @@ const save=()=>{saveLocal();clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc){
 const touch=(xp,kind)=>{S.xp+=xp||0;const t=today();if(kind){S.act=S.act||{};const a=S.act[t]=S.act[t]||{};a[kind]=(a[kind]||0)+1;const ks=Object.keys(S.act).sort();if(ks.length>60)ks.slice(0,ks.length-60).forEach(k=>delete S.act[k])}if(!S.days.includes(t)){S.days.push(t);if(S.days.length>400)S.days=S.days.slice(-400)}save();renderToday()};
 const streak=()=>{const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n};
 
-/* ---------- Claude ---------- */
+/* ---------- AI: Claude on claude.ai, free Gemini or Groq elsewhere ---------- */
 let sample=null;
+let AIC={p:'gemini',key:'',model:''};try{Object.assign(AIC,JSON.parse(localStorage.getItem('dh-ai')||'{}'))}catch(e){}
+const saveAIC=()=>{try{localStorage.setItem('dh-ai',JSON.stringify(AIC))}catch(e){}};
+const aiReady=()=>!!sample||!!AIC.key;
+const aiName=()=>sample?'Claude':AIC.key?(AIC.p==='groq'?'Groq':'Gemini'):'';
+const toMsgs=input=>typeof input==='string'?[{role:'user',content:input}]:input;
+const clean=t=>String(t||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#{1,6}\s*/gm,'').replace(/^(\s*)\*\s+/gm,'$1- ').replace(/`{3}[a-z]*\n?/gi,'').trim();
+const aiErr=(st,msg)=>new Error(st===429?'The free AI limit is used up for now. Wait a minute and try again.':(st===400||st===401||st===403)&&/key|auth|permission|API_KEY/i.test(msg||'')?'Your AI key was rejected. Check it in Setup.':st===0?'Couldn’t reach the AI. Check your internet and try again.':'The AI had a problem ('+(msg||st)+'). Try again.');
+const callGemini=async(msgs,json)=>{const body={contents:msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),generationConfig:Object.assign({temperature:0.7,maxOutputTokens:8192},json?{responseMimeType:'application/json'}:{})};
+const list=[...new Set([AIC.model,'gemini-2.5-flash','gemini-flash-latest','gemini-2.0-flash'].filter(Boolean))];
+for(const m of list){let r;try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':AIC.key},body:JSON.stringify(body)})}catch(e){throw aiErr(0)}
+const d=await r.json().catch(()=>({}));if(r.status===404)continue;if(!r.ok)throw aiErr(r.status,d&&d.error&&d.error.message);
+if(AIC.model!==m){AIC.model=m;saveAIC()}const t=((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).map(p=>p.text||'').join('');if(!t)throw aiErr(500,'empty reply');return t}
+throw aiErr(404,'no Gemini model found')};
+const callGroq=async(msgs,json)=>{const list=[...new Set([AIC.model,'llama-3.3-70b-versatile','openai/gpt-oss-120b','llama-3.1-8b-instant'].filter(Boolean))];
+for(const m of list){let r;try{r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+AIC.key},body:JSON.stringify(Object.assign({model:m,messages:msgs,temperature:0.7},json?{response_format:{type:'json_object'}}:{}))})}catch(e){throw aiErr(0)}
+const d=await r.json().catch(()=>({}));const em=d&&d.error&&(d.error.message||'');if(r.status===404||/decommissioned|does not exist|not found/i.test(em)&&r.status<500&&r.status!==401){continue}if(!r.ok)throw aiErr(r.status,em);
+if(AIC.model!==m){AIC.model=m;saveAIC()}const t=d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;if(!t)throw aiErr(500,'empty reply');return t}
+throw aiErr(404,'no Groq model found')};
+const aiText=(msgs,json)=>AIC.p==='groq'?callGroq(msgs,json):callGemini(msgs,json);
+const aiJson=async p=>{if(sample)return sample.json(p,{cache:false});const t=await aiText([{role:'user',content:p+'\nReturn valid JSON only, no code fences.'}],true);
+try{return JSON.parse(t)}catch(e){const m=String(t).match(/\{[\s\S]*\}/);if(m)return JSON.parse(m[0]);throw new Error('The AI sent back something I couldn’t read. Try again.')}};
+const offMsg=outEl=>{outEl.textContent='';outEl.append('The AI is off in this browser. ');const a=document.createElement('a');a.href='#setup';a.textContent='Open Setup';outEl.append(a,' and paste a free Gemini key to turn it on (takes 2 minutes).')};
 const PROFILE='The student is a beginner: a Nigerian statistics undergraduate in Lagos learning data analysis to get a SIWES internship placement and to earn money online. They have a laptop and limited home internet. Teach in simple, friendly English with short sentences. Write plain text only: no markdown symbols (no **, no #, no tables); put short headings on their own line ending with a colon, and use "- " for bullet points. Where examples help, use their practice dataset: table sales (order_id, date as YYYY-MM-DD, branch, product, category, qty, unit_price in naira, payment, customer_type) and table branches (branch, region, opened_year, manager) from a made-up Lagos supermarket chain.';
 const ask=async(input,outEl,opts={})=>{
-if(!sample){outEl.textContent='Claude isn’t available in this view. Open the app on claude.ai to use the tutor.';return null}
 outEl.classList.remove('err');
+if(!sample){if(!AIC.key){offMsg(outEl);return null}
+const pre=opts.prefix||'';outEl.textContent=pre+'Thinking…';
+try{const t=clean(await aiText(toMsgs(input)));outEl.textContent=pre+t;return t}catch(e){outEl.classList.add('err');outEl.textContent=pre+e.message;return null}}
 try{const r=await sample(input,Object.assign({onText:({text})=>{outEl.textContent=opts.prefix?opts.prefix+text:text}},opts.o||{}));outEl.textContent=(opts.prefix||'')+r.text;return r.text}
 catch(e){outEl.classList.add('err');outEl.textContent=e&&e.code==='rate_limited'?'Claude is busy. Wait a minute and try again.':e&&e.code==='not_granted'?'Claude access wasn’t allowed for this app.':'Something went wrong asking Claude. Try again.';return null}};
 
 /* ---------- tabs ---------- */
-const TABS=['today','learn','practice','quiz','cheats','projects','siwes','money'];
-const show=()=>{let h=location.hash.slice(1);if(!TABS.includes(h))h='today';TABS.forEach(t=>document.getElementById('tab-'+t).classList.toggle('on',t===h));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));if(h==='money')renderMoney();if(h==='projects')renderProjects();if(h==='quiz')renderQuizBest();if(h==='cheats')renderCheats();if(h==='siwes')renderApps()};
+const TABS=['today','learn','practice','play','review','quiz','cheats','projects','siwes','money','setup'];
+const show=()=>{let h=location.hash.slice(1);if(!TABS.includes(h))h='today';TABS.forEach(t=>document.getElementById('tab-'+t).classList.toggle('on',t===h));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));if(h==='money')renderMoney();if(h==='projects')renderProjects();if(h==='quiz')renderQuizBest();if(h==='cheats')renderCheats();if(h==='siwes')renderApps();if(h==='review'){fcBuild();renderNotes()}if(h==='setup')renderSetup()};
 addEventListener('hashchange',show);
 
 /* ---------- today ---------- */
@@ -520,7 +636,7 @@ document.getElementById('sSolved').textContent=Object.keys(S.chal).length;
 const usd=sum(E.filter(e=>e.date.startsWith(monthKey())&&e.cur==='USD').map(e=>e.amt));
 document.getElementById('sMoney').textContent='$'+usd.toLocaleString();
 document.getElementById('moneyBar').style.width=Math.min(100,usd/5)+'%';
-renderExtras();
+renderExtras();renderRank();
 const h=new Date().getHours();document.getElementById('hello').textContent=(h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.')+(streak()?' You’re on a '+streak()+'-day streak.':' One lesson today starts your streak.');
 renderSyllabus()};
 document.getElementById('goLesson').onclick=()=>{openLesson(nextLesson().id);location.hash='learn';setTimeout(()=>document.getElementById('teach').click(),50)};
@@ -545,7 +661,7 @@ document.getElementById('lTitle').textContent=curL.t;document.getElementById('lG
 document.getElementById('lUse').textContent=m.use;
 let cached='';try{cached=localStorage.getItem('dh-lesson-'+id)||''}catch(e){}
 document.getElementById('lOut').textContent=cached;if(cached)lHist=[{role:'user',content:lessonPrompt(curL,'')},{role:'assistant',content:cached}];
-document.getElementById('lDone').textContent=S.lessons[id]?'Done ✓':'Mark as done';renderSyllabus()};
+document.getElementById('lDone').textContent=S.lessons[id]?'Done ✓':'Mark as done';document.getElementById('lNote').value=(S.notes||{})[id]||'';renderSyllabus()};
 const lessonPrompt=(l,extra)=>PROFILE+'\n\nTeach this lesson: "'+l.t+'" (module: '+MODS[l.mi].n+'). Lesson goal: '+l.g+'\n'+extra+'\nStructure, under 450 words:\nThe idea: what it is and why it matters at work.\nHow it works: step by step, with a small concrete example (exact formula, query or code where relevant).\nTry it now: one short exercise they can do in Excel/Google Sheets or in the app\'s Practice lab with the sales data.\nWhere you\'ll use it: one SIWES office situation and one paid freelance situation.\nQuick check: 2 short questions. Tell them to type their answers below for you to check.';
 const teach=async(extra)=>{if(!curL)openLesson(nextLesson().id);const out=document.getElementById('lOut');const p=lessonPrompt(curL,extra);lHist=[{role:'user',content:p}];
 ['teach','reteach'].forEach(i=>document.getElementById(i).disabled=true);
@@ -608,6 +724,37 @@ const RUNNER=[
 '        return sorted([[_c1(k),_c1(v)] for k,v in x.items()],key=lambda r: json.dumps(r))',
 '    if isinstance(x,(list,tuple)): return [_c1(v) for v in x]',
 '    return _c1(x)',
+'_user={}',
+'def load_csv(arg):',
+'    name,text=json.loads(arg)',
+'    d=pd.read_csv(io.StringIO(text))',
+'    _user[name]=d',
+'    d.to_sql(name,_con,index=False,if_exists="replace")',
+'    return json.dumps({"rows":len(d),"cols":[str(c) for c in d.columns]})',
+'def _full(x):',
+'    if isinstance(x,pd.Series): x=x.reset_index()',
+'    if isinstance(x,pd.DataFrame): return x.head(20000).to_csv(index=False)',
+'    return ""',
+'def _tbl200(x):',
+'    if isinstance(x,pd.Series): x=x.reset_index()',
+'    if not isinstance(x,pd.DataFrame): return "null"',
+'    t=x.head(200)',
+'    return json.dumps({"cols":[str(c) for c in t.columns],"rows":[[_c1(v) if not isinstance(v,str) else v for v in r] for r in t.values.tolist()]})',
+'def free_sql(q):',
+'    r=pd.read_sql_query(q,_con)',
+'    return _tbl200(r), len(r), _full(r)',
+'def free_py(code):',
+'    ns={"df":_sales.copy(),"sales":_sales.copy(),"branches":_branches.copy(),"pd":pd,"np":np}',
+'    ns.update({k:v.copy() for k,v in _user.items()})',
+'    buf=io.StringIO(); old=sys.stdout; sys.stdout=buf',
+'    try:',
+'        exec(code,ns)',
+'    finally:',
+'        sys.stdout=old',
+'    a=ns.get("result",ns.get("answer"))',
+'    txt=buf.getvalue()',
+'    if a is not None and not isinstance(a,(pd.DataFrame,pd.Series)): txt+=("" if not txt else "\\n")+"result = "+repr(a)',
+'    return txt, _tbl200(a), _full(a)',
 '_sales=pd.read_csv(io.StringIO(SALES_CSV))',
 '_branches=pd.read_csv(io.StringIO(BR_CSV))',
 '_con=sqlite3.connect(":memory:")',
@@ -636,13 +783,13 @@ const RUNNER=[
 '    txt=buf.getvalue()',
 '    if _show(a) is None: txt+=("" if not txt else "\\n")+"answer = "+repr(a)',
 '    return json.dumps(_canon(a)), txt, _table(a)'].join('\n');
-const status=t=>document.getElementById('pyStatus').textContent=t;
+const status=t=>{['pyStatus','pgStatus'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=t})};
 const loadPy=()=>{if(pyLoading)return pyLoading;status('Loading the Python and SQL engine (about 30 MB, first time only; use school Wi-Fi)…');
 pyLoading=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)})
 .then(()=>loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'}))
 .then(async p=>{status('Loading pandas and SQLite…');await p.loadPackage(['pandas','sqlite3']);p.globals.set('SALES_CSV',toCSV(COLS,SALES,','));p.globals.set('BR_CSV',toCSV(BCOLS,BROWS,','));await p.runPythonAsync(RUNNER);py=p;status('Engine ready.');setTimeout(()=>{if(status)status('')},2000);return p})
 .catch(e=>{pyLoading=null;status('Couldn’t load the engine. Check your internet and press Run again.');throw e});return pyLoading};
-const drawTable=(json)=>{const el=document.getElementById('tbl');el.textContent='';if(!json||json==='null')return;const t=JSON.parse(json);
+const drawTable=(json,id)=>{const el=document.getElementById(id||'tbl');el.textContent='';if(!json||json==='null')return;const t=JSON.parse(json);
 const tb=document.createElement('table');const hr=tb.insertRow();t.cols.forEach(c=>{const th=document.createElement('th');th.textContent=c;hr.appendChild(th)});
 t.rows.forEach(r=>{const tr=tb.insertRow();r.forEach(v=>{tr.insertCell().textContent=v===null?'':typeof v==='number'?v.toLocaleString():v})});el.appendChild(tb)};
 const pyRun=(fn,arg)=>{py.globals.set('ARG',arg);const r=py.runPython(fn+'(ARG)');const a=r.toJs();r.destroy&&r.destroy();return a};
@@ -665,13 +812,13 @@ if(mine[1])res.appendChild(document.createTextNode(mine[1]+'\n\n'));const s=docu
 if(mine[0]==='__NOANSWER__'){s.className='bad';s.textContent='Your code ran, but there is no variable called answer. Put your result in answer.'}
 else{const okv=mine[0]===ref[0];s.className=okv?'ok':'bad';s.textContent=okv?'Correct! +15 XP':'Your code ran, but answer doesn’t match yet. Look at the table above and compare with the question.';if(okv)solved()}
 res.appendChild(s)}}
-catch(e){res.classList.add('err');document.getElementById('tbl').textContent='';const m=String(e.message||e).split('\n').filter(Boolean);res.textContent='Error: '+(m.slice(-1)[0]||'something went wrong')+'\n\nTip: press “Ask Claude for a hint” and it will explain the error.'}
+catch(e){res.classList.add('err');document.getElementById('tbl').textContent='';const m=String(e.message||e).split('\n').filter(Boolean);res.textContent='Error: '+(m.slice(-1)[0]||'something went wrong')+'\n\nTip: press “AI hint” and it will explain the error.'}
 btn.disabled=false};
 document.getElementById('show').onclick=()=>{const res=document.getElementById('res');res.classList.remove('err');
 if(NUM(mode)){const v=LISTS[mode][cur][2]();res.textContent='Answer: '+(Math.round(v*10000)/10000).toLocaleString()+'\nApproach: '+LISTS[mode][cur][1]+'. Try building the formula yourself before moving on.'}
 else{document.getElementById('code').value=(mode==='sql'?SQLC:PYC)[cur][1];res.textContent='Here’s one solution. Read it line by line, then press Run and check. Next time, try first!'}};
 document.getElementById('hint').onclick=async()=>{const c=LISTS[mode][cur];const out=document.getElementById('hintOut');
-const mine=NUM(mode)?'Their answer: '+document.getElementById('xAns').value:'Their code:\n'+document.getElementById('code').value;
+const mine=NUM(mode)?'Their answer: '+document.getElementById('xAns').value+'\nTheir formula in the sheet: '+document.getElementById('fx').value:'Their code:\n'+document.getElementById('code').value;
 const p=PROFILE+'\n\nThey are working on a '+({excel:'Excel/Google Sheets',sql:'SQL (SQLite)',py:'Python pandas',st:'statistics (Excel or Python)'})[mode]+' practice challenge: "'+c[0]+'"\n'+mine+'\nLatest result or error: '+document.getElementById('res').textContent.slice(0,600)+'\n\nGive a helpful HINT, not the full solution. If there is an error, explain what it means in simple words. Under 120 words, plain text.';
 const b=document.getElementById('hint');b.disabled=true;await ask(p,out,{o:{cache:false}});b.disabled=false};
 
@@ -723,9 +870,9 @@ const BADGES=[
 ['10 focus blocks',()=>sum(Object.values(S.focus||{}))>=10],['Quiz 5/5',()=>Object.values(S.quiz||{}).some(v=>v>=5)],
 ['Project shipped',()=>PROJECTS.some((p,pi)=>p[2].every((s,si)=>S.proj[pi+'-'+si]))],
 ['5 applications',()=>(S.apps||[]).filter(a=>a.status!=='To apply').length>=5],
-['First dollar',()=>E.some(e=>e.cur==='USD')],['$100 month',()=>usdMonth()>=100],['$500 month',()=>usdMonth()>=500]];
+['Card shark',()=>(S.rev||0)>=50],['Memory machine',()=>(S.rev||0)>=300],['Sheet wizard',()=>(S.calc||0)>=20],['Own data',()=>!!S.ownData],['Interview ready',()=>(S.iv||0)>=5],['First dollar',()=>E.some(e=>e.cur==='USD')],['$100 month',()=>usdMonth()>=100],['$500 month',()=>usdMonth()>=500]];
 const renderExtras=()=>{
-const ms=[['Study a lesson (press Teach me or mark one done)',actToday('l')>0],['Solve a practice challenge',actToday('c')>0],['Finish a 25-minute focus block',actToday('f')>0]];
+const ms=[['Study a lesson (press Teach me or mark one done)',actToday('l')>0],['Solve a practice challenge',actToday('c')>0],['Review your flashcards',actToday('r')>0],['Finish a 25-minute focus block',actToday('f')>0]];
 document.getElementById('missions').innerHTML=ms.map(m=>'<div class="step" style="cursor:default"><span class="dot" style="'+(m[1]?'background:var(--ok);border-color:var(--ok)':'')+'"></span><span>'+m[0]+(m[1]?' <span class="ok">done</span>':'')+'</span></div>').join('');
 const fc=(S.focus||{})[today()]||0;document.getElementById('tmrCount').textContent=fc?fc+' focus block'+(fc>1?'s':'')+' today':'No focus blocks yet today';
 const got=BADGES.filter(b=>b[1]());document.getElementById('badgeTxt').textContent=got.length+' of '+BADGES.length+' earned';
@@ -746,11 +893,11 @@ document.getElementById('qzMod').innerHTML=MODS.map((m,i)=>'<option value="'+i+'
 const renderQuizBest=()=>{const i=+document.getElementById('qzMod').value;const b=(S.quiz||{})[MODS[i].id];document.getElementById('qzBest').textContent=b!=null?'Your best score in this module: '+b+'/5':'No quiz taken in this module yet.'};
 document.getElementById('qzMod').onchange=renderQuizBest;
 document.getElementById('qzGo').onclick=async()=>{const out=document.getElementById('qzOut');out.textContent='';
-if(!sample){out.textContent='Quizzes need Claude: open the app on claude.ai.';return}
+if(!aiReady()){offMsg(out);return}
 const m=MODS[+document.getElementById('qzMod').value];const lvl=document.getElementById('qzLvl').value;const b=document.getElementById('qzGo');b.disabled=true;
 const status=document.createElement('p');status.className='muted';status.textContent='Writing your quiz…';out.appendChild(status);
 const p=PROFILE+'\n\nWrite a '+lvl+' multiple-choice quiz of exactly 5 questions on the module "'+m.n+'", covering these lessons: '+m.ls.map(l=>l[0]).join('; ')+'. Mix concept questions with practical ones (what does this formula, query or code return; which approach is right at work). Each question has 4 options and exactly one correct answer. Return JSON only: {"questions":[{"q":"question text","options":["A","B","C","D"],"answer":0,"why":"one-sentence explanation"}]} where answer is the 0-based index of the correct option.';
-let data=null;try{data=await sample.json(p,{cache:false})}catch(e){status.textContent=e&&e.code==='rate_limited'?'Claude is busy. Try again in a minute.':'Couldn’t make the quiz. Try again.';b.disabled=false;return}
+let data=null;try{data=await aiJson(p)}catch(e){status.textContent=e&&e.code==='rate_limited'?'The AI is busy. Try again in a minute.':(e&&e.message)||'Couldn’t make the quiz. Try again.';b.disabled=false;return}
 b.disabled=false;const qs=(data&&Array.isArray(data.questions)?data.questions:[]).filter(q=>q&&Array.isArray(q.options)&&q.options.length>=2).slice(0,5);
 if(!qs.length){status.textContent='The quiz came back empty. Try again.';return}
 out.textContent='';const form=document.createElement('form');
@@ -846,11 +993,269 @@ document.getElementById('apForm').addEventListener('submit',e=>{e.preventDefault
 const a={id:'a'+Date.now(),org,role:document.getElementById('apRole').value.trim().slice(0,40),status:document.getElementById('apStatus').value,how:document.getElementById('apHow').value,date:document.getElementById('apDate').value||today()};
 S.apps=S.apps||[];S.apps.push(a);if(a.status!=='To apply')touch(10,'a');else save();document.getElementById('apOrg').value='';document.getElementById('apRole').value='';renderApps()});
 
+/* ---------- built-in sheet: a small Excel formula engine ---------- */
+const CL=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+const CI=s=>{let n=0;for(const ch of s.toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n-1};
+let XC=[];
+const shCols=sh=>sh==='branches'?BCOLS.map(c=>({name:c,vals:BROWS.map(r=>r[c])})):COLS.map(c=>({name:c,vals:SALES.map(r=>r[c])})).concat(XC);
+const shN=sh=>sh==='branches'?BROWS.length:SALES.length;
+class FErr extends Error{}
+const ferr=m=>{throw new FErr(m)};
+const isA=v=>v!=null&&typeof v==='object'&&Array.isArray(v.m);
+const flat=v=>isA(v)?v.m.flat():[v];
+const toN=v=>typeof v==='number'?v:typeof v==='boolean'?+v:v===''||v==null?0:(isNaN(+v)?ferr('#VALUE! "'+v+'" is not a number'):+v);
+const nums=vals=>vals.flatMap(a=>isA(a)?a.m.flat().filter(x=>typeof x==='number'):[toN(a)]);
+const truthy=x=>typeof x==='boolean'?x:typeof x==='number'?x!==0:x===''||x==null?false:ferr('#VALUE! "'+x+'" is not TRUE or FALSE');
+const FRE=/^(?:(\s+)|("(?:[^"]|"")*")|(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|((?:([A-Za-z_]+)!)?(\$?)([A-Za-z]{1,3})(\$?)(\d+)(?::(\$?)([A-Za-z]{1,3})(\$?)(\d+))?(?![A-Za-z0-9_.(!]))|((?:([A-Za-z_]+)!)?\$?([A-Za-z]{1,3}):\$?([A-Za-z]{1,3})(?![A-Za-z0-9_(]))|([A-Za-z_][A-Za-z0-9_.]*)(?=\s*\()|(TRUE|FALSE)(?![A-Za-z0-9_.(])|(<=|>=|<>|[-+*/^&=<>(),;%]))/i;
+const fparse=src=>{let s=String(src).trim();if(s[0]==='=')s=s.slice(1);if(!s)ferr('Type a formula first, e.g. =SUM(F2:F301)');const T=[];
+while(s.length){const m=FRE.exec(s);if(!m)ferr('#NAME? I can’t read "'+s.slice(0,14)+'". Text needs "double quotes".');s=s.slice(m[0].length);
+if(m[1])continue;
+if(m[2]!==undefined)T.push({k:'s',v:m[2].slice(1,-1).replace(/""/g,'"')});
+else if(m[3])T.push({k:'n',v:+m[3]});
+else if(m[4]){const sh=(m[5]||'sales').toLowerCase();const a={c:CI(m[7]),r:+m[9],ca:!!m[6],ra:!!m[8]};
+if(m[11])T.push({k:'rng',sh,a,b:{c:CI(m[11]),r:+m[13],ca:!!m[10],ra:!!m[12]}});else T.push({k:'ref',sh,a})}
+else if(m[14])T.push({k:'col',sh:(m[15]||'sales').toLowerCase(),c1:CI(m[16]),c2:CI(m[17])});
+else if(m[18])T.push({k:'fn',v:m[18].toUpperCase()});
+else if(m[19])T.push({k:'b',v:m[19].toUpperCase()==='TRUE'});
+else T.push({k:'op',v:m[20]===';'?',':m[20]})}
+T.forEach(t=>{if((t.k==='ref'||t.k==='rng'||t.k==='col')&&t.sh!=='sales'&&t.sh!=='branches')ferr('#REF! there is no sheet called '+t.sh)});
+let i=0;const isOp=v=>T[i]&&T[i].k==='op'&&T[i].v===v;const eat=v=>{if(!isOp(v))ferr('#ERROR expected "'+v+'"');i++};
+const cmp=()=>{let a=cat();while(T[i]&&T[i].k==='op'&&['=','<>','<','>','<=','>='].includes(T[i].v)){const op=T[i++].v;a={t:'op',op,a,b:cat()}}return a};
+const cat=()=>{let a=add();while(isOp('&')){i++;a={t:'op',op:'&',a,b:add()}}return a};
+const add=()=>{let a=mul();while(isOp('+')||isOp('-')){const op=T[i++].v;a={t:'op',op,a,b:mul()}}return a};
+const mul=()=>{let a=pw();while(isOp('*')||isOp('/')){const op=T[i++].v;a={t:'op',op,a,b:pw()}}return a};
+const pw=()=>{let a=un();while(isOp('^')){i++;a={t:'op',op:'^',a,b:un()}}return a};
+const un=()=>{if(isOp('-')){i++;return{t:'neg',a:un()}}if(isOp('+')){i++;return un()}let a=pr();while(isOp('%')){i++;a={t:'op',op:'/',a,b:{t:'n',v:100}}}return a};
+const pr=()=>{const t=T[i++];if(!t)ferr('#ERROR the formula ends too early. Check your brackets.');
+if(t.k==='n'||t.k==='s'||t.k==='b')return{t:t.k,v:t.v};
+if(t.k==='ref'||t.k==='rng'||t.k==='col')return Object.assign({},t,{t:t.k});
+if(t.k==='fn'){eat('(');const args=[];if(!isOp(')')){args.push(cmp());while(isOp(',')){i++;args.push(cmp())}}eat(')');return{t:'fn',name:t.v,args}}
+if(t.k==='op'&&t.v==='('){const e=cmp();eat(')');return e}
+ferr('#ERROR unexpected "'+t.v+'"')};
+const ast=cmp();if(i<T.length)ferr('#ERROR unexpected "'+(T[i].v!=null?T[i].v:'')+'"');return ast};
+const cell=(sh,c,r)=>{const cs=shCols(sh);if(c<0||c>=cs.length||r<1||r>shN(sh)+1)return '';if(r===1)return cs[c].name;const v=cs[c].vals[r-2];return v==null?'':v};
+const rowOf=(p,dr)=>p.r+(p.ra?0:dr);
+const map1=(a,f)=>isA(a)?{m:a.m.map(r=>r.map(f))}:f(a);
+const map2=(a,b,f)=>{if(!isA(a)&&!isA(b))return f(a,b);const A=isA(a)?a.m:null,B=isA(b)?b.m:null;if(A&&B&&A.length!==B.length&&A.length>1&&B.length>1)ferr('#VALUE! the two ranges are different sizes');
+const R=Math.max(A?A.length:1,B?B.length:1),C=Math.max(A?A[0].length:1,B?B[0].length:1);const m=[];
+for(let r=0;r<R;r++){const row=[];for(let c=0;c<C;c++){const x=A?A[Math.min(r,A.length-1)][Math.min(c,A[0].length-1)]:a,y=B?B[Math.min(r,B.length-1)][Math.min(c,B[0].length-1)]:b;row.push(f(x,y))}m.push(row)}return{m}};
+const cmpv=(a,b)=>{if(typeof a==='string'||typeof b==='string'){const x=String(a).toLowerCase(),y=String(b).toLowerCase();return x<y?-1:x>y?1:0}const x=toN(a),y=toN(b);return x<y?-1:x>y?1:0};
+const OPS={'+':(a,b)=>toN(a)+toN(b),'-':(a,b)=>toN(a)-toN(b),'*':(a,b)=>toN(a)*toN(b),'/':(a,b)=>{const d=toN(b);if(d===0)ferr('#DIV/0! you are dividing by zero');return toN(a)/d},'^':(a,b)=>Math.pow(toN(a),toN(b)),'&':(a,b)=>(typeof a==='boolean'?(a?'TRUE':'FALSE'):String(a))+(typeof b==='boolean'?(b?'TRUE':'FALSE'):String(b)),
+'=':(a,b)=>cmpv(a,b)===0,'<>':(a,b)=>cmpv(a,b)!==0,'<':(a,b)=>cmpv(a,b)<0,'>':(a,b)=>cmpv(a,b)>0,'<=':(a,b)=>cmpv(a,b)<=0,'>=':(a,b)=>cmpv(a,b)>=0};
+const fev=(n,dr)=>{switch(n.t){
+case 'n':case 's':case 'b':return n.v;
+case 'ref':return cell(n.sh,n.a.c,rowOf(n.a,dr));
+case 'rng':{const N=shN(n.sh)+1;let r1=rowOf(n.a,dr),r2=rowOf(n.b,dr);if(r1>r2)[r1,r2]=[r2,r1];r1=Math.max(1,r1);r2=Math.min(N,r2);const c1=Math.min(n.a.c,n.b.c),c2=Math.max(n.a.c,n.b.c);const m=[];
+for(let r=r1;r<=r2;r++){const row=[];for(let c=c1;c<=c2;c++)row.push(cell(n.sh,c,r));m.push(row)}if(!m.length)m.push([...Array(c2-c1+1)].map(()=>''));return{m}}
+case 'col':{const N=shN(n.sh);const c1=Math.min(n.c1,n.c2),c2=Math.max(n.c1,n.c2);const m=[];for(let r=2;r<=N+1;r++){const row=[];for(let c=c1;c<=c2;c++)row.push(cell(n.sh,c,r));m.push(row)}return{m}}
+case 'neg':return map1(fev(n.a,dr),x=>-toN(x));
+case 'op':return map2(fev(n.a,dr),fev(n.b,dr),OPS[n.op]);
+case 'fn':{const f=FN[n.name];if(!f)ferr('#NAME? '+n.name+' isn’t supported in the built-in sheet yet. Try it in Excel or Google Sheets.');return f(n.args,dr)}}};
+const EV=(a,dr)=>a.map(x=>fev(x,dr));
+const fmean=a=>a.length?sum(a)/a.length:ferr('#DIV/0! there are no numbers');
+const vr=(a,s)=>{if(a.length<2)ferr('#DIV/0! need at least 2 numbers');const m=fmean(a);return sum(a.map(x=>(x-m)**2))/(a.length-(s?1:0))};
+const qtile=(a,p)=>{const s=a.slice().sort((x,y)=>x-y);if(!s.length)ferr('#NUM! no numbers');if(p<0||p>1)ferr('#NUM! out of range');const h=(s.length-1)*p,lo=Math.floor(h);return s[lo]+(h-lo)*((s[lo+1]!==undefined?s[lo+1]:s[lo])-s[lo])};
+const lin=(y,x)=>{const Y=flat(y),X=flat(x);if(Y.length!==X.length)ferr('#N/A the two ranges must be the same size');const P=[];Y.forEach((v,i)=>{if(typeof v==='number'&&typeof X[i]==='number')P.push([X[i],v])});
+if(P.length<2)ferr('#DIV/0! not enough numbers');const mx=fmean(P.map(p=>p[0])),my=fmean(P.map(p=>p[1]));let sxy=0,sxx=0,syy=0;P.forEach(([a,b])=>{sxy+=(a-mx)*(b-my);sxx+=(a-mx)**2;syy+=(b-my)**2});return{b:sxy/sxx,a:my-sxy/sxx*mx,r:sxy/Math.sqrt(sxx*syy)}};
+const crit=c=>{if(typeof c==='number')return v=>typeof v==='number'?v===c:String(v)===String(c);if(typeof c==='boolean')return v=>v===c;
+const m=String(c).match(/^(<=|>=|<>|<|>|=)?([\s\S]*)$/);const op=m[1]||'=',val=m[2];const n=val.trim()!==''&&!isNaN(+val)?+val:null;
+if(n!==null)return v=>{const x=typeof v==='number'?v:(v!==''&&v!=null&&!isNaN(+v)?+v:null);if(x===null)return op==='<>';return OPS[op](x,n)};
+const low=val.toLowerCase();if(op==='='||op==='<>'){const rx=/[*?]/.test(val)?new RegExp('^'+low.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\?/g,'.')+'$'):null;
+const f=v=>{const s=String(v==null?'':v).toLowerCase();return rx?rx.test(s):s===low};return op==='='?f:v=>!f(v)}
+return v=>OPS[op](String(v==null?'':v).toLowerCase(),low)};
+const ifs=(a,dr,from)=>{const v=EV(a,dr);if((v.length-from)%2||v.length-from<2)ferr('#N/A give the conditions in pairs: range, criteria');let mask=null;
+for(let k=from;k<v.length;k+=2){const f=crit(v[k+1]);const mk=flat(v[k]).map(f);if(mask&&mask.length!==mk.length)ferr('#VALUE! all ranges must be the same size');mask=mask?mask.map((x,i)=>x&&mk[i]):mk}return{v,mask}};
+const agg=f=>(a,dr)=>f(nums(EV(a,dr)));
+const m1=f=>(a,dr)=>map1(fev(a[0],dr),x=>f(toN(x)));
+const t1=f=>(a,dr)=>{const v=EV(a,dr);return map1(v[0],x=>f(typeof x==='boolean'?(x?'TRUE':'FALSE'):String(x==null?'':x),v))};
+const frnd=dir=>(a,dr)=>{const v=EV(a,dr);const d=v[1]===undefined?0:toN(v[1]),p=10**d;return map1(v[0],x=>{const y=toN(x),z=Math.abs(y)*p;return Math.sign(y)*(dir===0?Math.round(z+1e-9):dir>0?Math.ceil(z-1e-9):Math.floor(z+1e-9))/p})};
+const dpart=k=>m1o(x=>{const m=String(x).match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)ferr('#VALUE! "'+x+'" is not a date');return +m[k]});
+function m1o(f){return (a,dr)=>map1(fev(a[0],dr),f)}
+const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x))};
+const ncdf=z=>0.5*(1+erf(z/Math.SQRT2));
+const ninv=p=>{if(p<=0||p>=1)ferr('#NUM! probability must be between 0 and 1');const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416],pl=0.02425;let q,r;
+if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)};
+const lookIdx=(L,x)=>L.findIndex(y=>y!==''&&cmpv(x,y)===0);
+const FN={
+SUM:agg(sum),AVERAGE:agg(fmean),MIN:agg(n=>n.length?Math.min(...n):0),MAX:agg(n=>n.length?Math.max(...n):0),COUNT:agg(n=>n.length),
+COUNTA:(a,dr)=>EV(a,dr).flatMap(flat).filter(x=>x!==''&&x!=null).length,
+COUNTBLANK:(a,dr)=>EV(a,dr).flatMap(flat).filter(x=>x===''||x==null).length,
+MEDIAN:agg(n=>qtile(n,.5)),
+'MODE.SNGL':agg(n=>{const c=new Map;let b=null,bc=0;n.forEach(x=>{const k=(c.get(x)||0)+1;c.set(x,k);if(k>bc){bc=k;b=x}});return bc>1?b:ferr('#N/A no value repeats')}),
+'STDEV.S':agg(n=>Math.sqrt(vr(n,1))),'STDEV.P':agg(n=>Math.sqrt(vr(n,0))),'VAR.S':agg(n=>vr(n,1)),'VAR.P':agg(n=>vr(n,0)),
+PRODUCT:agg(n=>n.reduce((x,y)=>x*y,1)),
+ROUND:frnd(0),ROUNDUP:frnd(1),ROUNDDOWN:frnd(-1),
+ABS:m1(Math.abs),SQRT:m1(x=>x<0?ferr('#NUM! square root of a negative number'):Math.sqrt(x)),LN:m1(Math.log),LOG10:m1(Math.log10),EXP:m1(Math.exp),INT:m1(Math.floor),
+POWER:(a,dr)=>{const v=EV(a,dr);return map2(v[0],v[1],(x,y)=>toN(x)**toN(y))},
+MOD:(a,dr)=>{const v=EV(a,dr);return map2(v[0],v[1],(x,y)=>{x=toN(x);y=toN(y);if(!y)ferr('#DIV/0!');return x-y*Math.floor(x/y)})},
+IF:(a,dr)=>{const c=fev(a[0],dr);if(!isA(c))return truthy(c)?(a[1]?fev(a[1],dr):true):(a[2]?fev(a[2],dr):false);
+const t=a[1]?fev(a[1],dr):true,f=a[2]?fev(a[2],dr):false;return{m:c.m.map((r,i)=>r.map((x,j)=>{const y=truthy(x)?t:f;return isA(y)?y.m[Math.min(i,y.m.length-1)][Math.min(j,y.m[0].length-1)]:y}))}},
+IFS:(a,dr)=>{for(let k=0;k+1<a.length;k+=2)if(truthy(fev(a[k],dr)))return fev(a[k+1],dr);ferr('#N/A no condition was TRUE')},
+AND:(a,dr)=>EV(a,dr).flatMap(flat).every(truthy),OR:(a,dr)=>EV(a,dr).flatMap(flat).some(truthy),NOT:(a,dr)=>map1(fev(a[0],dr),x=>!truthy(x)),
+IFERROR:(a,dr)=>{try{return fev(a[0],dr)}catch(e){if(e instanceof FErr)return fev(a[1],dr);throw e}},
+SUMIF:(a,dr)=>{const v=EV(a,dr);const rg=flat(v[0]),f=crit(v[1]),sr=v[2]!==undefined?flat(v[2]):rg;return sum(rg.map((x,i)=>f(x)&&typeof sr[i]==='number'?sr[i]:0))},
+COUNTIF:(a,dr)=>{const v=EV(a,dr);return flat(v[0]).filter(crit(v[1])).length},
+AVERAGEIF:(a,dr)=>{const v=EV(a,dr);const rg=flat(v[0]),f=crit(v[1]),sr=v[2]!==undefined?flat(v[2]):rg;return fmean(sr.filter((x,i)=>f(rg[i])&&typeof x==='number'))},
+SUMIFS:(a,dr)=>{const {v,mask}=ifs(a,dr,1);return sum(flat(v[0]).map((x,i)=>mask[i]&&typeof x==='number'?x:0))},
+COUNTIFS:(a,dr)=>ifs(a,dr,0).mask.filter(Boolean).length,
+AVERAGEIFS:(a,dr)=>{const {v,mask}=ifs(a,dr,1);return fmean(flat(v[0]).filter((x,i)=>mask[i]&&typeof x==='number'))},
+MAXIFS:(a,dr)=>{const {v,mask}=ifs(a,dr,1);const n=flat(v[0]).filter((x,i)=>mask[i]&&typeof x==='number');return n.length?Math.max(...n):0},
+MINIFS:(a,dr)=>{const {v,mask}=ifs(a,dr,1);const n=flat(v[0]).filter((x,i)=>mask[i]&&typeof x==='number');return n.length?Math.min(...n):0},
+SUMPRODUCT:(a,dr)=>{const v=EV(a,dr).map(flat);const n=v[0].length;if(v.some(x=>x.length!==n))ferr('#VALUE! the ranges are different sizes');let s=0;for(let i=0;i<n;i++){let p=1;for(const x of v){const y=x[i];p*=typeof y==='number'?y:typeof y==='boolean'?+y:0}s+=p}return s},
+CORREL:(a,dr)=>{const v=EV(a,dr);return lin(v[0],v[1]).r},SLOPE:(a,dr)=>{const v=EV(a,dr);return lin(v[0],v[1]).b},INTERCEPT:(a,dr)=>{const v=EV(a,dr);return lin(v[0],v[1]).a},RSQ:(a,dr)=>{const v=EV(a,dr);return lin(v[0],v[1]).r**2},
+'FORECAST.LINEAR':(a,dr)=>{const v=EV(a,dr);const L=lin(v[1],v[2]);return map1(v[0],x=>L.a+L.b*toN(x))},
+'QUARTILE.INC':(a,dr)=>{const v=EV(a,dr);return qtile(nums([v[0]]),toN(v[1])/4)},'PERCENTILE.INC':(a,dr)=>{const v=EV(a,dr);return qtile(nums([v[0]]),toN(v[1]))},
+LARGE:(a,dr)=>{const v=EV(a,dr);const s=nums([v[0]]).sort((x,y)=>y-x);const k=toN(v[1]);return s[k-1]!==undefined?s[k-1]:ferr('#NUM! k is out of range')},
+SMALL:(a,dr)=>{const v=EV(a,dr);const s=nums([v[0]]).sort((x,y)=>x-y);const k=toN(v[1]);return s[k-1]!==undefined?s[k-1]:ferr('#NUM! k is out of range')},
+STANDARDIZE:(a,dr)=>{const v=EV(a,dr);return map1(v[0],x=>(toN(x)-toN(v[1]))/toN(v[2]))},
+'NORM.S.DIST':(a,dr)=>{const v=EV(a,dr);return map1(v[0],z=>ncdf(toN(z)))},'NORM.S.INV':(a,dr)=>ninv(toN(fev(a[0],dr))),
+'CONFIDENCE.NORM':(a,dr)=>{const v=EV(a,dr).map(toN);return ninv(1-v[0]/2)*v[1]/Math.sqrt(v[2])},
+LEFT:t1((s,v)=>s.slice(0,v[1]===undefined?1:toN(v[1]))),RIGHT:t1((s,v)=>{const n=v[1]===undefined?1:toN(v[1]);return n?s.slice(-n):''}),MID:t1((s,v)=>s.substr(toN(v[1])-1,toN(v[2]))),
+LEN:t1(s=>s.length),UPPER:t1(s=>s.toUpperCase()),LOWER:t1(s=>s.toLowerCase()),TRIM:t1(s=>s.trim().replace(/\s+/g,' ')),PROPER:t1(s=>s.toLowerCase().replace(/(^|[^a-z])([a-z])/g,(m,p,c)=>p+c.toUpperCase())),
+CONCAT:(a,dr)=>EV(a,dr).flatMap(flat).map(String).join(''),TEXT:t1(s=>s),VALUE:(a,dr)=>map1(fev(a[0],dr),toN),
+YEAR:dpart(1),MONTH:dpart(2),DAY:dpart(3),
+ISNUMBER:m1o(x=>typeof x==='number'),ISBLANK:m1o(x=>x===''||x==null),
+UNIQUE:(a,dr)=>{const seen=new Set,out=[];flat(fev(a[0],dr)).forEach(x=>{const k=typeof x+':'+String(x).toLowerCase();if(x!==''&&!seen.has(k)){seen.add(k);out.push([x])}});return{m:out.length?out:[['']]}},
+FILTER:(a,dr)=>{const v=fev(a[0],dr),C=flat(fev(a[1],dr));const M=isA(v)?v.m:[[v]];if(C.length!==M.length)ferr('#VALUE! the condition must be the same size as the range');const out=M.filter((r,i)=>truthy(C[i]));return out.length?{m:out}:(a[2]?fev(a[2],dr):ferr('#CALC! nothing matched'))},
+ROWS:(a,dr)=>{const v=fev(a[0],dr);return isA(v)?v.m.length:1},
+XLOOKUP:(a,dr)=>{const v=EV(a,dr);const L=flat(v[1]),R=flat(v[2]);return map1(v[0],x=>{const i=lookIdx(L,x);return i<0?(v[3]!==undefined?v[3]:ferr('#N/A "'+x+'" not found')):R[i]})},
+VLOOKUP:(a,dr)=>{const v=EV(a,dr);if(!isA(v[1]))ferr('#VALUE! the table must be a range');const M=v[1].m,c=toN(v[2])-1;return map1(v[0],x=>{const r=M.find(row=>row[0]!==''&&cmpv(row[0],x)===0);if(!r)ferr('#N/A "'+x+'" not found');if(c<0||c>=r.length)ferr('#REF! column number is outside the table');return r[c]})},
+MATCH:(a,dr)=>{const v=EV(a,dr);const L=flat(v[1]);return map1(v[0],x=>{const i=lookIdx(L,x);if(i<0)ferr('#N/A "'+x+'" not found');return i+1})},
+INDEX:(a,dr)=>{const v=EV(a,dr);const M=isA(v[0])?v[0].m:[[v[0]]];const r=toN(v[1]);if(v[2]===undefined&&M.length===1){const x=M[0][r-1];return x!==undefined?x:ferr('#REF! outside the range')}
+const c=v[2]===undefined?1:toN(v[2]);const x=M[r-1]&&M[r-1][c-1];return x!==undefined?x:ferr('#REF! outside the range')}};
+Object.assign(FN,{STDEV:FN['STDEV.S'],VAR:FN['VAR.S'],MODE:FN['MODE.SNGL'],QUARTILE:FN['QUARTILE.INC'],PERCENTILE:FN['PERCENTILE.INC'],CONCATENATE:FN.CONCAT,PEARSON:FN.CORREL,AVERAGEA:FN.AVERAGE,FORECAST:FN['FORECAST.LINEAR']});
+const fshow=v=>{if(isA(v)){const f=v.m.flat();return f.length===1?fshow(f[0]):'A list of '+v.m.length+' row'+(v.m.length===1?'':'s')+': '+f.slice(0,8).map(fshow).join(', ')+(f.length>8?', …':'')+'\nWrap it in a function like SUM( ) or COUNTA( ) to get one number.'}
+if(typeof v==='number')return (Math.round(v*1e6)/1e6).toLocaleString(undefined,{maximumFractionDigits:6});if(typeof v==='boolean')return v?'TRUE':'FALSE';return String(v)};
+const fcalc=f=>{let v=fev(fparse(f),0);if(isA(v)&&v.m.flat().length===1)v=v.m[0][0];return v};
+const xcRecalc=()=>{XC=[];(S.xcols||[]).forEach(x=>{try{const t=fparse(x.f);const vals=[];for(let d=0;d<SALES.length;d++){try{let v=fev(t,d);if(isA(v))v=v.m.flat()[0];vals.push(v)}catch(e){vals.push('#ERR')}}XC.push({name:x.name,f:x.f,vals})}catch(e){}})};
+let shSheet='sales',lastFx=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const renderGrid=()=>{const cs=shCols(shSheet),N=shN(shSheet);let h='<table><thead><tr><th></th>'+cs.map((c,i)=>'<th data-col="'+i+'" title="Insert the whole column">'+CL(i)+'</th>').join('')+'</tr></thead><tbody><tr class="hd"><th>1</th>'+cs.map((c,i)=>'<td data-c="'+i+'" data-r="1">'+esc(c.name)+'</td>').join('')+'</tr>';
+for(let r=0;r<N;r++)h+='<tr><th>'+(r+2)+'</th>'+cs.map((c,i)=>{const v=c.vals[r];return '<td data-c="'+i+'" data-r="'+(r+2)+'">'+esc(typeof v==='number'?Math.round(v*100)/100:v==null?'':v)+'</td>'}).join('')+'</tr>';
+document.getElementById('grid').innerHTML=h+'</tbody></table>';
+document.getElementById('xcList').textContent=(S.xcols||[]).length?'Your columns: ':'';(S.xcols||[]).forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.cssText='min-height:36px;margin:4px 6px 0 0';b.textContent=CL(COLS.length+i)+' '+x.name+' ('+x.f+') ×';b.setAttribute('aria-label','Remove column '+x.name);b.onclick=()=>{S.xcols.splice(i,1);save();xcRecalc();renderGrid()};document.getElementById('xcList').appendChild(b)})};
+const insRef=txt=>{const el=lastFx||document.getElementById('fx');const s=el.selectionStart!=null?el.selectionStart:el.value.length,e=el.selectionEnd!=null?el.selectionEnd:s;let v=el.value;if(!v&&el.id!=='xcName')txt='='+txt;el.value=v.slice(0,s)+txt+v.slice(e);el.focus();const p=s+txt.length;el.setSelectionRange(p,p)};
+['fx','xcF'].forEach(id=>document.getElementById(id).addEventListener('focus',e=>lastFx=e.target));
+document.getElementById('grid').addEventListener('click',e=>{const pre=shSheet==='branches'?'branches!':'';const th=e.target.closest('[data-col]');if(th){const L=CL(+th.dataset.col);insRef(pre+L+'2:'+L+(shN(shSheet)+1));return}
+const td=e.target.closest('td[data-c]');if(td)insRef(pre+CL(+td.dataset.c)+td.dataset.r)});
+document.getElementById('shTabs').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(!b)return;shSheet=b.dataset.sh;document.querySelectorAll('#shTabs button').forEach(x=>x.classList.toggle('on',x===b));renderGrid()});
+let fxLast=null;
+const fxRun=()=>{const out=document.getElementById('fxOut');out.classList.remove('err');fxLast=null;try{const v=fcalc(document.getElementById('fx').value);fxLast=typeof v==='number'?v:null;out.textContent='= '+fshow(v);S.calc=(S.calc||0)+1;save()}catch(e){out.classList.add('err');out.textContent=e instanceof FErr?e.message:'Something went wrong: '+e.message}};
+document.getElementById('fxGo').onclick=fxRun;
+document.getElementById('fx').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fxRun()}});
+document.getElementById('fxUse').onclick=()=>{fxRun();if(fxLast!==null){document.getElementById('xAns').value=String(Math.round(fxLast*10000)/10000);document.getElementById('run').click()}};
+document.getElementById('xcAdd').onclick=()=>{const out=document.getElementById('fxOut');out.classList.remove('err');const name=document.getElementById('xcName').value.trim().slice(0,30)||'new_col';const f=document.getElementById('xcF').value.trim();
+try{const t=fparse(f);let v=fev(t,0);if(isA(v))v=v.m.flat()[0];S.xcols=S.xcols||[];S.xcols.push({name,f:f[0]==='='?f:'='+f});save();xcRecalc();renderGrid();
+out.textContent='Added column '+CL(COLS.length+S.xcols.length-1)+' "'+name+'" for all '+SALES.length+' rows. Row 2 = '+fshow(v)+'. Use it in formulas, e.g. =SUM('+CL(COLS.length+S.xcols.length-1)+'2:'+CL(COLS.length+S.xcols.length-1)+(SALES.length+1)+')';document.getElementById('xcName').value='';document.getElementById('xcF').value=''}
+catch(e){out.classList.add('err');out.textContent=e instanceof FErr?e.message:'Something went wrong: '+e.message}};
+
+/* ---------- playground ---------- */
+let pgMode='sql',pgLast=null;const myT=[];
+const PGS={sql:[['Revenue by branch','SELECT branch, SUM(qty*unit_price) AS revenue\nFROM sales\nGROUP BY branch\nORDER BY revenue DESC'],['Monthly trend','SELECT substr(date,1,7) AS month, SUM(qty*unit_price) AS revenue\nFROM sales\nGROUP BY month\nORDER BY month'],['Top 10 products','SELECT product, SUM(qty) AS units\nFROM sales\nGROUP BY product\nORDER BY units DESC\nLIMIT 10'],['Join branches','SELECT b.region, COUNT(*) AS orders\nFROM sales s JOIN branches b ON s.branch = b.branch\nGROUP BY b.region']],
+py:[['Describe data','result = df.describe()'],['Pivot table',"df['revenue'] = df.qty * df.unit_price\nresult = pd.pivot_table(df, values='revenue', index='branch', columns='payment', aggfunc='sum').round(0)"],['Missing values','result = df.isna().sum()'],['Payment share',"result = df['payment'].value_counts(normalize=True).round(3)"]]};
+const renderSnips=()=>{const el=document.getElementById('pgSnips');el.textContent='';PGS[pgMode].forEach(s=>{const b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.minHeight='36px';b.textContent=s[0];b.onclick=()=>{document.getElementById('pgCode').value=s[1]};el.appendChild(b)});
+myT.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.minHeight='36px';b.textContent='Look at '+t;b.onclick=()=>{document.getElementById('pgCode').value=pgMode==='sql'?'SELECT * FROM '+t+' LIMIT 20':'result = '+t+'.head(20)\nprint('+t+'.shape)'};el.appendChild(b)})};
+document.getElementById('pgMode').addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b)return;pgMode=b.dataset.pm;document.querySelectorAll('#pgMode button').forEach(x=>x.classList.toggle('on',x===b));
+document.getElementById('pgLab').textContent=pgMode==='sql'?'SQL query (any table above)':'Python (df = sales, branches, and your uploads by name; put what you want to see in a variable called result)';
+const c=document.getElementById('pgCode');if(!c.value.trim()||PGS.sql.concat(PGS.py).some(s=>s[1]===c.value))c.value=PGS[pgMode][0][1];renderSnips()});
+document.getElementById('pgCode').value=PGS.sql[0][1];
+document.getElementById('pgRun').onclick=async()=>{const res=document.getElementById('pgRes');res.classList.remove('err');document.getElementById('pgBars').textContent='';const b=document.getElementById('pgRun');b.disabled=true;
+try{await loadPy()}catch(e){b.disabled=false;return}res.textContent='Running…';const code=document.getElementById('pgCode').value;
+try{if(pgMode==='sql'){const r=pyRun('free_sql',code);drawTable(r[0],'pgTbl');pgLast={t:r[0],csv:r[2]};res.textContent=r[1]+' row'+(r[1]===1?'':'s')+(r[1]>200?' (showing the first 200)':'')}
+else{const r=pyRun('free_py',code);drawTable(r[1],'pgTbl');pgLast=r[1]!=='null'?{t:r[1],csv:r[2]}:null;res.textContent=(r[0]||'')+(r[1]==='null'&&!r[0]?'Done. Put what you want to see in a variable called result, or print() it.':'')}touch(2)}
+catch(e){res.classList.add('err');document.getElementById('pgTbl').textContent='';pgLast=null;const m=String(e.message||e).split('\n').filter(Boolean);res.textContent='Error: '+(m.slice(-1)[0]||'something went wrong')+'\nPress “AI explain or fix” for help.'}b.disabled=false};
+document.getElementById('pgChart').onclick=()=>{const el=document.getElementById('pgBars');el.textContent='';if(!pgLast){el.textContent='Run something first.';return}const t=JSON.parse(pgLast.t);
+const vi=t.cols.findIndex((c,i)=>i>0&&t.rows.some(r=>typeof r[i]==='number'));if(vi<0){el.textContent='I need a table with a label column and a number column, e.g. branch and revenue.';return}
+const rows=t.rows.slice(0,25),mx=Math.max(...rows.map(r=>Math.abs(+r[vi]||0)),1);
+el.innerHTML='<p class="muted" style="margin-top:12px">'+esc(t.cols[vi])+' by '+esc(t.cols[0])+(t.rows.length>25?' (first 25)':'')+'</p>'+rows.map(r=>'<div class="b"><span title="'+esc(r[0])+'">'+esc(r[0])+'</span><div class="t"><i style="width:'+(Math.abs(+r[vi]||0)/mx*100)+'%"></i></div><span>'+(+r[vi]||0).toLocaleString(undefined,{maximumFractionDigits:2})+'</span></div>').join('')};
+const download=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+document.getElementById('pgDl').onclick=()=>{if(!pgLast||!pgLast.csv){document.getElementById('pgRes').textContent='Run something that returns a table first.';return}download('result.csv',pgLast.csv,'text/csv')};
+document.getElementById('pgAi').onclick=async()=>{const out=document.getElementById('pgAiOut');if(!pgLast){out.textContent='Run something that returns a table first.';return}
+const p=PROFILE+'\n\nThey ran this '+(pgMode==='sql'?'SQL':'Python')+':\n'+document.getElementById('pgCode').value+'\n\nResult (CSV, may be cut):\n'+pgLast.csv.slice(0,4000)+'\n\nWrite: 3 to 5 clear business insights a manager would care about, each with the number that supports it; the one chart that would show it best; and one follow-up question worth analysing next. Plain text, under 230 words.';
+const b=document.getElementById('pgAi');b.disabled=true;await ask(p,out,{o:{cache:false}});b.disabled=false};
+document.getElementById('pgFix').onclick=async()=>{const out=document.getElementById('pgAiOut');const p=PROFILE+'\n\nThey wrote this '+(pgMode==='sql'?'SQL (SQLite; tables: sales, branches'+(myT.length?', '+myT.join(', '):'')+')':'Python pandas code (df = sales, branches'+(myT.length?', '+myT.join(', '):'')+'; output goes in a variable called result)')+':\n'+document.getElementById('pgCode').value+'\n\nOutput or error: '+document.getElementById('pgRes').textContent.slice(0,700)+'\n\nIf there is an error, explain it simply and give the corrected code. If it works, explain what it does line by line and suggest one improvement. Under 220 words, plain text; put code on its own lines.';
+const b=document.getElementById('pgFix');b.disabled=true;await ask(p,out,{o:{cache:false}});b.disabled=false};
+document.getElementById('csvIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const msg=document.getElementById('csvMsg');
+if(f.size>15e6){msg.textContent='That file is over 15 MB. Try a smaller one.';return}
+let name=f.name.replace(/\.[^.]*$/,'').toLowerCase().replace(/[^a-z0-9_]+/g,'_').replace(/^_+|_+$/g,'')||'mydata';if(/^\d/.test(name))name='d_'+name;if(['sales','branches','df','pd','np','result','answer'].includes(name))name='my_'+name;
+msg.textContent='Loading '+f.name+'…';try{await loadPy()}catch(err){msg.textContent='The engine didn’t load. Check your internet.';return}
+try{const text=await f.text();const r=JSON.parse(pyRun('load_csv',JSON.stringify([name,text])));if(!myT.includes(name))myT.push(name);
+msg.textContent='Loaded “'+name+'”: '+r.rows.toLocaleString()+' rows, '+r.cols.length+' columns ('+r.cols.slice(0,8).join(', ')+(r.cols.length>8?', …':'')+'). Use it as a SQL table or a Python variable called '+name+'.';
+document.getElementById('myTables').textContent=', '+myT.join(', ');renderSnips();document.getElementById('pgCode').value=pgMode==='sql'?'SELECT * FROM '+name+' LIMIT 20':'result = '+name+'.describe(include="all")';
+if(!S.ownData){S.ownData=today();touch(10)}}catch(err){const m=String(err.message||err).split('\n').filter(Boolean);msg.textContent='Couldn’t read that file as CSV: '+(m.slice(-1)[0]||'')}});
+renderSnips();
+
+/* ---------- flashcards and notes ---------- */
+const CARDS=[];CHEATS.forEach((d,di)=>d[1].forEach((it,ii)=>CARDS.push({id:di+'-'+ii,deck:d[0],f:it[0],h:it[2],b:it[1]})));
+document.getElementById('fcDeck').innerHTML='<option value="all">All decks ('+CARDS.length+' cards)</option>'+CHEATS.map(d=>'<option>'+esc(d[0])+'</option>').join('');
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const GAPS=[0,1,3,7,14,30];let fcQ=[],fcCur=null;
+const fcBuild=()=>{const dk=document.getElementById('fcDeck').value;S.cards=S.cards||{};const C=CARDS.filter(c=>dk==='all'||c.deck===dk);
+fcQ=C.filter(c=>S.cards[c.id]&&S.cards[c.id].d<=today()).concat(C.filter(c=>!S.cards[c.id]).slice(0,10));fcNext()};
+const fcNext=()=>{fcCur=fcQ.shift()||null;const $=id=>document.getElementById(id);$('fcBack').classList.add('hide');$('fcAgain').classList.add('hide');$('fcGot').classList.add('hide');$('fcAiOut').textContent='';
+if(!fcCur){$('fcTag').textContent='';$('fcFront').textContent='All done for now.';const nx=Object.values(S.cards||{}).map(c=>c.d).filter(d=>d>today()).sort()[0];$('fcHint').textContent='Cards you know come back later, right before you’d forget them.'+(nx?' Next review: '+nx+'.':'');$('fcShow').classList.add('hide');$('fcAi').classList.add('hide');$('fcLeft').textContent='0 cards left today';return}
+$('fcShow').classList.remove('hide');$('fcAi').classList.remove('hide');$('fcTag').textContent=fcCur.deck+(S.cards[fcCur.id]?'':' · new card');$('fcFront').textContent=fcCur.f;$('fcHint').textContent=fcCur.h+'. Say the formula or code out loud, then check.';$('fcBack').textContent=fcCur.b;$('fcLeft').textContent=(fcQ.length+1)+' card'+(fcQ.length?'s':'')+' left today'};
+document.getElementById('fcDeck').onchange=fcBuild;
+document.getElementById('fcShow').onclick=()=>{['fcBack','fcAgain','fcGot'].forEach(i=>document.getElementById(i).classList.remove('hide'));document.getElementById('fcShow').classList.add('hide')};
+document.getElementById('fcGot').onclick=()=>{const old=S.cards[fcCur.id];const b=old?Math.min(5,old.b+1):1;S.cards[fcCur.id]={b,d:addDays(GAPS[b])};S.rev=(S.rev||0)+1;touch(1,'r');fcNext()};
+document.getElementById('fcAgain').onclick=()=>{S.cards[fcCur.id]={b:0,d:today()};S.rev=(S.rev||0)+1;fcQ.push(fcCur);touch(0,'r');fcNext()};
+document.getElementById('fcAi').onclick=async()=>{if(!fcCur)return;const p=PROFILE+'\n\nExplain "'+fcCur.f+'" ('+fcCur.h+'; syntax: '+fcCur.b+') with one worked example on their sales data and one tip for remembering it. Under 140 words, plain text.';const b=document.getElementById('fcAi');b.disabled=true;await ask(p,document.getElementById('fcAiOut'),{o:{cache:true}});b.disabled=false};
+let noteT=0;document.getElementById('lNote').addEventListener('input',e=>{if(!curL)return;S.notes=S.notes||{};const v=e.target.value.slice(0,5000);if(v.trim())S.notes[curL.id]=v;else delete S.notes[curL.id];clearTimeout(noteT);noteT=setTimeout(save,600)});
+const renderNotes=()=>{const q=document.getElementById('ntSearch').value.trim().toLowerCase();const el=document.getElementById('ntList');el.textContent='';
+const N=Object.entries(S.notes||{}).map(([id,t])=>({id,t,l:LESSONS.find(l=>l.id===id)})).filter(n=>n.l&&(!q||(n.t+' '+n.l.t).toLowerCase().includes(q)));
+if(!N.length){const p=document.createElement('p');p.className='muted';p.textContent=q?'No notes match.':'No notes yet. Open any lesson and write in “My notes”.';el.appendChild(p);return}
+N.forEach(n=>{const d=document.createElement('div');d.style.cssText='border-top:1px solid var(--line);padding:10px 0';const b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.minHeight='36px';b.textContent=n.l.t;b.onclick=()=>{openLesson(n.id);location.hash='learn'};
+const t=document.createElement('p');t.style.cssText='white-space:pre-wrap;margin:6px 0 0';t.textContent=n.t;d.append(b,t);el.appendChild(d)})};
+document.getElementById('ntSearch').addEventListener('input',renderNotes);
+
+/* ---------- AI review in practice ---------- */
+document.getElementById('aiRev').onclick=async()=>{const c=LISTS[mode][cur];const out=document.getElementById('hintOut');
+const mine=NUM(mode)?'Their answer: '+document.getElementById('xAns').value+'\nTheir formula: '+document.getElementById('fx').value:'Their code:\n'+document.getElementById('code').value;
+const p=PROFILE+'\n\nReview the student’s work on this '+({excel:'Excel',sql:'SQL (SQLite)',py:'Python pandas',st:'statistics'})[mode]+' challenge: "'+c[0]+'"\nA reference approach: '+(NUM(mode)?c[1]:c[1])+'\n'+mine+'\nLatest result: '+document.getElementById('res').textContent.slice(0,500)+'\n\nSay: 1) is it correct and why, 2) what is good, 3) a cleaner or more professional way to write it (show it), 4) one tip a senior analyst would give. Under 180 words, plain text.';
+const b=document.getElementById('aiRev');b.disabled=true;await ask(p,out,{o:{cache:false}});b.disabled=false};
+
+/* ---------- mock interview ---------- */
+let ivH=[];
+document.getElementById('ivGo').onclick=async()=>{const type=document.getElementById('ivType').value;const out=document.getElementById('ivOut');
+ivH=[{role:'user',content:PROFILE+'\n\nRun a realistic mock interview for: '+type+'. You are a friendly but honest Nigerian interviewer. Ask ONE question at a time. After each answer: score it out of 10, one line on what was good, one line on how to improve, a short model answer, then the next question. After the 5th answer, give an overall score and the 3 things to practise. Plain text. Start now with a one-line welcome and question 1 only.'}];
+const b=document.getElementById('ivGo');b.disabled=true;const t=await ask(ivH,out,{prefix:'Interviewer: ',o:{cache:false}});b.disabled=false;if(t)ivH.push({role:'assistant',content:t});else ivH=[]};
+document.getElementById('ivSend').onclick=async()=>{const a=document.getElementById('ivIn').value.trim();if(!a)return;const out=document.getElementById('ivOut');if(!ivH.length){out.textContent='Press “Start interview” first.';return}
+ivH.push({role:'user',content:'My answer: '+a});const prior=out.textContent;document.getElementById('ivIn').value='';const b=document.getElementById('ivSend');b.disabled=true;
+const t=await ask(ivH,out,{prefix:prior+'\n\nYou: '+a+'\n\nInterviewer: ',o:{cache:false}});b.disabled=false;if(t){ivH.push({role:'assistant',content:t});S.iv=(S.iv||0)+1;touch(5,'i')}else ivH.pop()};
+
+/* ---------- setup: AI key and backup ---------- */
+const HOW={gemini:['Free Gemini key: 1) Go to ','https://aistudio.google.com/apikey','aistudio.google.com/apikey',' and sign in with your Google account. 2) Press “Create API key”. 3) Copy it and paste it below.'],
+groq:['Free Groq key: 1) Go to ','https://console.groq.com/keys','console.groq.com/keys',' and sign up. 2) Press “Create API Key”. 3) Copy it and paste it below.']};
+const renderSetup=()=>{const st=document.getElementById('aiState');st.textContent=sample?'AI is on: using Claude (you’re on claude.ai).'+(AIC.key?' Your free key is saved for when you use the app elsewhere.':''):AIC.key?'AI is on: '+aiName()+(AIC.model?' ('+AIC.model+')':'')+'.':'AI is off in this browser.';st.className=aiReady()?'ok':'bad';
+document.getElementById('aiProv').value=AIC.p||'gemini';howText();document.getElementById('aiKey').placeholder=AIC.key?'A key is saved. Paste a new one to replace it.':'Paste your key here';updateAiNote()};
+const howText=()=>{const h=HOW[document.getElementById('aiProv').value];const el=document.getElementById('aiHow');el.textContent=h[0];const a=document.createElement('a');a.href=h[1];a.target='_blank';a.rel='noopener';a.textContent=h[2];el.append(a,h[3])};
+document.getElementById('aiProv').onchange=howText;
+document.getElementById('aiSave').onclick=async()=>{const out=document.getElementById('aiOut');out.classList.remove('err');const key=document.getElementById('aiKey').value.trim();const p=document.getElementById('aiProv').value;
+if(!key&&!AIC.key){out.textContent='Paste a key first.';return}if(key){AIC={p,key,model:''}}else{AIC.p=p;AIC.model=''}saveAIC();document.getElementById('aiKey').value='';
+const b=document.getElementById('aiSave');b.disabled=true;out.textContent='Testing…';try{const t=await aiText([{role:'user',content:'Reply with exactly: Ready to teach!'}]);out.textContent='It works. The AI said: '+clean(t).slice(0,80)}catch(e){out.classList.add('err');out.textContent=e.message}b.disabled=false;renderSetup()};
+document.getElementById('aiDel').onclick=()=>{AIC={p:AIC.p,key:'',model:''};saveAIC();document.getElementById('aiOut').textContent='Key removed from this browser.';renderSetup()};
+const updateAiNote=()=>document.getElementById('noAi').classList.toggle('hide',aiReady());
+document.getElementById('bkDl').onclick=()=>{download('data-hub-backup-'+today()+'.json',JSON.stringify({app:'data-hub',v:1,at:new Date().toISOString(),S,E}),'application/json');document.getElementById('bkOut').textContent='Backup downloaded. Keep it somewhere safe, like Google Drive.'};
+document.getElementById('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const out=document.getElementById('bkOut');out.classList.remove('err');
+try{const d=JSON.parse(await f.text());if(!d||d.app!=='data-hub'||!d.S||typeof d.S!=='object')throw new Error('x');
+try{localStorage.setItem('dh-state-before-import',JSON.stringify(S))}catch(err){}
+S=Object.assign(BLANK(),d.S);E=Array.isArray(d.E)?d.E.filter(x=>x&&x.id&&typeof x.amt==='number'):[];save();saveLocal();
+if(earnCol)E.forEach(it=>{const c=Object.assign({},it);writing=writing.then(()=>earnCol(it.id).set(c)).catch(()=>{})});
+xcRecalc();renderGrid();openLesson(nextLesson().id);renderToday();out.textContent='Backup loaded: '+Object.keys(S.lessons).length+' lessons, '+S.xp+' XP.'}
+catch(err){out.classList.add('err');out.textContent='That isn’t a Data Hub backup file.'}});
+
+/* ---------- rank ---------- */
+const RANKS=[[0,'Rookie'],[150,'Data Explorer'],[500,'Junior Analyst'],[1200,'Analyst'],[2500,'Senior Analyst'],[5000,'Data Scientist'],[9000,'Data Legend']];
+const renderRank=()=>{let i=0;RANKS.forEach((r,k)=>{if(S.xp>=r[0])i=k});const nx=RANKS[i+1];document.getElementById('rank').textContent=RANKS[i][1]+' · '+S.xp+' XP'+(nx?' · '+(nx[0]-S.xp)+' to '+nx[1]:'')};
+
 /* ---------- boot ---------- */
+xcRecalc();renderGrid();updateAiNote();
 openLesson(nextLesson().id);openC(0);show();renderToday();
 (async()=>{
-const w=window.claude;if(!w||!w.use){document.getElementById('noAi').classList.remove('hide');return}
-w.use('sample').then(s=>{sample=s;if(!s)document.getElementById('noAi').classList.remove('hide')});
+const w=window.claude;if(!w||!w.use){updateAiNote();return}
+w.use('sample').then(s=>{sample=s;updateAiNote()}).catch(()=>{});
 try{const [user,db]=await Promise.all([w.use('user'),w.use('db')]);if(!user||!db)return;const id=await user.id();if(!id)return;
 const base='data/users/'+id;const doc=db.doc(base+'/state');
 const timer=new Promise(r=>setTimeout(()=>r('timeout'),10000));
@@ -862,7 +1267,7 @@ const col=db.collection(base+'/lists/earn');earnCol=(eid)=>db.doc(base+'/lists/e
 const es=await Promise.race([col.get(),new Promise(r=>setTimeout(()=>r('timeout'),10000))]);
 if(es!=='timeout'){const remote=es.docs.map(x=>x.data()).filter(x=>x&&x.id);const ids=new Set(remote.map(x=>x.id));const localOnly=E.filter(x=>!ids.has(x.id));
 E=remote.map(x=>Object.assign({},x)).concat(localOnly);localOnly.forEach(it=>{const c=Object.assign({},it);writing=writing.then(()=>earnCol(it.id).set(c)).catch(()=>{})})}
-saveLocal();openLesson(curL?curL.id:nextLesson().id);renderToday();show()}catch(e){}
+saveLocal();xcRecalc();renderGrid();openLesson(curL?curL.id:nextLesson().id);renderToday();show()}catch(e){}
 })();
 }
 </script>
