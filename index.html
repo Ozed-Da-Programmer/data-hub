@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data Hub</title>
-<meta name="claude:search" content="An all-in-one app for learning data analysis from scratch: Claude teaches each lesson and answers follow-up questions, a practice lab runs real SQL and Python in the browser and checks answers, Excel drills, portfolio projects, and an earnings tracker for online income. Like a personal bootcamp, study app or learning dashboard with a tutor built in.">
+<meta name="claude:search" content="An all-in-one data analysis app: a built-in spreadsheet with Excel formulas, pivot tables and charts, a Data Studio that makes messy data to clean, real client jobs, and Claude teaches each lesson and answers follow-up questions, a practice lab runs real SQL and Python in the browser and checks answers, Excel drills, portfolio projects, and an earnings tracker for online income. Like a personal bootcamp, study app or learning dashboard with a tutor built in.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0a2540;--card:#0f3157;--deep:#08203a;--line:#1f4a78;--ink:#fff;--soft:#c6d8ec;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#7ee0b0}
@@ -15,7 +15,19 @@ a{color:var(--sky)}
 header{padding:18px max(4vw,16px) 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
 header h1{font-weight:300;font-size:32px;line-height:1.05;margin:0}
 header p{margin:0;color:var(--soft);font-size:15px}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:12px max(4vw,16px);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px max(4vw,16px) 10px}
+nav a.gear{margin-left:auto}
+.subnav{padding:0 max(4vw,16px) 10px;gap:4px}
+.subnav a{padding:7px 14px;font-size:14px;border-color:transparent;color:var(--soft)}
+.subnav a:hover{border-color:var(--line)}
+.subnav a.on{background:transparent;color:var(--sky);border-color:var(--sky)}
+.hubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:14px}
+.hub{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.hub:hover{border-color:var(--sky)}
+.hub b{display:block;font-size:19px;margin-bottom:4px}
+.hub span{display:block;color:var(--soft);font-size:14px}
+.hub em{display:block;font-style:normal;color:var(--sky);font-weight:600;font-size:14px;margin-top:8px}
 nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:15px}
 nav a.on{background:var(--sky);color:var(--bg);border-color:var(--sky)}
 main{padding:22px max(4vw,16px) 60px;max-width:1240px;margin:0 auto}
@@ -72,6 +84,25 @@ th{color:var(--sky)}
 .bars .t{height:14px;background:var(--deep);border-radius:999px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--sky)}
 .note{font-size:14px;color:var(--soft);border-left:3px solid var(--pink);padding-left:12px;margin:12px 0}
 .hide{display:none!important}
+#tab-sheets .wbbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+#wbTools button,.wbbar>.btn,.wbbar>label.btn{min-height:38px;padding:0 12px;font-size:14px}
+#wbTools button{border-radius:8px;border:1px solid var(--line);background:var(--deep);color:var(--ink);font:600 14px 'Hanken Grotesk',Arial,sans-serif;cursor:pointer}
+#wbTools button:hover{border-color:var(--sky)}
+.shtabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px}
+.shtabs button{flex:none;min-height:38px;padding:0 14px;border-radius:8px 8px 0 0;border:1px solid var(--line);background:var(--deep);color:var(--soft);font:600 14px 'Hanken Grotesk',Arial,sans-serif;cursor:pointer}
+.shtabs button.on{background:var(--sky);color:var(--bg);border-color:var(--sky)}
+.fbar{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:6px;align-items:center}
+#wbGrid{max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-top:8px}
+#wbGrid:focus{outline:2px solid var(--sky);outline-offset:1px}
+#wbGrid table{font:13px/1.35 Consolas,'Courier New',monospace;border-collapse:separate;border-spacing:0;width:auto}
+#wbGrid th,#wbGrid td{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 7px;min-width:88px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:cell;user-select:none}
+#wbGrid thead th{position:sticky;top:0;background:var(--card);z-index:2;text-align:center;color:var(--sky)}
+#wbGrid tbody th{position:sticky;left:0;background:var(--card);z-index:1;min-width:46px;text-align:right;color:var(--soft)}
+#wbGrid td.n{text-align:right}#wbGrid td.e{color:#ffb3c6}#wbGrid td.b,#wbGrid td.hd{font-weight:700}#wbGrid td.hd{color:var(--sky)}
+#wbGrid td.sel{background:#174876}#wbGrid td.act{outline:2px solid var(--sky);outline-offset:-2px}
+.wbstat{font-size:13px;color:var(--soft);margin-top:6px;min-height:20px;text-align:right}
+.sugg{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.sugg button{min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--deep);color:var(--sky);font:600 13px Consolas,monospace;cursor:pointer}
+
 .rank{margin-left:auto;font-weight:600;color:var(--sky);font-size:14px;align-self:center}
 .sheet{max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px;background:var(--bg)}
 .sheet table{font:13px/1.3 Consolas,'Courier New',monospace}
@@ -95,9 +126,7 @@ span.ok{display:inline-block;animation:pop .35s ease-out}
 </head>
 <body>
 <header><h1>Data Hub</h1><p>Learn it, practise it, use it, get paid for it. All in one place.</p><span class="rank" id="rank"></span></header>
-<nav id="nav" aria-label="App sections">
-<a href="#today">Today</a><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#play">Playground</a><a href="#review">Review</a><a href="#quiz">Quiz</a><a href="#cheats">Cheat sheets</a><a href="#projects">Projects</a><a href="#siwes">SIWES</a><a href="#money">Money</a><a href="#setup">Setup</a>
-</nav>
+<div class="topbar"><nav id="nav" aria-label="Main sections"><a data-hub="home" href="#today">Home</a><a data-hub="learn" href="#learn">Learn</a><a data-hub="work" href="#sheets">Work</a><a data-hub="jobs" href="#jobs">Jobs</a><a data-hub="career" href="#siwes">Career</a><a data-hub="setup" href="#setup" class="gear">Setup</a></nav><nav id="subnav" class="subnav" aria-label="Pages in this section"></nav></div>
 <main>
 
 <section class="tab" id="tab-today">
@@ -117,6 +146,7 @@ span.ok{display:inline-block;animation:pop .35s ease-out}
 <div class="card"><div class="big" id="sMoney">$0</div><div class="muted">earned this month (goal $500)</div><div class="meter"><i id="moneyBar" style="width:0%"></i></div></div>
 </div>
 </div>
+<div class="hubs" id="hubs"></div>
 <p class="note hide" id="abNote">Automatic backup is paused until you allow it again. <button class="btn sky" id="abNoteBtn" type="button" style="min-height:36px;margin-left:8px">Resume backup</button></p>
 <div class="grid" style="margin-bottom:14px">
 <div class="card"><h3>Today’s missions</h3><p class="muted">Finish all four to keep your streak strong.</p><div id="missions"></div></div>
@@ -246,6 +276,68 @@ span.ok{display:inline-block;animation:pop .35s ease-out}
 <div class="out chat" id="ivOut" aria-live="polite"></div>
 <label class="f" for="ivIn">Your answer</label><textarea id="ivIn" placeholder="Answer as you would in the room…"></textarea>
 <div class="row" style="margin-top:10px"><button class="btn" id="ivSend" type="button">Send answer</button></div></div>
+</section>
+
+<section class="tab" id="tab-sheets">
+<h2>Sheets</h2>
+<p>A real spreadsheet inside the app: formulas, copy and paste, fill down, sort, filter, formats, charts, pivot tables, and Excel files in and out. It saves as you work.</p>
+<div class="wbbar"><button class="btn" type="button" id="wbNew">New sheet</button>
+<select id="wbTpl" aria-label="Start from a template" style="width:auto;min-height:38px"><option value="">Templates…</option><option value="budget">Monthly budget</option><option value="sales">Sales report with chart</option><option value="grades">Results and grades</option><option value="loan">Loan calculator</option><option value="invoice">Invoice</option><option value="tracker">Weekly habit tracker</option></select>
+<label class="btn ghost" for="wbFile">Open Excel or CSV</label><input type="file" id="wbFile" accept=".xlsx,.xls,.xlsm,.ods,.csv,.txt" class="sr">
+<button class="btn ghost" type="button" id="wbXlsx">Download as Excel</button><button class="btn ghost" type="button" id="wbCsv">Download CSV</button></div>
+<div class="shtabs" id="wbTabs"></div>
+<div class="card" style="padding:10px;border-top-left-radius:0">
+<div class="wbbar" id="wbShAct"></div>
+<div class="wbbar" id="wbTools">
+<button type="button" data-t="undo" title="Undo (Ctrl+Z)">Undo</button><button type="button" data-t="b" title="Bold (Ctrl+B)"><b>B</b></button><button type="button" data-t="ngn" title="Naira format">₦</button><button type="button" data-t="pct" title="Percent format">%</button><button type="button" data-t="n2" title="2 decimal places">0.00</button><button type="button" data-t="int" title="Whole numbers with commas">1,000</button><button type="button" data-t="gen" title="Remove number format">General</button>
+<button type="button" data-t="fill" title="Copy the top cell down the selection (Ctrl+D)">Fill down</button><button type="button" data-t="fillend" title="Fill the formula down as far as the data goes">Fill to last row</button>
+<button type="button" data-t="asc">Sort A→Z</button><button type="button" data-t="desc">Sort Z→A</button><button type="button" data-t="chart">Chart</button><button type="button" data-t="pivot">Pivot table</button><button type="button" data-t="health">Health check</button><button type="button" data-t="clear">Clear</button>
+<input id="wbFilt" placeholder="Filter: click a column, type…" aria-label="Filter rows by the selected column" style="width:210px;min-height:38px"></div>
+<div class="fbar"><input id="wbName" class="mono" readonly aria-label="Selected cell"><input id="wbF" class="mono" autocomplete="off" spellcheck="false" aria-label="Formula bar" placeholder="Type a value, or a formula like =SUM(B2:B10)"><button class="btn sky" type="button" id="wbOk" style="min-height:40px">Enter</button></div>
+<div class="sugg" id="wbSug"></div>
+<p class="muted" id="wbHelp" style="margin:4px 0 0;min-height:20px"></p>
+<p class="muted" id="wbFiltTxt" style="margin:0"></p>
+<div id="wbGrid" tabindex="0" aria-label="Spreadsheet grid. Use arrow keys to move, type to edit."></div>
+<div class="wbstat" id="wbStat"></div>
+<div id="wbPanel"></div>
+<div id="wbCharts" class="grid" style="margin-top:12px"></div>
+</div>
+<details class="card" style="margin-top:12px"><summary>Shortcuts and tips</summary><p class="muted" style="white-space:pre-line">Arrows move · Shift+arrows or drag to select · type to start editing · Enter or F2 edits the cell · Enter saves and moves down, Tab moves right, Esc cancels.
+While typing a formula, click or drag on the grid to insert cell addresses (even on another sheet tab).
+Ctrl+C / Ctrl+V copy and paste (also to and from Excel, Google Sheets, WhatsApp Web) · Ctrl+D fill down · Ctrl+R fill right · Ctrl+Z undo · Ctrl+B bold · Delete clears.
+Use $ to lock a reference when filling: =B2/$B$10. Other sheets: =SUM(Sheet2!B2:B20) or =XLOOKUP(A2, branches!A:A, branches!B:B).
+UNIQUE, SORT, FILTER and SEQUENCE spill into the cells below, like modern Excel.</p></details>
+</section>
+
+<section class="tab" id="tab-studio">
+<h2>Data Studio</h2>
+<p>Get data, mess it up, clean it, learn as you go. Make realistic messy data to practise on, make data with AI, pull data from a link, or open your own files, then use the Health check to find and fix problems like a pro.</p>
+<div class="grid">
+<div class="card"><h3>Make messy data to practise cleaning</h3><p class="muted">Every dataset comes with questions you can only answer after cleaning it properly. That’s how you learn the real job.</p>
+<label class="f" for="mgTheme">Type of data</label><select id="mgTheme"></select>
+<div class="row" style="margin-top:8px"><div style="flex:1 1 120px"><label class="f" for="mgRows">Rows</label><input id="mgRows" type="number" min="20" max="3000" value="150"></div><div style="flex:1 1 140px"><label class="f" for="mgLevel">How messy</label><select id="mgLevel"><option value="light">A little</option><option value="medium" selected>Realistic</option><option value="heavy">Very messy</option></select></div></div>
+<p class="f" style="margin:10px 0 0">Problems to include</p><div id="mgMess"></div>
+<div class="row" style="margin-top:10px"><button class="btn" type="button" id="mgGo">Make my messy data</button></div></div>
+<div class="card"><h3>Make data with AI</h3><p class="muted">Describe any data and the AI builds it, e.g. “POS transactions for a phone accessories shop in Computer Village” or “hospital patient visits”.</p>
+<label class="f" for="aiDataDesc">Describe the data</label><textarea id="aiDataDesc" style="min-height:80px"></textarea>
+<div class="row" style="margin-top:8px"><div style="flex:0 1 120px"><label class="f" for="aiDataRows">Rows (max 80)</label><input id="aiDataRows" type="number" min="5" max="80" value="40"></div><label class="step" style="border:0;align-self:flex-end"><input type="checkbox" id="aiDataMessy" checked><span>Make it messy</span></label></div>
+<div class="row" style="margin-top:8px"><button class="btn" type="button" id="aiDataGo">Make data</button></div><div class="out" id="aiDataOut"></div></div>
+<div class="card"><h3>Pull data from a link, or open a file</h3><p class="muted">Paste a link to a CSV or JSON file (GitHub “Raw” links, a Google Sheet shared with “Anyone with the link”, open-data portals), or open an Excel or CSV file from your laptop.</p>
+<label class="f" for="urlIn">Link</label><input id="urlIn" placeholder="https://…/data.csv" autocomplete="off">
+<div class="row" style="margin-top:8px"><button class="btn" type="button" id="urlGo">Get data</button><label class="btn ghost" for="stFile">Open a file</label><input type="file" id="stFile" accept=".xlsx,.xls,.xlsm,.ods,.csv,.txt" class="sr"></div>
+<p class="f" style="margin:10px 0 4px">Free practice datasets</p><div id="urlEx" class="row" style="gap:6px"></div><div class="out" id="urlOut"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Health check</h3><p class="muted">Scan any sheet for duplicates, extra spaces, text numbers, messy dates and phones, misspellings, extreme values and blanks. Fix each with one click, and see the Excel and pandas way to do it yourself.</p>
+<div class="row"><select id="hcSheet" aria-label="Sheet to check" style="max-width:320px"></select><button class="btn" type="button" id="hcGo">Run health check</button></div><div id="hcOut"></div></div>
+<div class="card" style="margin-top:14px"><h3>Your practice datasets</h3><div id="dsList"></div></div>
+<div id="dsOne"></div>
+</section>
+
+<section class="tab" id="tab-jobs">
+<h2>Real jobs</h2>
+<p>Practise exactly what clients pay for. Each job has a client message, messy data, questions to answer, and a report to send. The AI plays the client and a senior analyst reviews your work. Finish them and you have real portfolio pieces.</p>
+<div class="grid" id="jobList"></div>
+<div id="jobOne"></div>
 </section>
 
 <section class="tab" id="tab-play">
@@ -625,8 +717,15 @@ try{const r=await sample(input,Object.assign({onText:({text})=>{outEl.textConten
 catch(e){outEl.classList.add('err');outEl.textContent=e&&e.code==='rate_limited'?'Claude is busy. Wait a minute and try again.':e&&e.code==='not_granted'?'Claude access wasn’t allowed for this app.':'Something went wrong asking Claude. Try again.';return null}};
 
 /* ---------- tabs ---------- */
-const TABS=['today','learn','practice','play','review','quiz','cheats','projects','siwes','money','setup'];
-const show=()=>{let h=location.hash.slice(1);if(!TABS.includes(h))h='today';TABS.forEach(t=>document.getElementById('tab-'+t).classList.toggle('on',t===h));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));if(h==='money')renderMoney();if(h==='projects')renderProjects();if(h==='quiz')renderQuizBest();if(h==='cheats')renderCheats();if(h==='siwes')renderApps();if(h==='review'){fcBuild();renderNotes()}if(h==='setup'){renderSetup();abRender()}};
+const TABS=['today','learn','practice','sheets','studio','jobs','play','review','quiz','cheats','projects','siwes','money','setup'];
+const HUBS=[['home','Home',['today']],['learn','Learn',['learn','practice','review','quiz','cheats']],['work','Work',['sheets','studio','play']],['jobs','Jobs',['jobs','projects']],['career','Career',['siwes','money']],['setup','Setup',['setup']]];
+const TLAB={today:'Home',learn:'Lessons',practice:'Practice',review:'Flashcards & notes',quiz:'Quiz',cheats:'Cheat sheets',sheets:'Sheets',studio:'Data Studio',play:'Code (SQL & Python)',jobs:'Real jobs',projects:'Portfolio projects',siwes:'SIWES',money:'Money',setup:'Setup'};
+const hubOf=t=>HUBS.find(x=>x[2].includes(t))||HUBS[0];
+const lastTab=hub=>{try{const t=localStorage.getItem('dh-hub-'+hub[0]);if(hub[2].includes(t))return t}catch(e){}return hub[2][0]};
+const renderNav=h=>{const hub=hubOf(h);try{localStorage.setItem('dh-hub-'+hub[0],h)}catch(e){}
+document.querySelectorAll('#nav a').forEach(a=>{const hb=HUBS.find(x=>x[0]===a.dataset.hub);a.href='#'+(hb[0]===hub[0]?h:lastTab(hb));a.classList.toggle('on',hb===hub);if(hb===hub)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+const sn=document.getElementById('subnav');sn.innerHTML=hub[2].length>1?hub[2].map(t=>'<a href="#'+t+'"'+(t===h?' class="on" aria-current="page"':'')+'>'+TLAB[t]+'</a>').join(''):'';sn.classList.toggle('hide',hub[2].length<2)};
+const show=()=>{let h=location.hash.slice(1);if(!TABS.includes(h))h='today';TABS.forEach(t=>document.getElementById('tab-'+t).classList.toggle('on',t===h));renderNav(h);window.scrollTo(0,0);if(h==='money')renderMoney();if(h==='projects')renderProjects();if(h==='quiz')renderQuizBest();if(h==='cheats')renderCheats();if(h==='siwes')renderApps();if(h==='review'){fcBuild();renderNotes()}if(h==='setup'){renderSetup();abRender()}if(h==='sheets')renderWB();if(h==='studio'){hcFill();renderDsList(dsOpen)}if(h==='jobs')renderJobs()};
 addEventListener('hashchange',show);
 
 /* ---------- today ---------- */
@@ -644,7 +743,7 @@ document.getElementById('sSolved').textContent=Object.keys(S.chal).length;
 const usd=sum(E.filter(e=>e.date.startsWith(monthKey())&&e.cur==='USD').map(e=>e.amt));
 document.getElementById('sMoney').textContent='$'+usd.toLocaleString();
 document.getElementById('moneyBar').style.width=Math.min(100,usd/5)+'%';
-renderExtras();renderRank();
+renderExtras();renderRank();if(typeof renderHubs==='function')renderHubs();
 const h=new Date().getHours();document.getElementById('hello').textContent=(h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.')+(streak()?' You’re on a '+streak()+'-day streak.':' One lesson today starts your streak.');
 renderSyllabus()};
 document.getElementById('goLesson').onclick=()=>{openLesson(nextLesson().id);location.hash='learn';setTimeout(()=>document.getElementById('teach').click(),50)};
@@ -1005,8 +1104,10 @@ S.apps=S.apps||[];S.apps.push(a);if(a.status!=='To apply')touch(10,'a');else sav
 const CL=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
 const CI=s=>{let n=0;for(const ch of s.toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n-1};
 let XC=[];
+let FDEF='sales';
+const isData=sh=>sh==='sales'||sh==='branches';
 const shCols=sh=>sh==='branches'?BCOLS.map(c=>({name:c,vals:BROWS.map(r=>r[c])})):COLS.map(c=>({name:c,vals:SALES.map(r=>r[c])})).concat(XC);
-const shN=sh=>sh==='branches'?BROWS.length:SALES.length;
+const shN=sh=>sh==='branches'?BROWS.length:sh==='sales'?SALES.length:(()=>{const s=shGet(sh);if(!s)return 0;if(s._mr==null){const m=uMax(s);s._mr=m[0];s._mc=m[1]}return Math.max(0,s._mr-1)})();
 class FErr extends Error{}
 const ferr=m=>{throw new FErr(m)};
 const isA=v=>v!=null&&typeof v==='object'&&Array.isArray(v.m);
@@ -1014,19 +1115,19 @@ const flat=v=>isA(v)?v.m.flat():[v];
 const toN=v=>typeof v==='number'?v:typeof v==='boolean'?+v:v===''||v==null?0:(isNaN(+v)?ferr('#VALUE! "'+v+'" is not a number'):+v);
 const nums=vals=>vals.flatMap(a=>isA(a)?a.m.flat().filter(x=>typeof x==='number'):[toN(a)]);
 const truthy=x=>typeof x==='boolean'?x:typeof x==='number'?x!==0:x===''||x==null?false:ferr('#VALUE! "'+x+'" is not TRUE or FALSE');
-const FRE=/^(?:(\s+)|("(?:[^"]|"")*")|(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|((?:([A-Za-z_]+)!)?(\$?)([A-Za-z]{1,3})(\$?)(\d+)(?::(\$?)([A-Za-z]{1,3})(\$?)(\d+))?(?![A-Za-z0-9_.(!]))|((?:([A-Za-z_]+)!)?\$?([A-Za-z]{1,3}):\$?([A-Za-z]{1,3})(?![A-Za-z0-9_(]))|([A-Za-z_][A-Za-z0-9_.]*)(?=\s*\()|(TRUE|FALSE)(?![A-Za-z0-9_.(])|(<=|>=|<>|[-+*/^&=<>(),;%]))/i;
+const FRE=/^(?:(\s+)|("(?:[^"]|"")*")|(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|((?:([A-Za-z_][A-Za-z0-9_]*)!)?(\$?)([A-Za-z]{1,3})(\$?)(\d+)(?::(\$?)([A-Za-z]{1,3})(\$?)(\d+))?(?![A-Za-z0-9_.(!]))|((?:([A-Za-z_][A-Za-z0-9_]*)!)?\$?([A-Za-z]{1,3}):\$?([A-Za-z]{1,3})(?![A-Za-z0-9_(]))|([A-Za-z_][A-Za-z0-9_.]*)(?=\s*\()|(TRUE|FALSE)(?![A-Za-z0-9_.(])|(<=|>=|<>|[-+*/^&=<>(),;%]))/i;
 const fparse=src=>{let s=String(src).trim();if(s[0]==='=')s=s.slice(1);if(!s)ferr('Type a formula first, e.g. =SUM(F2:F301)');const T=[];
 while(s.length){const m=FRE.exec(s);if(!m)ferr('#NAME? I can’t read "'+s.slice(0,14)+'". Text needs "double quotes".');s=s.slice(m[0].length);
 if(m[1])continue;
 if(m[2]!==undefined)T.push({k:'s',v:m[2].slice(1,-1).replace(/""/g,'"')});
 else if(m[3])T.push({k:'n',v:+m[3]});
-else if(m[4]){const sh=(m[5]||'sales').toLowerCase();const a={c:CI(m[7]),r:+m[9],ca:!!m[6],ra:!!m[8]};
+else if(m[4]){const sh=(m[5]||FDEF).toLowerCase();const a={c:CI(m[7]),r:+m[9],ca:!!m[6],ra:!!m[8]};
 if(m[11])T.push({k:'rng',sh,a,b:{c:CI(m[11]),r:+m[13],ca:!!m[10],ra:!!m[12]}});else T.push({k:'ref',sh,a})}
-else if(m[14])T.push({k:'col',sh:(m[15]||'sales').toLowerCase(),c1:CI(m[16]),c2:CI(m[17])});
+else if(m[14])T.push({k:'col',sh:(m[15]||FDEF).toLowerCase(),c1:CI(m[16]),c2:CI(m[17])});
 else if(m[18])T.push({k:'fn',v:m[18].toUpperCase()});
 else if(m[19])T.push({k:'b',v:m[19].toUpperCase()==='TRUE'});
 else T.push({k:'op',v:m[20]===';'?',':m[20]})}
-T.forEach(t=>{if((t.k==='ref'||t.k==='rng'||t.k==='col')&&t.sh!=='sales'&&t.sh!=='branches')ferr('#REF! there is no sheet called '+t.sh)});
+T.forEach(t=>{if((t.k==='ref'||t.k==='rng'||t.k==='col')&&!isData(t.sh)&&!shGet(t.sh))ferr('#REF! there is no sheet called '+t.sh)});
 let i=0;const isOp=v=>T[i]&&T[i].k==='op'&&T[i].v===v;const eat=v=>{if(!isOp(v))ferr('#ERROR expected "'+v+'"');i++};
 const cmp=()=>{let a=cat();while(T[i]&&T[i].k==='op'&&['=','<>','<','>','<=','>='].includes(T[i].v)){const op=T[i++].v;a={t:'op',op,a,b:cat()}}return a};
 const cat=()=>{let a=add();while(isOp('&')){i++;a={t:'op',op:'&',a,b:add()}}return a};
@@ -1041,7 +1142,7 @@ if(t.k==='fn'){eat('(');const args=[];if(!isOp(')')){args.push(cmp());while(isOp
 if(t.k==='op'&&t.v==='('){const e=cmp();eat(')');return e}
 ferr('#ERROR unexpected "'+t.v+'"')};
 const ast=cmp();if(i<T.length)ferr('#ERROR unexpected "'+(T[i].v!=null?T[i].v:'')+'"');return ast};
-const cell=(sh,c,r)=>{const cs=shCols(sh);if(c<0||c>=cs.length||r<1||r>shN(sh)+1)return '';if(r===1)return cs[c].name;const v=cs[c].vals[r-2];return v==null?'':v};
+const cell=(sh,c,r)=>{if(!isData(sh)){const s=shGet(sh);if(!s)ferr('#REF! there is no sheet called '+sh);return uCell(s,c,r)}const cs=shCols(sh);if(c<0||c>=cs.length||r<1||r>shN(sh)+1)return '';if(r===1)return cs[c].name;const v=cs[c].vals[r-2];return v==null?'':v};
 const rowOf=(p,dr)=>p.r+(p.ra?0:dr);
 const map1=(a,f)=>isA(a)?{m:a.m.map(r=>r.map(f))}:f(a);
 const map2=(a,b,f)=>{if(!isA(a)&&!isA(b))return f(a,b);const A=isA(a)?a.m:null,B=isA(b)?b.m:null;if(A&&B&&A.length!==B.length&&A.length>1&&B.length>1)ferr('#VALUE! the two ranges are different sizes');
@@ -1055,7 +1156,7 @@ case 'n':case 's':case 'b':return n.v;
 case 'ref':return cell(n.sh,n.a.c,rowOf(n.a,dr));
 case 'rng':{const N=shN(n.sh)+1;let r1=rowOf(n.a,dr),r2=rowOf(n.b,dr);if(r1>r2)[r1,r2]=[r2,r1];r1=Math.max(1,r1);r2=Math.min(N,r2);const c1=Math.min(n.a.c,n.b.c),c2=Math.max(n.a.c,n.b.c);const m=[];
 for(let r=r1;r<=r2;r++){const row=[];for(let c=c1;c<=c2;c++)row.push(cell(n.sh,c,r));m.push(row)}if(!m.length)m.push([...Array(c2-c1+1)].map(()=>''));return{m}}
-case 'col':{const N=shN(n.sh);const c1=Math.min(n.c1,n.c2),c2=Math.max(n.c1,n.c2);const m=[];for(let r=2;r<=N+1;r++){const row=[];for(let c=c1;c<=c2;c++)row.push(cell(n.sh,c,r));m.push(row)}return{m}}
+case 'col':{const N=shN(n.sh);const c1=Math.min(n.c1,n.c2),c2=Math.max(n.c1,n.c2);const m=[];for(let r=isData(n.sh)?2:1;r<=N+1;r++){const row=[];for(let c=c1;c<=c2;c++)row.push(cell(n.sh,c,r));m.push(row)}return{m}}
 case 'neg':return map1(fev(n.a,dr),x=>-toN(x));
 case 'op':return map2(fev(n.a,dr),fev(n.b,dr),OPS[n.op]);
 case 'fn':{const f=FN[n.name];if(!f)ferr('#NAME? '+n.name+' isn’t supported in the built-in sheet yet. Try it in Excel or Google Sheets.');return f(n.args,dr)}}};
@@ -1246,7 +1347,7 @@ if(!key&&!AIC.key){out.textContent='Paste a key first.';return}if(key){AIC={p,ke
 const b=document.getElementById('aiSave');b.disabled=true;out.textContent='Testing…';try{const t=await aiText([{role:'user',content:'Reply with exactly: Ready to teach!'}]);out.textContent='It works. The AI said: '+clean(t).slice(0,80)}catch(e){out.classList.add('err');out.textContent=e.message}b.disabled=false;renderSetup()};
 document.getElementById('aiDel').onclick=()=>{AIC={p:AIC.p,key:'',model:''};saveAIC();document.getElementById('aiOut').textContent='Key removed from this browser.';renderSetup()};
 const updateAiNote=()=>document.getElementById('noAi').classList.toggle('hide',aiReady());
-document.getElementById('bkDl').onclick=()=>{download('data-hub-backup-'+today()+'.json',JSON.stringify({app:'data-hub',v:1,at:new Date().toISOString(),S,E}),'application/json');document.getElementById('bkOut').textContent='Backup downloaded. Keep it somewhere safe, like Google Drive.'};
+document.getElementById('bkDl').onclick=()=>{download('data-hub-backup-'+today()+'.json',JSON.stringify({app:'data-hub',v:1,at:new Date().toISOString(),S,E,W:JSON.parse(wbJSON())}),'application/json');document.getElementById('bkOut').textContent='Backup downloaded. Keep it somewhere safe, like Google Drive.'};
 document.getElementById('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const out=document.getElementById('bkOut');out.classList.remove('err');
 try{loadBackup(JSON.parse(await f.text()));out.textContent='Backup loaded: '+Object.keys(S.lessons).length+' lessons, '+S.xp+' XP.'}
 catch(err){out.classList.add('err');out.textContent='That isn’t a Data Hub backup file.'}});
@@ -1254,6 +1355,7 @@ function loadBackup(d){if(!d||d.app!=='data-hub'||!d.S||typeof d.S!=='object')th
 try{localStorage.setItem('dh-state-before-import',JSON.stringify(S))}catch(err){}
 S=Object.assign(BLANK(),d.S);E=Array.isArray(d.E)?d.E.filter(x=>x&&x.id&&typeof x.amt==='number'):[];save();saveLocal();
 if(earnCol)E.forEach(it=>{const c=Object.assign({},it);writing=writing.then(()=>earnCol(it.id).set(c)).catch(()=>{})});
+if(d.W&&Array.isArray(d.W.sheets)){WBS=d.W;ASTC.clear();recalc();saveWB()}
 xcRecalc();renderGrid();openLesson(nextLesson().id);renderToday()}
 /* ---------- automatic backup to a file the user picks (Chrome/Edge) ---------- */
 let abH=null,abT=0,abBusy=false;
@@ -1262,7 +1364,7 @@ const abCan=()=>typeof window.showSaveFilePicker==='function'&&abTop;
 const idb=(mode,fn)=>new Promise((res,rej)=>{const q=indexedDB.open('dh-files',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onerror=()=>rej(q.error);
 q.onsuccess=()=>{const tx=q.result.transaction('h',mode);const r=fn(tx.objectStore('h'));tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)}});
 const abPerm=async()=>{if(!abH)return 'none';try{return await abH.queryPermission({mode:'readwrite'})}catch(e){return 'prompt'}};
-const abData=()=>JSON.stringify({app:'data-hub',v:1,at:new Date().toISOString(),S,E});
+const abData=()=>JSON.stringify({app:'data-hub',v:1,at:new Date().toISOString(),S,E,W:JSON.parse(wbJSON())});
 const abWrite=async()=>{if(!abH||abBusy)return;if(await abPerm()!=='granted'){abRender();return}abBusy=true;
 try{const w=await abH.createWritable();await w.write(abData());await w.close();localStorage.setItem('dh-bk-at',new Date().toISOString())}catch(e){document.getElementById('abOut').textContent='Couldn’t write the backup file: '+e.message}abBusy=false;abRender()};
 function queueAutoBk(){if(!abH)return;clearTimeout(abT);abT=setTimeout(abWrite,2500)}
@@ -1286,8 +1388,582 @@ catch(e){out.classList.add('err');out.textContent='Couldn’t restore from that 
 const RANKS=[[0,'Rookie'],[150,'Data Explorer'],[500,'Junior Analyst'],[1200,'Analyst'],[2500,'Senior Analyst'],[5000,'Data Scientist'],[9000,'Data Legend']];
 const renderRank=()=>{let i=0;RANKS.forEach((r,k)=>{if(S.xp>=r[0])i=k});const nx=RANKS[i+1];document.getElementById('rank').textContent=RANKS[i][1]+' · '+S.xp+' XP'+(nx?' · '+(nx[0]-S.xp)+' to '+nx[1]:'')};
 
+let dsOpen=null;
+function renderHubs(){const el=document.getElementById('hubs');if(!el)return;const done=LESSONS.filter(l=>S.lessons[l.id]).length;const cards=Object.keys(S.cards||{}).length;
+const dsN=Object.keys(S.ds||{}).length,jobsDone=Object.values(S.jobs||{}).filter(j=>j.done).length,sent=(S.apps||[]).filter(a=>a.status!=='To apply').length;
+const usd=sum(E.filter(e=>e.date.startsWith(monthKey())&&e.cur==='USD').map(e=>e.amt));
+const H=[['learn','Learn','Lessons, practice drills, flashcards and quizzes.',done+' of '+LESSONS.length+' lessons · '+cards+' cards learnt'],
+['sheets','Work','Your spreadsheet, Data Studio (messy data and cleaning) and code.',WBS.sheets.length+' sheet'+(WBS.sheets.length===1?'':'s')+' · '+dsN+' practice dataset'+(dsN===1?'':'s')],
+['jobs','Jobs','Real client tasks on messy data, and portfolio projects.',jobsDone+' of '+JOBS.length+' jobs done'],
+['siwes','Career','SIWES applications, interview practice and income.',sent+' applications · $'+usd.toLocaleString()+' this month']];
+el.innerHTML=H.map(h=>{const hb=hubOf(h[0]);return'<a class="hub" href="#'+lastTab(hb)+'"><b>'+h[1]+'</b><span>'+h[2]+'</span><em>'+esc(h[3])+'</em></a>'}).join('')}
+/* ---------- extra spreadsheet functions ---------- */
+const dStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pDate=x=>{if(typeof x==='number'){const d=new Date(Date.UTC(1899,11,30)+x*864e5);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}const m=String(x).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(!m)ferr('#VALUE! "'+x+'" is not a date (use YYYY-MM-DD)');return new Date(+m[1],+m[2]-1,+m[3])};
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmtText=(v,f)=>{f=String(f);if(/[dmy]/i.test(f)&&!/^[#0.,%]+$/.test(f)){let d;try{d=pDate(v)}catch(e){return String(v)}
+return f.replace(/yyyy|yy|mmmm|mmm|mm|m|dddd|ddd|dd|d/gi,t=>{t=t.toLowerCase();return t==='yyyy'?d.getFullYear():t==='yy'?String(d.getFullYear()).slice(2):t==='mmmm'?MON[d.getMonth()]:t==='mmm'?MON[d.getMonth()].slice(0,3):t==='mm'?String(d.getMonth()+1).padStart(2,'0'):t==='m'?d.getMonth()+1:t==='dddd'?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]:t==='ddd'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]:t==='dd'?String(d.getDate()).padStart(2,'0'):d.getDate()})}
+const n=toN(v),pct=/%$/.test(f),dec=(f.split('.')[1]||'').replace(/[^0#]/g,'').length,x=pct?n*100:n;const s=x.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec,useGrouping:f.includes(',')});return s+(pct?'%':'')};
+Object.assign(FN,{
+SUBSTITUTE:(a,dr)=>{const v=EV(a,dr);return map1(v[0],x=>{const s=String(x),o=String(v[1]),nw=String(v[2]==null?'':v[2]);if(!o)return s;return s.split(o).join(nw)})},
+FIND:(a,dr)=>{const v=EV(a,dr);return map1(v[1],x=>{const i=String(x).indexOf(String(v[0]),(v[2]?toN(v[2]):1)-1);if(i<0)ferr('#VALUE! text not found');return i+1})},
+SEARCH:(a,dr)=>{const v=EV(a,dr);return map1(v[1],x=>{const i=String(x).toLowerCase().indexOf(String(v[0]).toLowerCase(),(v[2]?toN(v[2]):1)-1);if(i<0)ferr('#VALUE! text not found');return i+1})},
+TEXTJOIN:(a,dr)=>{const v=EV(a,dr);const sep=String(v[0]),skip=truthy(v[1]);return v.slice(2).flatMap(flat).filter(x=>!(skip&&(x===''||x==null))).map(String).join(sep)},
+TEXT:(a,dr)=>{const v=EV(a,dr);return map1(v[0],x=>fmtText(x,v[1]))},
+SORT:(a,dr)=>{const v=EV(a,dr);const M=(isA(v[0])?v[0].m:[[v[0]]]).map(r=>r.slice());const c=(v[1]===undefined?1:toN(v[1]))-1,o=v[2]===undefined?1:toN(v[2]);M.sort((x,y)=>cmpv(x[c],y[c])*o);return{m:M}},
+TODAY:()=>dStr(new Date()),
+DATE:(a,dr)=>{const v=EV(a,dr).map(toN);return dStr(new Date(v[0],v[1]-1,v[2]))},
+DATEDIF:(a,dr)=>{const v=EV(a,dr);const s=pDate(v[0]),e=pDate(v[1]),u=String(v[2]).toUpperCase();if(e<s)ferr('#NUM! the end date is before the start date');
+if(u==='D')return Math.round((e-s)/864e5);let m=(e.getFullYear()-s.getFullYear())*12+e.getMonth()-s.getMonth();if(e.getDate()<s.getDate())m--;return u==='M'?m:u==='Y'?Math.floor(m/12):ferr('#NUM! use "D", "M" or "Y"')},
+WEEKDAY:(a,dr)=>map1(fev(a[0],dr),x=>pDate(x).getDay()+1),
+EOMONTH:(a,dr)=>{const v=EV(a,dr);const d=pDate(v[0]);return dStr(new Date(d.getFullYear(),d.getMonth()+toN(v[1]||0)+1,0))},
+CHOOSE:(a,dr)=>{const i=toN(fev(a[0],dr));if(i<1||i>=a.length)ferr('#VALUE! index out of range');return fev(a[i],dr)},
+'RANK.EQ':(a,dr)=>{const v=EV(a,dr);const L=nums([v[1]]),asc=v[2]!==undefined&&toN(v[2])!==0;return map1(v[0],x=>{x=toN(x);return 1+L.filter(y=>asc?y<x:y>x).length})},
+ISERROR:(a,dr)=>{try{fev(a[0],dr);return false}catch(e){if(e instanceof FErr)return true;throw e}},
+ISTEXT:m1o(x=>typeof x==='string'&&x!==''),
+PMT:(a,dr)=>{const v=EV(a,dr).map(toN);const r=v[0],n=v[1],pv=v[2],fv=v[3]||0,t=v[4]||0;if(!r)return-(pv+fv)/n;const p=Math.pow(1+r,n);return-(r*(pv*p+fv))/((1+r*t)*(p-1))},
+COUNTUNIQUE:(a,dr)=>{const s=new Set;EV(a,dr).flatMap(flat).forEach(x=>{if(x!=='')s.add(typeof x+':'+String(x).toLowerCase())});return s.size},
+SUBTOTAL:(a,dr)=>{const k=toN(fev(a[0],dr))%100;const f={1:'AVERAGE',2:'COUNT',3:'COUNTA',4:'MAX',5:'MIN',9:'SUM'}[k];if(!f)ferr('#VALUE! use 1, 2, 3, 4, 5 or 9');return FN[f](a.slice(1),dr)},
+SEQUENCE:(a,dr)=>{const v=EV(a,dr).map(toN);const R=v[0]||1,C=v[1]||1,st=v[2]===undefined?1:v[2],sp=v[3]===undefined?1:v[3];if(R*C>5000)ferr('#NUM! too big');const m=[];for(let i=0;i<R;i++){const row=[];for(let j=0;j<C;j++)row.push(st+(i*C+j)*sp);m.push(row)}return{m}},
+TRANSPOSE:(a,dr)=>{const v=fev(a[0],dr);if(!isA(v))return v;return{m:v.m[0].map((_,j)=>v.m.map(r=>r[j]))}}});
+Object.assign(FN,{RANK:FN['RANK.EQ']});
+const FHELP={SUM:['SUM(range)','Adds numbers'],AVERAGE:['AVERAGE(range)','Mean of numbers'],COUNT:['COUNT(range)','Counts numbers'],COUNTA:['COUNTA(range)','Counts non-empty cells'],MIN:['MIN(range)','Smallest'],MAX:['MAX(range)','Largest'],MEDIAN:['MEDIAN(range)','Middle value'],
+IF:['IF(test, value_if_true, value_if_false)','Choose based on a test'],IFS:['IFS(test1, value1, test2, value2, …)','Several tests in order'],IFERROR:['IFERROR(value, value_if_error)','Replace errors'],AND:['AND(test1, test2, …)','All true?'],OR:['OR(test1, test2, …)','Any true?'],
+SUMIF:['SUMIF(range, criteria, [sum_range])','Add where a condition is met'],SUMIFS:['SUMIFS(sum_range, criteria_range1, criteria1, …)','Add with several conditions'],COUNTIF:['COUNTIF(range, criteria)','Count where a condition is met'],COUNTIFS:['COUNTIFS(range1, criteria1, …)','Count with several conditions'],AVERAGEIF:['AVERAGEIF(range, criteria, [average_range])','Average with a condition'],AVERAGEIFS:['AVERAGEIFS(avg_range, criteria_range1, criteria1, …)','Average with conditions'],MAXIFS:['MAXIFS(max_range, criteria_range1, criteria1, …)','Largest with conditions'],MINIFS:['MINIFS(min_range, criteria_range1, criteria1, …)','Smallest with conditions'],
+XLOOKUP:['XLOOKUP(lookup, lookup_range, return_range, [if_not_found])','Find a match, return a value'],VLOOKUP:['VLOOKUP(lookup, table, column_number, FALSE)','Older lookup'],INDEX:['INDEX(range, row, [column])','Value at a position'],MATCH:['MATCH(lookup, range, 0)','Position of a match'],
+TRIM:['TRIM(text)','Remove extra spaces'],PROPER:['PROPER(text)','Capitalise Each Word'],UPPER:['UPPER(text)','CAPITALS'],LOWER:['LOWER(text)','lowercase'],LEFT:['LEFT(text, n)','First n characters'],RIGHT:['RIGHT(text, n)','Last n characters'],MID:['MID(text, start, n)','Characters from the middle'],LEN:['LEN(text)','Number of characters'],SUBSTITUTE:['SUBSTITUTE(text, old, new)','Replace text'],FIND:['FIND(find, text)','Position of text (case-sensitive)'],SEARCH:['SEARCH(find, text)','Position of text'],TEXTJOIN:['TEXTJOIN(separator, ignore_empty, range)','Join text'],CONCAT:['CONCAT(text1, text2, …)','Join text'],TEXT:['TEXT(value, "format")','Format as text, e.g. "mmm yyyy" or "#,##0.00"'],VALUE:['VALUE(text)','Turn text into a number'],
+UNIQUE:['UNIQUE(range)','List each value once'],SORT:['SORT(range, [column], [1 or -1])','Sorted list'],FILTER:['FILTER(range, condition)','Rows that meet a condition'],SEQUENCE:['SEQUENCE(rows, [cols], [start], [step])','A list of numbers'],COUNTUNIQUE:['COUNTUNIQUE(range)','How many different values'],
+ROUND:['ROUND(number, digits)','Round'],ABS:['ABS(number)','Remove the minus sign'],SUMPRODUCT:['SUMPRODUCT(range1, range2)','Multiply then add'],PMT:['PMT(rate, periods, loan)','Loan repayment per period'],
+'STDEV.S':['STDEV.S(range)','Sample standard deviation'],CORREL:['CORREL(range1, range2)','Correlation (−1 to 1)'],SLOPE:['SLOPE(y_range, x_range)','Regression slope'],INTERCEPT:['INTERCEPT(y_range, x_range)','Regression intercept'],RSQ:['RSQ(y_range, x_range)','R squared'],'QUARTILE.INC':['QUARTILE.INC(range, 1–3)','Quartiles'],'PERCENTILE.INC':['PERCENTILE.INC(range, 0–1)','Percentiles'],'RANK.EQ':['RANK.EQ(value, range, [0 or 1])','Rank'],LARGE:['LARGE(range, k)','k-th largest'],SMALL:['SMALL(range, k)','k-th smallest'],
+TODAY:['TODAY()','Today’s date'],DATE:['DATE(year, month, day)','Make a date'],YEAR:['YEAR(date)','Year of a date'],MONTH:['MONTH(date)','Month number'],DAY:['DAY(date)','Day of month'],WEEKDAY:['WEEKDAY(date)','1 = Sunday … 7 = Saturday'],DATEDIF:['DATEDIF(start, end, "D"/"M"/"Y")','Days, months or years between'],EOMONTH:['EOMONTH(date, months)','Last day of a month'],SUBTOTAL:['SUBTOTAL(9, range)','Totals (9 = SUM, 1 = AVERAGE)'],CHOOSE:['CHOOSE(index, a, b, …)','Pick by number']};
+
+/* ---------- workbook ---------- */
+let WBS={sheets:[],cur:'sales'};
+try{const w=JSON.parse(localStorage.getItem('dh-wb')||'null');if(w&&Array.isArray(w.sheets))WBS=w}catch(e){}
+const shGet=nm=>{nm=String(nm||'').toLowerCase();return WBS.sheets.find(s=>s.name.toLowerCase()===nm)||null};
+const K=(r,c)=>r+','+c;
+const lit=raw=>{const t=String(raw);if(/^\s*-?\d+(\.\d+)?([eE][+-]?\d+)?\s*$/.test(t))return +t;if(/^\s*-?\d+(\.\d+)?%\s*$/.test(t))return parseFloat(t)/100;if(/^\s*true\s*$/i.test(t))return true;if(/^\s*false\s*$/i.test(t))return false;return t};
+const ASTC=new Map;
+const past=raw=>{const k=FDEF+'|'+raw;let a=ASTC.get(k);if(!a){a=fparse(raw);if(ASTC.size>8000)ASTC.clear();ASTC.set(k,a)}return a};
+const uMax=s=>{let mr=0,mc=0;for(const k in s.cells){const cl=s.cells[k];if(cl.i===undefined||cl.i==='')continue;const p=k.indexOf(','),r=+k.slice(0,p),c=+k.slice(p+1);if(r>mr)mr=r;if(c>mc)mc=c}return[mr,mc]};
+const uCell=(s,c,r)=>{const k=K(r,c),cl=s.cells[k];
+if(!cl||cl.i===undefined||cl.i===''){const sp=s._sp&&s._sp.get(k);return sp===undefined?'':sp}
+if(cl.i[0]!=='=')return lit(cl.i);
+if(!s._v)s._v=new Map;if(s._v.has(k)){const v=s._v.get(k);if(v&&v.e)ferr(v.e);return v}
+if(!s._st)s._st=new Set;if(s._st.has(k))ferr('#CIRC! this formula depends on itself');
+s._st.add(k);const pd=FDEF;FDEF=s.name.toLowerCase();let v;
+try{v=fev(past(cl.i),0);
+if(isA(v)){const m=v.m;if(m.length*(m[0]||[]).length>1){let blocked=false;const lim=Math.min(m.length,5000);
+for(let i=0;i<lim&&!blocked;i++)for(let j=0;j<m[i].length;j++){if(i||j){const o=s.cells[K(r+i,c+j)];if(o&&o.i!==undefined&&o.i!==''){blocked=true;break}}}
+if(blocked)v={e:'#SPILL! the result needs empty cells below or to the right'};
+else{if(!s._sp)s._sp=new Map;for(let i=0;i<lim;i++)for(let j=0;j<m[i].length;j++)if(i||j)s._sp.set(K(r+i,c+j),m[i][j]);s._mr=Math.max(s._mr||0,r+lim-1);s._mc=Math.max(s._mc||0,c+m[0].length-1);v=m[0][0]}}
+else v=(m[0]||[''])[0]}}
+catch(e){v={e:e instanceof FErr?e.message:'#ERROR '+e.message}}
+finally{FDEF=pd;s._st.delete(k)}
+if(v===undefined||v===null)v='';s._v.set(k,v);if(v&&v.e)ferr(v.e);return v};
+const recalc=()=>{WBS.sheets.forEach(s=>{s._v=new Map;s._sp=new Map;s._st=new Set;const m=uMax(s);s._mr=m[0];s._mc=m[1]});
+for(let pass=0;pass<2;pass++){if(pass)WBS.sheets.forEach(s=>{s._v=new Map});
+WBS.sheets.forEach(s=>{for(const k in s.cells){const cl=s.cells[k];if(cl.i&&cl.i[0]==='='){const p=k.indexOf(',');try{uCell(s,+k.slice(p+1),+k.slice(0,p))}catch(e){}}}})}};
+const cval=(sh,c,r)=>{try{return isData(sh)?cell(sh,c,r):uCell(shGet(sh),c,r)}catch(e){return{e:e.message}}};
+const wbJSON=()=>JSON.stringify(WBS,(k,v)=>k[0]==='_'?undefined:v);
+let wbDoc=null,wbT=0,wbWarned=false;
+const saveWB=()=>{clearTimeout(wbT);wbT=setTimeout(()=>{const j=wbJSON();try{localStorage.setItem('dh-wb',j)}catch(e){if(!wbWarned){wbWarned=true;wbMsg('Your workbook is too big to save in this browser. Delete big sheets you no longer need, or work with big files in the Playground.',true)}}
+if(wbDoc&&j.length<900000){const c=JSON.parse(j);writing=writing.then(()=>wbDoc.set(c)).catch(()=>{})}queueAutoBk()},500)};
+const addr=(r,c)=>CL(c)+r;
+const shiftF=(raw,dr,dc)=>{if(!raw||raw[0]!=='=')return raw;let s=raw.slice(1),out='=';
+while(s.length){const m=FRE.exec(s);if(!m){out+=s;break}const t=m[0];s=s.slice(t.length);
+if(m[4]){const one=(cd,col,rd,row)=>(cd?'$'+col:CL(Math.max(0,CI(col)+dc)))+(rd?'$'+row:Math.max(1,+row+dr));out+=(m[5]?m[5]+'!':'')+one(m[6],m[7],m[8],m[9])+(m[11]?':'+one(m[10],m[11],m[12],m[13]):'')}
+else out+=t}return out};
+const fmtV=(v,fm)=>{if(v&&v.e)return v.e.split(' ')[0];if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v!=='number')return String(v);
+if(fm==='ngn')return(v<0?'-':'')+'₦'+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:2});if(fm==='pct')return(v*100).toLocaleString('en-US',{maximumFractionDigits:1})+'%';
+if(fm==='n2')return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(fm==='int')return Math.round(v).toLocaleString('en-US');
+return Math.abs(v)>=1e15||(Math.abs(v)<1e-6&&v!==0)?v.toExponential(4):String(Math.round(v*1e8)/1e8)};
+const newSheet=(base,cells)=>{let nm=String(base||'Sheet').replace(/[^A-Za-z0-9_]/g,'_').replace(/^(\d)/,'S_$1').slice(0,28)||'Sheet';if(isData(nm.toLowerCase()))nm+='_copy';let n=nm,i=1;while(shGet(n))n=nm+'_'+(++i);
+const s={name:n,cells:cells||{},charts:[]};WBS.sheets.push(s);WBS.cur=n;return s};
+const aoaCells=aoa=>{const cells={};aoa.forEach((row,ri)=>row.forEach((v,ci)=>{if(v===''||v==null)return;cells[K(ri+1,ci)]={i:String(v)}}));return cells};
+
+let wbSel={r1:1,c1:0,r2:1,c2:0,ar:1,ac:0},wbUndo=[],wbClip=null,wbFilter={c:-1,q:''},wbEdit=null,wbRefMode=null;
+const curSh=()=>WBS.cur;
+const curUser=()=>isData(String(WBS.cur).toLowerCase())?null:shGet(WBS.cur);
+const selN=()=>({r1:Math.min(wbSel.r1,wbSel.r2),r2:Math.max(wbSel.r1,wbSel.r2),c1:Math.min(wbSel.c1,wbSel.c2),c2:Math.max(wbSel.c1,wbSel.c2)});
+const wbMsg=(t,bad)=>{const el=document.getElementById('wbHelp');el.textContent=t;el.className=bad?'bad':'muted'};
+const pushUndo=s=>{const n=Object.keys(s.cells).length;if(n>30000)return;wbUndo.push({name:s.name,cells:JSON.stringify(s.cells)});if(wbUndo.length>40)wbUndo.shift()};
+const dims=()=>{const sh=String(WBS.cur).toLowerCase();if(isData(sh)){const cs=shCols(sh);return{R:shN(sh)+1,C:cs.length}}const s=curUser();if(!s)return{R:60,C:12};return{R:Math.min(Math.max((s._mr||0)+25,60),20000),C:Math.min(Math.max((s._mc||0)+5,12),80)}};
+let wbShowRows=1500;
+const renderTabs=()=>{const el=document.getElementById('wbTabs');el.textContent='';
+['sales','branches'].concat(WBS.sheets.map(s=>s.name)).forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=isData(n)?n+' (practice data)':n;b.className=String(WBS.cur).toLowerCase()===n.toLowerCase()?'on':'';
+b.onmousedown=e=>{if(wbRefMode)e.preventDefault()};b.onclick=()=>{WBS.cur=n;wbFilter={c:-1,q:''};document.getElementById('wbFilt').value='';if(!wbRefMode){wbSel={r1:1,c1:0,r2:1,c2:0,ar:1,ac:0}}saveWB();renderWB()};el.appendChild(b)});
+const u=curUser(),act=document.getElementById('wbShAct');act.textContent='';
+if(u){const inp=document.createElement('input');inp.value=u.name;inp.setAttribute('aria-label','Sheet name');inp.style.cssText='width:170px;min-height:36px';
+const rn=document.createElement('button');rn.type='button';rn.className='btn ghost';rn.textContent='Rename';rn.onclick=()=>renameSheet(u,inp.value);
+const del=document.createElement('button');del.type='button';del.className='btn ghost';del.textContent='Delete sheet';let armed=0;
+del.onclick=()=>{if(!armed){armed=1;del.textContent='Click again to delete';setTimeout(()=>{armed=0;del.textContent='Delete sheet'},3000);return}WBS.sheets=WBS.sheets.filter(x=>x!==u);WBS.cur=WBS.sheets.length?WBS.sheets[WBS.sheets.length-1].name:'sales';recalc();saveWB();renderWB()};
+act.append(inp,rn,del)}else{const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='Make an editable copy';b.onclick=()=>{const sh=String(WBS.cur).toLowerCase();const cs=shCols(sh);const aoa=[cs.map(c=>c.name)];for(let r=0;r<shN(sh);r++)aoa.push(cs.map(c=>c.vals[r]));newSheet(sh+'_copy',aoaCells(aoa));recalc();saveWB();renderWB();wbMsg('Editable copy made. Change anything you like.')};act.append(b,' ');const p=document.createElement('span');p.className='muted';p.textContent='Practice data is read-only. Make a copy to edit it.';act.append(p)}};
+const renameSheet=(s,nm)=>{nm=String(nm).trim();if(!/^[A-Za-z_][A-Za-z0-9_]{0,29}$/.test(nm)){wbMsg('Sheet names: letters, numbers and _ only, starting with a letter. No spaces.',true);return}
+if(isData(nm.toLowerCase())||(shGet(nm)&&shGet(nm)!==s)){wbMsg('That name is taken.',true);return}const old=s.name;const re=new RegExp('(^|[^A-Za-z0-9_])'+old+'!','gi');
+WBS.sheets.forEach(x=>{for(const k in x.cells){const cl=x.cells[k];if(cl.i&&cl.i[0]==='=')cl.i=cl.i.replace(re,'$1'+nm+'!')}});s.name=nm;WBS.cur=nm;ASTC.clear();recalc();saveWB();renderWB();wbMsg('Renamed. Formulas that used '+old+'! now use '+nm+'!')};
+const renderGridWB=()=>{const sh=String(WBS.cur).toLowerCase();const {R,C}=dims();const u=curUser();const data=isData(sh);
+const fc=wbFilter.c,fq=wbFilter.q.toLowerCase();let shown=0,hidden=0;
+let h='<table><thead><tr><th></th>';for(let c=0;c<C;c++)h+='<th data-hc="'+c+'">'+CL(c)+'</th>';h+='</tr></thead><tbody>';
+const lim=Math.min(R,wbShowRows);
+for(let r=1;r<=lim;r++){if(fc>=0&&fq&&r>1){const v=cval(sh,fc,r);if(!String(v&&v.e?v.e:v).toLowerCase().includes(fq)){hidden++;continue}}shown++;
+h+='<tr data-r="'+r+'"><th>'+r+'</th>';for(let c=0;c<C;c++){const v=cval(sh,c,r);const cl=u&&u.cells[K(r,c)];const cls=(v&&v.e?'e ':typeof v==='number'?'n ':'')+(cl&&cl.b?'b ':'')+(data&&r===1?'hd ':'');
+h+='<td data-r="'+r+'" data-c="'+c+'"'+(cls?' class="'+cls.trim()+'"':'')+'>'+esc(fmtV(v,cl&&cl.fm))+'</td>'}h+='</tr>'}
+h+='</tbody></table>';if(R>lim)h+='<div class="row" style="padding:8px"><span class="muted">Showing '+lim.toLocaleString()+' of '+R.toLocaleString()+' rows.</span><button class="btn ghost" type="button" id="wbMore">Show more rows</button></div>';
+const g=document.getElementById('wbGrid');g.innerHTML=h;const mb=document.getElementById('wbMore');if(mb)mb.onclick=()=>{wbShowRows+=3000;renderGridWB()};
+document.getElementById('wbFiltTxt').textContent=fc>=0&&fq?'Filter on column '+CL(fc)+': showing '+(shown-1)+' rows, hiding '+hidden+'.':'';paintSel()};
+const tdAt=(r,c)=>document.querySelector('#wbGrid td[data-r="'+r+'"][data-c="'+c+'"]');
+let painted=[];
+const paintSel=()=>{painted.forEach(td=>td.classList.remove('sel','act'));painted=[];const s=selN();const big=(s.r2-s.r1+1)*(s.c2-s.c1+1)>4000;
+if(!big)for(let r=s.r1;r<=s.r2;r++)for(let c=s.c1;c<=s.c2;c++){const td=tdAt(r,c);if(td){td.classList.add('sel');painted.push(td)}}
+const a=tdAt(wbSel.ar,wbSel.ac);if(a){a.classList.add('act');painted.push(a)}
+document.getElementById('wbName').value=(s.r1===s.r2&&s.c1===s.c2)?addr(s.r1,s.c1):addr(s.r1,s.c1)+':'+addr(s.r2,s.c2);
+if(document.activeElement!==document.getElementById('wbF')){const u=curUser();const cl=u&&u.cells[K(wbSel.ar,wbSel.ac)];const v=cval(String(WBS.cur).toLowerCase(),wbSel.ac,wbSel.ar);document.getElementById('wbF').value=u?(cl&&cl.i)||'':(v&&v.e?'':String(v));
+if(v&&v.e)wbMsg(v.e,true);else showHelp()}
+stat()};
+const stat=()=>{const s=selN(),sh=String(WBS.cur).toLowerCase();let n=0,sm=0,cnt=0;if((s.r2-s.r1+1)*(s.c2-s.c1+1)<=200000)for(let r=s.r1;r<=s.r2;r++)for(let c=s.c1;c<=s.c2;c++){const v=cval(sh,c,r);if(v!==''&&!(v&&v.e))cnt++;if(typeof v==='number'){n++;sm+=v}}
+document.getElementById('wbStat').textContent=cnt>1?'Count: '+cnt+(n?' · Sum: '+(Math.round(sm*100)/100).toLocaleString()+' · Average: '+(Math.round(sm/n*100)/100).toLocaleString():''):''};
+const renderCharts=()=>{const el=document.getElementById('wbCharts');el.textContent='';const u=curUser();if(!u||!u.charts)return;
+u.charts.forEach((ch,i)=>{const card=document.createElement('div');card.className='card';card.style.padding='10px';let svg='';try{svg=chartSVG(u,ch)}catch(e){svg='<p class="bad">'+esc(e.message)+'</p>'}card.innerHTML=svg;
+const row=document.createElement('div');row.className='row';const dl=document.createElement('button');dl.type='button';dl.className='btn ghost';dl.textContent='Download PNG';dl.onclick=()=>svgPng(card.querySelector('svg'),(ch.title||'chart').replace(/[^A-Za-z0-9]+/g,'_')+'.png');
+const rm=document.createElement('button');rm.type='button';rm.className='btn ghost';rm.textContent='Delete chart';rm.onclick=()=>{u.charts.splice(i,1);saveWB();renderCharts()};row.append(dl,rm);card.appendChild(row);el.appendChild(card)})};
+const renderWB=()=>{renderTabs();renderGridWB();renderCharts()};
+
+/* selecting, typing and editing */
+const moveSel=(dr,dc,ext)=>{const {R,C}=dims();let r=(ext?wbSel.r2:wbSel.ar)+dr,c=(ext?wbSel.c2:wbSel.ac)+dc;r=Math.max(1,Math.min(R,r));c=Math.max(0,Math.min(C-1,c));
+if(ext){wbSel.r2=r;wbSel.c2=c}else wbSel={r1:r,c1:c,r2:r,c2:c,ar:r,ac:c};paintSel();const td=tdAt(wbSel.r2,wbSel.c2);if(td)td.scrollIntoView({block:'nearest',inline:'nearest'})};
+const setCell=(s,r,c,raw)=>{const k=K(r,c);const cl=s.cells[k]||{};if(raw===''||raw==null){delete cl.i;if(cl.fm||cl.b)s.cells[k]=cl;else delete s.cells[k]}else{cl.i=String(raw);s.cells[k]=cl}};
+const commit=(raw)=>{const t=wbEdit||{sheet:WBS.cur,r:wbSel.ar,c:wbSel.ac};const s=shGet(t.sheet);if(!s){wbMsg('This is practice data, so it can’t be edited. Press “Make an editable copy” first.',true);return false}
+if(raw&&raw[0]==='='){const pd=FDEF;FDEF=s.name.toLowerCase();try{fparse(raw)}catch(e){FDEF=pd;wbMsg('Fix the formula first: '+e.message,true);return false}FDEF=pd}
+pushUndo(s);setCell(s,t.r,t.c,raw);recalc();saveWB();wbEdit=null;wbRefMode=null;if(WBS.cur!==s.name)WBS.cur=s.name;renderWB();if(raw&&raw[0]==='='){S.calc=(S.calc||0)+1;save()}return true};
+const g=document.getElementById('wbGrid'),fb=document.getElementById('wbF');
+let dragging=false;
+g.addEventListener('mousedown',e=>{const td=e.target.closest('td[data-r]'),hc=e.target.closest('th[data-hc]');
+if(wbRefMode&&(td||hc)){e.preventDefault();const r=td?+td.dataset.r:1,c=td?+td.dataset.c:+hc.dataset.hc;wbRefMode.start={r,c,col:!!hc};wbRefMode.end={r,c};dragging=true;return}
+if(hc){const c=+hc.dataset.hc;const {R}=dims();wbSel={r1:1,c1:c,r2:R,c2:c,ar:1,ac:c};paintSel();g.focus();return}
+if(!td)return;const r=+td.dataset.r,c=+td.dataset.c;if(e.shiftKey){wbSel.r2=r;wbSel.c2=c}else wbSel={r1:r,c1:c,r2:r,c2:c,ar:r,ac:c};dragging=true;paintSel();g.focus()});
+g.addEventListener('mouseover',e=>{if(!dragging)return;const td=e.target.closest('td[data-r]');if(!td)return;if(wbRefMode&&wbRefMode.start){wbRefMode.end={r:+td.dataset.r,c:+td.dataset.c};return}wbSel.r2=+td.dataset.r;wbSel.c2=+td.dataset.c;paintSel()});
+document.addEventListener('mouseup',()=>{if(dragging&&wbRefMode&&wbRefMode.start){const a=wbRefMode.start,b=wbRefMode.end;const pre=String(WBS.cur).toLowerCase()!==String(wbRefMode.sheet).toLowerCase()?WBS.cur+'!':'';
+let ref;if(a.col){const {R}=dims();ref=pre+CL(a.c)+(isData(String(WBS.cur).toLowerCase())?2:1)+':'+CL(a.c)+R}else ref=pre+addr(Math.min(a.r,b.r),Math.min(a.c,b.c))+((a.r!==b.r||a.c!==b.c)?':'+addr(Math.max(a.r,b.r),Math.max(a.c,b.c)):'');
+const p=fb.selectionStart,q=fb.selectionEnd;fb.value=fb.value.slice(0,p)+ref+fb.value.slice(q);fb.focus();fb.setSelectionRange(p+ref.length,p+ref.length);wbRefMode.start=null;showHelp()}dragging=false});
+g.addEventListener('dblclick',e=>{if(e.target.closest('td[data-r]')&&curUser()){wbEdit=null;fb.focus();fb.setSelectionRange(fb.value.length,fb.value.length)}});
+const refReady=()=>{const v=fb.value,p=fb.selectionStart;return v[0]==='='&&/[=(,+\-*/&<>:^]\s*$/.test(v.slice(0,p))};
+fb.addEventListener('focus',()=>{if(!wbEdit)wbEdit={sheet:WBS.cur,r:wbSel.ar,c:wbSel.ac,orig:fb.value}});
+fb.addEventListener('input',()=>{wbRefMode=refReady()?{sheet:wbEdit?wbEdit.sheet:WBS.cur}:null;showHelp()});
+fb.addEventListener('click',()=>{wbRefMode=refReady()?{sheet:wbEdit?wbEdit.sheet:WBS.cur}:null;showHelp()});
+fb.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(commit(fb.value.trim()?fb.value:'')){moveSel(1,0);g.focus()}}
+else if(e.key==='Tab'){e.preventDefault();if(commit(fb.value.trim()?fb.value:'')){moveSel(0,1);g.focus()}}
+else if(e.key==='Escape'){const t=wbEdit;wbEdit=null;wbRefMode=null;if(t)WBS.cur=t.sheet;renderWB();g.focus()}});
+fb.addEventListener('blur',()=>{if(wbRefMode)return;const t=wbEdit;if(t&&fb.value!==t.orig){commit(fb.value.trim()?fb.value:'')}else wbEdit=null});
+document.getElementById('wbOk').onclick=()=>{if(commit(fb.value.trim()?fb.value:''))g.focus()};
+const clearSel=()=>{const s=curUser();if(!s)return;const n=selN();pushUndo(s);for(let r=n.r1;r<=n.r2;r++)for(let c=n.c1;c<=n.c2;c++)setCell(s,r,c,'');recalc();saveWB();renderWB()};
+const fillDown=()=>{const s=curUser();if(!s)return;const n=selN();pushUndo(s);let from=n.r1,to=n.r2;if(from===to){if(from===1)return;from=from-1}
+for(let c=n.c1;c<=n.c2;c++){const src=(s.cells[K(from,c)]||{}).i||'';for(let r=from+1;r<=to;r++)setCell(s,r,c,shiftF(src,r-from,0))}recalc();saveWB();renderWB()};
+const fillRight=()=>{const s=curUser();if(!s)return;const n=selN();pushUndo(s);let from=n.c1,to=n.c2;if(from===to){if(!from)return;from=from-1}
+for(let r=n.r1;r<=n.r2;r++){const src=(s.cells[K(r,from)]||{}).i||'';for(let c=from+1;c<=to;c++)setCell(s,r,c,shiftF(src,0,c-from))}recalc();saveWB();renderWB()};
+const fillEnd=()=>{const s=curUser();if(!s)return;const r0=wbSel.ar,c0=wbSel.ac;const src=(s.cells[K(r0,c0)]||{}).i;if(!src){wbMsg('Select a cell with a formula first, e.g. =B2*C2 in row 2.',true);return}
+const has=c=>c>=0&&(s.cells[K(r0,c)]||{}).i;const nc=has(c0-1)?c0-1:has(c0+1)?c0+1:-1;if(nc<0){wbMsg('I fill down as far as the column next to it goes, but the cells left and right are empty.',true);return}
+let end=r0;while((s.cells[K(end+1,nc)]||{}).i)end++;if(end===r0){wbMsg('Nothing below to fill.',true);return}pushUndo(s);for(let r=r0+1;r<=end;r++)setCell(s,r,c0,shiftF(src,r-r0,0));recalc();saveWB();renderWB();wbMsg('Filled '+(end-r0)+' rows, down to row '+end+'.')};
+const undo=()=>{const u=wbUndo.pop();if(!u){wbMsg('Nothing to undo.');return}const s=shGet(u.name);if(!s)return;s.cells=JSON.parse(u.cells);WBS.cur=s.name;recalc();saveWB();renderWB()};
+const setFmt=(k,v)=>{const s=curUser();if(!s)return;const n=selN();pushUndo(s);let allB=true;if(k==='b')for(let r=n.r1;r<=n.r2;r++)for(let c=n.c1;c<=n.c2;c++)if(!(s.cells[K(r,c)]||{}).b)allB=false;
+for(let r=n.r1;r<=n.r2;r++)for(let c=n.c1;c<=n.c2;c++){const kk=K(r,c);const cl=s.cells[kk]||{};if(k==='b'){if(allB)delete cl.b;else cl.b=1}else{if(v)cl.fm=v;else delete cl.fm}if(cl.i!==undefined||cl.b||cl.fm)s.cells[kk]=cl;else delete s.cells[kk]}saveWB();renderGridWB()};
+const sortSel=dir=>{const s=curUser();if(!s){wbMsg('Make an editable copy to sort.',true);return}const col=wbSel.ac,[mr,mc]=uMax(s);if(mr<2)return;const sl=s.name.toLowerCase();
+const blankRow=r=>{for(let c=0;c<=mc;c++){const cl=s.cells[K(r,c)];if(cl&&cl.i!==undefined&&cl.i!=='')return false}return true};
+let top=wbSel.ar;while(top>1&&!blankRow(top-1))top--;let bot=wbSel.ar;while(bot<mr&&!blankRow(bot+1))bot++;
+const hdr=typeof cval(sl,col,top)==='string'&&cval(sl,col,top)!==''&&wbSel.ar>top||top===1&&typeof cval(sl,col,1)==='string';const r0=hdr?top+1:top;
+const isTotal=r=>/^\s*(grand\s+)?totals?\b/i.test(String(cval(sl,0,r)))||Array.from({length:mc+1},(_,c)=>(s.cells[K(r,c)]||{}).i||'').some(x=>/^=\s*(SUM|AVERAGE|COUNT|COUNTA|SUBTOTAL)\(\s*\$?[A-Z]+\$?\d+:\$?[A-Z]+\$?\d+\s*\)\s*$/i.test(x)&&+((x.match(/\d+\s*\)\s*$/)||[''])[0].replace(/\D/g,''))>=bot-1);
+while(bot>r0&&isTotal(bot))bot--;if(bot<=r0){wbMsg('Nothing to sort here. Click inside a table first.',true);return}pushUndo(s);
+const rows=[];for(let r=r0;r<=bot;r++){const cells=[];for(let c=0;c<=mc;c++)cells.push(s.cells[K(r,c)]);rows.push({r,cells,key:cval(sl,col,r)})}
+rows.sort((a,b)=>{const x=a.key,y=b.key;const ex=x===''||(x&&x.e),ey=y===''||(y&&y.e);if(ex||ey)return ex&&ey?0:ex?1:-1;if(typeof x==='number'&&typeof y==='number')return(x-y)*dir;if(typeof x==='number')return-1;if(typeof y==='number')return 1;return String(x).localeCompare(String(y))*dir});
+rows.forEach((o,i)=>{const nr=r0+i;o.cells.forEach((cl,c)=>{const k=K(nr,c);if(cl){const n={...cl};if(n.i)n.i=shiftF(n.i,nr-o.r,0);s.cells[k]=n}else delete s.cells[k]})});recalc();saveWB();renderWB();wbMsg('Sorted rows '+r0+'–'+bot+' by column '+CL(col)+(hdr?', keeping the header':'')+'.')};
+g.addEventListener('keydown',e=>{const ctrl=e.ctrlKey||e.metaKey;const k=e.key;
+if(k.startsWith('Arrow')){e.preventDefault();const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];if(ctrl){const {R,C}=dims();moveSel(d[0]*R,d[1]*C,e.shiftKey)}else moveSel(d[0],d[1],e.shiftKey);return}
+if(k==='Tab'){e.preventDefault();moveSel(0,e.shiftKey?-1:1);return}
+if(k==='Enter'||k==='F2'){e.preventDefault();if(curUser()){wbEdit=null;fb.focus();fb.setSelectionRange(fb.value.length,fb.value.length)}return}
+if(k==='Delete'||k==='Backspace'){e.preventDefault();clearSel();return}
+if(ctrl&&k.toLowerCase()==='z'){e.preventDefault();undo();return}
+if(ctrl&&k.toLowerCase()==='d'){e.preventDefault();fillDown();return}
+if(ctrl&&k.toLowerCase()==='r'){e.preventDefault();fillRight();return}
+if(ctrl&&k.toLowerCase()==='b'){e.preventDefault();setFmt('b');return}
+if(ctrl&&k.toLowerCase()==='a'){e.preventDefault();const {R,C}=dims();wbSel={r1:1,c1:0,r2:R,c2:C-1,ar:1,ac:0};paintSel();return}
+if(!ctrl&&!e.altKey&&k.length===1){if(!curUser()){wbMsg('Practice data is read-only. Press “Make an editable copy” to edit.',true);return}e.preventDefault();const u0=curUser();const orig=(u0.cells[K(wbSel.ar,wbSel.ac)]||{}).i||'';wbEdit={sheet:WBS.cur,r:wbSel.ar,c:wbSel.ac,orig};fb.value=k;fb.focus();fb.setSelectionRange(1,1);wbRefMode=refReady()?{sheet:WBS.cur}:null;showHelp()}});
+document.addEventListener('copy',e=>{if(document.activeElement!==g)return;const n=selN(),sh=String(WBS.cur).toLowerCase(),u=curUser();const raws=[],lines=[];
+for(let r=n.r1;r<=n.r2;r++){const rr=[],ll=[];for(let c=n.c1;c<=n.c2;c++){const v=cval(sh,c,r);ll.push(v&&v.e?v.e.split(' ')[0]:String(v));rr.push(u?((u.cells[K(r,c)]||{}).i||''):String(v))}raws.push(rr);lines.push(ll.join('\t'))}
+const tsv=lines.join('\n');wbClip={raws,tsv,r:n.r1,c:n.c1};e.clipboardData.setData('text/plain',tsv);e.preventDefault();wbMsg('Copied '+(n.r2-n.r1+1)*(n.c2-n.c1+1)+' cells. Paste here or into any app.')});
+document.addEventListener('paste',e=>{if(document.activeElement!==g)return;const s=curUser();if(!s){wbMsg('Make an editable copy to paste here.',true);return}e.preventDefault();const txt=(e.clipboardData.getData('text/plain')||'').replace(/\r/g,'');if(!txt)return;pushUndo(s);
+let grid;if(wbClip&&txt===wbClip.tsv)grid=wbClip.raws.map(row=>row.map(x=>shiftF(x,wbSel.ar-wbClip.r,wbSel.ac-wbClip.c)));else grid=txt.replace(/\n$/,'').split('\n').map(l=>l.split('\t'));
+if(grid.length*grid[0].length>200000){wbMsg('That paste is too big. Use “Open Excel or CSV” instead.',true);return}
+grid.forEach((row,i)=>row.forEach((x,j)=>setCell(s,wbSel.ar+i,wbSel.ac+j,x)));wbSel.r2=wbSel.ar+grid.length-1;wbSel.c2=wbSel.ac+grid[0].length-1;recalc();saveWB();renderWB();wbMsg('Pasted '+grid.length+' rows.')});
+
+/* formula help and suggestions */
+const showHelp=()=>{const v=fb.value,p=fb.selectionStart==null?v.length:fb.selectionStart,before=v.slice(0,p);const sug=document.getElementById('wbSug');sug.textContent='';
+if(v[0]!=='='){wbMsg(document.activeElement===fb?'Type a value, or start with = for a formula. Enter saves and moves down.':'');return}
+const m=before.match(/([A-Za-z][A-Za-z0-9.]*)$/);if(m&&!/^[A-Za-z]{1,3}\d+$/.test(m[1])&&!/^\d/.test(m[1])){const q=m[1].toUpperCase();Object.keys(FN).filter(n=>n.startsWith(q)).sort((a,b)=>(FHELP[b]?1:0)-(FHELP[a]?1:0)||a.length-b.length).slice(0,8).forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.title=FHELP[n]?FHELP[n][1]:'';
+b.onmousedown=ev=>{ev.preventDefault();const pre=before.slice(0,before.length-m[1].length)+n+'(';fb.value=pre+v.slice(p);fb.setSelectionRange(pre.length,pre.length);wbRefMode={sheet:wbEdit?wbEdit.sheet:WBS.cur};showHelp()};sug.appendChild(b)})}
+let depth=0,fn=null;for(let i=before.length-1;i>=0;i--){const ch=before[i];if(ch===')')depth++;else if(ch==='('){if(depth===0){const mm=before.slice(0,i).match(/([A-Za-z][A-Za-z0-9.]*)$/);fn=mm&&mm[1].toUpperCase();break}depth--}}
+if(fn&&FHELP[fn])wbMsg(FHELP[fn][0]+'  ·  '+FHELP[fn][1]+(wbRefMode?'  ·  Click or drag on the grid to insert a range.':''));else wbMsg(wbRefMode?'Click a cell, or drag across cells, to put its address in your formula.':'Formula: press Enter to save.')};
+
+/* toolbar */
+document.getElementById('wbTools').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
+({undo,b:()=>setFmt('b'),ngn:()=>setFmt('fm','ngn'),pct:()=>setFmt('fm','pct'),n2:()=>setFmt('fm','n2'),int:()=>setFmt('fm','int'),gen:()=>setFmt('fm',''),fill:fillDown,fillend:fillEnd,asc:()=>sortSel(1),desc:()=>sortSel(-1),chart:chartPanel,pivot:pivotPanel,clear:clearSel,health:()=>{location.hash='studio';setTimeout(()=>{document.getElementById('hcSheet').value=WBS.cur;runHealth()},50)}})[t]()});
+document.getElementById('wbFilt').addEventListener('input',e=>{wbFilter={c:wbSel.ac,q:e.target.value.trim()};renderGridWB()});
+document.getElementById('wbNew').onclick=()=>{newSheet('Sheet');recalc();saveWB();wbSel={r1:1,c1:0,r2:1,c2:0,ar:1,ac:0};renderWB();g.focus()};
+
+/* charts */
+const PAL=['#8fd3ff','#ff5c8a','#7ee0b0','#ffd166','#c3a6ff','#ff9f68'];
+const parseRange=(sh,rg)=>{const m=String(rg).match(/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/i);if(!m)ferr('Bad range');return{r1:+m[2],c1:CI(m[1]),r2:+m[4],c2:CI(m[3])}};
+const chartSVG=(u,ch)=>{const R=parseRange(u.name,ch.rng),sh=ch.sh||u.name.toLowerCase();const V=(r,c)=>{const v=cval(sh,c,r);return v&&v.e?'':v};
+const hasHdr=[...Array(R.c2-R.c1)].some((_,j)=>typeof V(R.r1,R.c1+1+j)==='string'&&V(R.r1,R.c1+1+j)!=='');const r0=hasHdr?R.r1+1:R.r1;
+const labels=[],series=[];for(let c=R.c1+1;c<=R.c2;c++)series.push({name:hasHdr?String(V(R.r1,c)):'Series '+(c-R.c1),vals:[]});
+for(let r=r0;r<=R.r2;r++){labels.push(String(V(r,R.c1)));series.forEach((s,j)=>{const v=V(r,R.c1+1+j);s.vals.push(typeof v==='number'?v:0)})}
+if(!series.length)ferr('Select at least two columns: labels, then numbers.');
+const W=640,H=360,T='#c6d8ec',GL='#1f4a78',title=ch.title||'';let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(title||'Chart')+'" style="background:#0f3157;border-radius:10px;font-family:Arial,sans-serif">';
+o+='<rect width="'+W+'" height="'+H+'" fill="#0f3157"/><text x="16" y="26" fill="#fff" font-size="16" font-weight="700">'+esc(title)+'</text>';
+const fmtA=v=>Math.abs(v)>=1e6?(v/1e6).toFixed(1).replace(/\.0$/,'')+'M':Math.abs(v)>=1e3?(v/1e3).toFixed(1).replace(/\.0$/,'')+'k':String(Math.round(v*100)/100);
+if(ch.type==='pie'){const vals=series[0].vals.map(v=>Math.max(0,v)),tot=sum(vals)||1;let a=-Math.PI/2;const cx=200,cy=200,rr=130;
+vals.forEach((v,i)=>{const a2=a+v/tot*Math.PI*2;const large=a2-a>Math.PI?1:0;const p=v/tot>=0.9999?'<circle cx="'+cx+'" cy="'+cy+'" r="'+rr+'" fill="'+PAL[i%6]+'"/>':'<path d="M'+cx+','+cy+' L'+(cx+rr*Math.cos(a))+','+(cy+rr*Math.sin(a))+' A'+rr+','+rr+' 0 '+large+' 1 '+(cx+rr*Math.cos(a2))+','+(cy+rr*Math.sin(a2))+' Z" fill="'+PAL[i%6]+'" stroke="#0f3157" stroke-width="2"/>';o+=p;a=a2});
+labels.slice(0,12).forEach((l,i)=>{o+='<rect x="370" y="'+(60+i*24)+'" width="14" height="14" fill="'+PAL[i%6]+'"/><text x="392" y="'+(72+i*24)+'" fill="'+T+'" font-size="13">'+esc(l.slice(0,22))+' · '+(vals[i]/tot*100).toFixed(1)+'%</text>'});return o+'</svg>'}
+const all=series.flatMap(s=>s.vals),mx=Math.max(0,...all),mn=Math.min(0,...all);const span=mx-mn||1;const raw=span/5,mag=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,2.5,5,10].map(x=>x*mag).find(x=>x>=raw);
+const top=Math.ceil(mx/step)*step,bot=Math.floor(mn/step)*step,P={l:62,r:16,t:44,b:labels.length>6?90:50},pw=W-P.l-P.r,ph=H-P.t-P.b,y=v=>P.t+ph*(top-v)/((top-bot)||1);
+for(let v=bot;v<=top+step/2;v+=step){o+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+GL+'"/><text x="'+(P.l-6)+'" y="'+(y(v)+4)+'" fill="'+T+'" font-size="11" text-anchor="end">'+fmtA(v)+'</text>'}
+const n=labels.length,bw=pw/Math.max(n,1);
+labels.forEach((l,i)=>{const x=P.l+bw*i+bw/2;o+=labels.length>6?'<text transform="translate('+x+','+(H-P.b+12)+') rotate(-40)" fill="'+T+'" font-size="11" text-anchor="end">'+esc(l.slice(0,16))+'</text>':'<text x="'+x+'" y="'+(H-P.b+18)+'" fill="'+T+'" font-size="12" text-anchor="middle">'+esc(l.slice(0,14))+'</text>'});
+if(ch.type==='line')series.forEach((s,j)=>{o+='<polyline fill="none" stroke="'+PAL[j%6]+'" stroke-width="2.5" points="'+s.vals.map((v,i)=>(P.l+bw*i+bw/2)+','+y(v)).join(' ')+'"/>'+s.vals.map((v,i)=>'<circle cx="'+(P.l+bw*i+bw/2)+'" cy="'+y(v)+'" r="3" fill="'+PAL[j%6]+'"><title>'+esc(labels[i]+': '+v.toLocaleString())+'</title></circle>').join('')});
+else{const gw=bw*0.75/series.length;series.forEach((s,j)=>s.vals.forEach((v,i)=>{const x=P.l+bw*i+bw*0.125+gw*j,y0=y(Math.max(0,v)),hh=Math.abs(y(v)-y(0));o+='<rect x="'+x+'" y="'+y0+'" width="'+Math.max(1,gw-2)+'" height="'+Math.max(0.5,hh)+'" fill="'+PAL[j%6]+'" rx="2"><title>'+esc(labels[i]+': '+v.toLocaleString())+'</title></rect>'}))}
+if(series.length>1)series.forEach((s,j)=>{o+='<rect x="'+(W-P.r-150)+'" y="'+(12+j*16)+'" width="10" height="10" fill="'+PAL[j%6]+'"/><text x="'+(W-P.r-134)+'" y="'+(21+j*16)+'" fill="'+T+'" font-size="11">'+esc(s.name.slice(0,18))+'</text>'});
+return o+'</svg>'};
+const svgPng=(svg,name)=>{if(!svg)return;const xml=new XMLSerializer().serializeToString(svg);const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=1280;c.height=720;const x=c.getContext('2d');x.drawImage(img,0,0,1280,720);c.toBlob(b=>{if(b)download(name,b,'image/png')},'image/png')};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml)};
+const panel=html=>{const p=document.getElementById('wbPanel');p.innerHTML=html;p.scrollIntoView({block:'nearest'});return p};
+const chartPanel=()=>{const u=curUser();if(!u){wbMsg('Charts live in your own sheets. Make an editable copy first, or build a pivot table.',true);return}const n=selN();
+if(n.c2===n.c1){wbMsg('Select 2 or more columns first: a column of labels, then one or more columns of numbers (drag across them).',true);return}
+const p=panel('<div class="card" style="margin-top:10px"><h3>New chart from '+addr(n.r1,n.c1)+':'+addr(n.r2,n.c2)+'</h3><div class="row"><select id="chType" aria-label="Chart type" style="width:160px"><option value="col">Column</option><option value="line">Line</option><option value="pie">Pie</option></select><input id="chTitle" placeholder="Chart title" aria-label="Chart title" style="flex:1 1 200px"><button class="btn" type="button" id="chMake">Add chart</button><button class="btn ghost" type="button" id="chX">Cancel</button></div><p class="muted" style="margin-top:6px">Tip: column charts compare groups, line charts show change over time, pie charts show shares of a whole (use 6 slices or fewer).</p></div>');
+p.querySelector('#chX').onclick=()=>{p.textContent=''};p.querySelector('#chMake').onclick=()=>{u.charts=u.charts||[];u.charts.push({rng:addr(n.r1,n.c1)+':'+addr(n.r2,n.c2),type:p.querySelector('#chType').value,title:p.querySelector('#chTitle').value.trim().slice(0,80)});saveWB();p.textContent='';renderCharts();document.getElementById('wbCharts').scrollIntoView({block:'nearest'})}};
+
+/* pivot tables (built from real SUMIFS formulas) */
+const sheetFields=sh=>{sh=String(sh).toLowerCase();if(isData(sh))return shCols(sh).map(c=>c.name);const s=shGet(sh);if(!s)return[];const[,mc]=uMax(s);const out=[];for(let c=0;c<=mc;c++)out.push(String(cval(sh,c,1)||CL(c)));return out};
+const pivotPanel=()=>{const names=['sales','branches'].concat(WBS.sheets.map(s=>s.name));const opt=a=>a.map((x,i)=>'<option value="'+i+'">'+esc(x)+'</option>').join('');
+const p=panel('<div class="card" style="margin-top:10px"><h3>Pivot table</h3><p class="muted">Summarise a table by group, like Excel’s PivotTable. Row 1 of the source must be headers. The result is built from live SUMIFS / COUNTIFS formulas, so you can see exactly how it works.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div><label class="f" for="pvSrc">Source sheet</label><select id="pvSrc">'+names.map(n=>'<option'+(n===WBS.cur?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></div><div><label class="f" for="pvRow">Rows</label><select id="pvRow"></select></div><div><label class="f" for="pvCol">Columns (optional)</label><select id="pvCol"></select></div><div><label class="f" for="pvVal">Values</label><select id="pvVal"></select></div><div><label class="f" for="pvAgg">Summarise by</label><select id="pvAgg"><option value="SUM">Sum</option><option value="COUNT">Count</option><option value="AVERAGE">Average</option><option value="MAX">Max</option><option value="MIN">Min</option></select></div></div><div class="row" style="margin-top:10px"><button class="btn" type="button" id="pvGo">Create pivot table</button><button class="btn ghost" type="button" id="pvX">Cancel</button></div></div>');
+const fill=()=>{const f=sheetFields(p.querySelector('#pvSrc').value);p.querySelector('#pvRow').innerHTML=opt(f);p.querySelector('#pvCol').innerHTML='<option value="-1">(none)</option>'+opt(f);p.querySelector('#pvVal').innerHTML=opt(f);p.querySelector('#pvVal').value=String(Math.max(0,f.findIndex((x,i)=>i>0&&typeof cval(String(p.querySelector('#pvSrc').value).toLowerCase(),i,2)==='number')))};
+fill();p.querySelector('#pvSrc').onchange=fill;p.querySelector('#pvX').onclick=()=>{p.textContent=''};
+p.querySelector('#pvGo').onclick=()=>{const src=p.querySelector('#pvSrc').value,sl=src.toLowerCase(),rc=+p.querySelector('#pvRow').value,cc=+p.querySelector('#pvCol').value,vc=+p.querySelector('#pvVal').value,ag=p.querySelector('#pvAgg').value;
+const N=shN(sl)+1,f=sheetFields(sl);const rng=c=>src+'!$'+CL(c)+'$2:$'+CL(c)+'$'+N;const uniq=c=>{const m=new Map;for(let r=2;r<=N;r++){const v=cval(sl,c,r);if(v===''||(v&&v.e))continue;const k=typeof v+':'+String(v).toLowerCase();if(!m.has(k))m.set(k,v)}return[...m.values()].sort((a,b)=>cmpv(a,b))};
+const rows=uniq(rc);if(rows.length>500){wbMsg('That rows field has '+rows.length+' different values. Pick a field with fewer groups.',true);return}const cols=cc>=0?uniq(cc):null;if(cols&&cols.length>30){wbMsg('That columns field has too many values ('+cols.length+'). Pick one with fewer groups.',true);return}
+const fn={SUM:'SUMIFS',COUNT:'COUNTIFS',AVERAGE:'AVERAGEIFS',MAX:'MAXIFS',MIN:'MINIFS'}[ag];const lbl=(ag==='COUNT'?'Count':ag[0]+ag.slice(1).toLowerCase())+' of '+f[vc];
+const cells={};const put=(r,c,v,extra)=>{cells[K(r,c)]=Object.assign({i:String(v)},extra||{})};
+put(1,0,f[rc]+(cols?' \\ '+f[cc]:''),{b:1});const cl=cols||[null];cl.forEach((cv,j)=>put(1,j+1,cols?cv:lbl,{b:1}));if(cols)put(1,cl.length+1,'Total',{b:1});
+rows.forEach((rv,i)=>{const r=i+2;put(r,0,rv);cl.forEach((cv,j)=>{const crit=rng(rc)+',$A'+r+(cols?','+rng(cc)+','+CL(j+1)+'$1':'');let f2=ag==='COUNT'?'=COUNTIFS('+crit+')':'='+fn+'('+rng(vc)+','+crit+')';if(ag==='AVERAGE')f2='=IFERROR('+f2.slice(1)+',"")';put(r,j+1,f2,ag==='AVERAGE'?{fm:'n2'}:{})});
+if(cols&&(ag==='SUM'||ag==='COUNT'))put(r,cl.length+1,'=SUM(B'+r+':'+CL(cl.length)+r+')',{b:1})});
+if(ag==='SUM'||ag==='COUNT'){const tr=rows.length+2;put(tr,0,'Total',{b:1});for(let j=1;j<=cl.length+(cols?1:0);j++)put(tr,j,'=SUM('+CL(j)+'2:'+CL(j)+(tr-1)+')',{b:1})}
+const s=newSheet('Pivot_'+f[rc],cells);recalc();saveWB();p.textContent='';wbSel={r1:2,c1:1,r2:2,c2:1,ar:2,ac:1};renderWB();wbMsg('Pivot table made. Click any number to see the formula behind it. To chart it, select the labels and numbers, then press Chart.');S.calc=(S.calc||0)+1;touch(5)}};
+
+/* files in and out */
+const parseCSV=txt=>{txt=txt.replace(/^﻿/,'');const first=txt.slice(0,2000).split('\n')[0];const d=[',',';','\t','|'].map(x=>[x,first.split(x).length]).sort((a,b)=>b[1]-a[1])[0][0];
+const rows=[];let row=[],f='',q=false;for(let i=0;i<txt.length;i++){const ch=txt[i];if(q){if(ch==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+else if(ch==='"'&&f==='')q=true;else if(ch===d){row.push(f);f=''}else if(ch==='\n'){row.push(f.replace(/\r$/,''));rows.push(row);row=[];f=''}else f+=ch}
+if(f!==''||row.length){row.push(f.replace(/\r$/,''));rows.push(row)}return rows.filter(r=>r.some(x=>x!==''))};
+let xlsxP=null;const loadXLSX=()=>{if(window.XLSX)return Promise.resolve(window.XLSX);if(xlsxP)return xlsxP;wbMsg('Loading the Excel reader (about 1 MB, first time only)…');
+xlsxP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=()=>res(window.XLSX);s.onerror=()=>{xlsxP=null;rej(new Error('Couldn’t load the Excel reader. Check your internet.'))};document.head.appendChild(s)});return xlsxP};
+const CAP=150000;
+const importFile=async(f,base)=>{const nm=(base||f.name.replace(/\.[^.]*$/,''));let made=[],trimmed=false;
+if(/\.(xlsx|xls|xlsm|ods)$/i.test(f.name)){const X=await loadXLSX();const wb=X.read(await f.arrayBuffer(),{cellDates:true,cellFormula:true});
+for(const sn of wb.SheetNames){const ws=wb.Sheets[sn];if(!ws['!ref'])continue;const rg=X.utils.decode_range(ws['!ref']);const cells={};let n=0;
+for(let r=rg.s.r;r<=rg.e.r&&!trimmed;r++)for(let c=rg.s.c;c<=rg.e.c;c++){const cl=ws[X.utils.encode_cell({r,c})];if(!cl)continue;if(++n>CAP){trimmed=true;break}
+let raw;if(cl.f)raw='='+cl.f.replace(/'?([^'!]+)'?!/g,(m,x)=>x.replace(/[^A-Za-z0-9_]/g,'_')+'!');else if(cl.v instanceof Date)raw=dStr(cl.v);else raw=cl.v==null?'':String(cl.v);if(raw!=='')cells[K(r-rg.s.r+1,c-rg.s.c)]={i:raw}}
+made.push(newSheet(wb.SheetNames.length>1?sn:nm,cells))}}
+else{const rows=parseCSV(await f.text());let n=0;const keep=[];for(const r of rows){n+=r.length;if(n>CAP){trimmed=true;break}keep.push(r)}made.push(newSheet(nm,aoaCells(keep)))}
+recalc();saveWB();return{made,trimmed}};
+document.getElementById('wbFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+try{const r=await importFile(f);wbSel={r1:1,c1:0,r2:1,c2:0,ar:1,ac:0};renderWB();wbMsg('Opened '+f.name+' as '+r.made.map(s=>s.name).join(', ')+'.'+(r.trimmed?' It was very big, so only the first '+CAP.toLocaleString()+' cells were loaded. Use the Playground for the full file.':' Tip: use Data Studio → Health check to find problems in it.'),r.trimmed);S.ownData=S.ownData||today();touch(5)}
+catch(err){wbMsg('Couldn’t open that file: '+err.message,true)}});
+const sheetAoa=(sh,values)=>{sh=String(sh).toLowerCase();if(isData(sh)){const cs=shCols(sh);const a=[cs.map(c=>c.name)];for(let r=0;r<shN(sh);r++)a.push(cs.map(c=>c.vals[r]));return a}const s=shGet(sh);const[mr,mc]=[Math.max(s._mr||0,uMax(s)[0]),Math.max(s._mc||0,uMax(s)[1])];const a=[];
+for(let r=1;r<=mr;r++){const row=[];for(let c=0;c<=mc;c++){const v=cval(sh,c,r);row.push(v&&v.e?v.e.split(' ')[0]:v)}a.push(row)}return a};
+const csvOf=aoa=>aoa.map(r=>r.map(v=>{const s=String(v==null?'':v);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(',')).join('\n');
+document.getElementById('wbCsv').onclick=()=>download(String(WBS.cur)+'.csv',csvOf(sheetAoa(WBS.cur)),'text/csv');
+document.getElementById('wbXlsx').onclick=async()=>{let X;try{X=await loadXLSX()}catch(e){wbMsg(e.message,true);return}const wb=X.utils.book_new();
+const used=new Set;WBS.sheets.forEach(s=>{for(const k in s.cells){const i=s.cells[k].i;if(i&&i[0]==='=')(i.match(/(sales|branches)!/gi)||[]).forEach(x=>used.add(x.slice(0,-1).toLowerCase()))}});
+['sales','branches'].filter(n=>used.has(n)).forEach(n=>X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(sheetAoa(n)),n));
+WBS.sheets.forEach(s=>{const ws={};const[mr,mc]=uMax(s);const MR=Math.max(mr,s._mr||0),MC=Math.max(mc,s._mc||0);
+for(let r=1;r<=MR;r++)for(let c=0;c<=MC;c++){const cl=s.cells[K(r,c)],v=cval(s.name.toLowerCase(),c,r);if((v===''||v==null)&&!(cl&&cl.i))continue;const a=X.utils.encode_cell({r:r-1,c});
+const o=v&&v.e?{t:'e',v:0,w:v.e.split(' ')[0]}:typeof v==='number'?{t:'n',v}:typeof v==='boolean'?{t:'b',v}:{t:'s',v:String(v)};if(cl&&cl.i&&cl.i[0]==='=')o.f=cl.i.slice(1);if(cl&&cl.fm)o.z={ngn:'"₦"#,##0.00',pct:'0.0%',n2:'#,##0.00',int:'#,##0'}[cl.fm];ws[a]=o}
+ws['!ref']=X.utils.encode_range({s:{r:0,c:0},e:{r:Math.max(0,MR-1),c:MC}});X.utils.book_append_sheet(wb,ws,s.name.slice(0,31))});
+if(!wb.SheetNames.length){wbMsg('Make a sheet first.',true);return}const out=X.write(wb,{bookType:'xlsx',type:'array'});download('data-hub-workbook.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');wbMsg('Downloaded your workbook as an Excel file, formulas included.')};
+
+/* templates people actually use (and can sell) */
+const TPL={
+budget:['Budget',[['Monthly budget','','',''],['Category','Planned (₦)','Actual (₦)','Difference'],['Rent',50000,50000,'=B3-C3'],['Food',40000,46500,'=B4-C4'],['Transport',20000,17800,'=B5-C5'],['Data & airtime',8000,9500,'=B6-C6'],['Savings',30000,25000,'=B7-C7'],['Other',15000,12000,'=B8-C8'],['Total','=SUM(B3:B8)','=SUM(C3:C8)','=B9-C9'],['','','',''],['Income',180000,'',''],['Left after spending','=B11-C9','',''],['Savings rate','=C7/B11','','']],{fm:{'9,1':'ngn','9,2':'ngn','12,1':'ngn','13,1':'pct'}}],
+sales:['Sales_report',[['Product','Units sold','Price (₦)','Revenue','Share'],['Rice 5kg',42,8500,'=B2*C2','=D2/$D$7'],['Beans 2kg',35,4200,'=B3*C3','=D3/$D$7'],['Vegetable oil 1L',51,2800,'=B4*C4','=D4/$D$7'],['Sugar 1kg',60,1600,'=B5*C5','=D5/$D$7'],['Noodles (carton)',12,9500,'=B6*C6','=D6/$D$7'],['Total','=SUM(B2:B6)','','=SUM(D2:D6)','=SUM(E2:E6)'],['','','','',''],['Best seller','=XLOOKUP(MAX(D2:D6),D2:D6,A2:A6)','','','']],{fm:{'2,4':'pct','3,4':'pct','4,4':'pct','5,4':'pct','6,4':'pct','7,4':'pct','7,3':'ngn'},chart:{rng:'A1:B6',type:'col',title:'Units sold by product'}}],
+grades:['Grades',[['Student','Test (30)','Exam (70)','Total','Grade','Position'],['Ada',24,58,'=B2+C2','=IFS(D2>=70,"A",D2>=60,"B",D2>=50,"C",D2>=45,"D",TRUE,"F")','=RANK.EQ(D2,$D$2:$D$7)'],['Bola',18,41,'=B3+C3','=IFS(D3>=70,"A",D3>=60,"B",D3>=50,"C",D3>=45,"D",TRUE,"F")','=RANK.EQ(D3,$D$2:$D$7)'],['Chidi',27,62,'=B4+C4','=IFS(D4>=70,"A",D4>=60,"B",D4>=50,"C",D4>=45,"D",TRUE,"F")','=RANK.EQ(D4,$D$2:$D$7)'],['Dami',15,33,'=B5+C5','=IFS(D5>=70,"A",D5>=60,"B",D5>=50,"C",D5>=45,"D",TRUE,"F")','=RANK.EQ(D5,$D$2:$D$7)'],['Efe',22,50,'=B6+C6','=IFS(D6>=70,"A",D6>=60,"B",D6>=50,"C",D6>=45,"D",TRUE,"F")','=RANK.EQ(D6,$D$2:$D$7)'],['Femi',29,66,'=B7+C7','=IFS(D7>=70,"A",D7>=60,"B",D7>=50,"C",D7>=45,"D",TRUE,"F")','=RANK.EQ(D7,$D$2:$D$7)'],['','','','','',''],['Class average','','','=AVERAGE(D2:D7)','',''],['Pass rate (50+)','','','=COUNTIF(D2:D7,">=50")/COUNT(D2:D7)','','']],{fm:{'9,3':'n2','10,3':'pct'}}],
+loan:['Loan_calculator',[['Loan calculator',''],['Loan amount (₦)',500000],['Monthly interest rate',0.04],['Months',6],['',''],['Monthly repayment','=-PMT(B3,B4,B2)'],['Total repaid','=B6*B4'],['Total interest','=B7-B2']],{fm:{'2,1':'ngn','3,1':'pct','6,1':'ngn','7,1':'ngn','8,1':'ngn'}}],
+invoice:['Invoice',[['INVOICE','','',''],['Bill to:','[Client name]','Date:','=TODAY()'],['','','',''],['Item','Qty','Unit price (₦)','Amount'],['Data cleaning (hours)',5,5000,'=B5*C5'],['Dashboard design',1,25000,'=B6*C6'],['Monthly report',1,15000,'=B7*C7'],['','','Subtotal','=SUM(D5:D7)'],['','','VAT 7.5%','=D8*0.075'],['','','Total','=D8+D9']],{fm:{'5,3':'ngn','6,3':'ngn','7,3':'ngn','8,3':'ngn','9,3':'ngn','10,3':'ngn','5,2':'ngn','6,2':'ngn','7,2':'ngn'},bold:['1,0','10,2','10,3','4,0','4,1','4,2','4,3']}],
+tracker:['Habit_tracker',[['Day','Lesson done','Challenge done','Focus minutes','Clipping (₦)'],['2026-12-15','Yes','Yes',50,0],['','','','',''],['','','','',''],['','','','',''],['','','','',''],['','','','',''],['','','','',''],['Days with a lesson','=COUNTIF(B2:B8,"Yes")','','',''],['Total focus minutes','=SUM(D2:D8)','','',''],['Clipping earned','=SUM(E2:E8)','','','']],{}]};
+const useTpl=k=>{const t=TPL[k];if(!t)return;const cells=aoaCells(t[1]);const o=t[2]||{};Object.entries(o.fm||{}).forEach(([rc,fm])=>{const[r,c]=rc.split(',').map(Number);const kk=K(r,c);cells[kk]=Object.assign(cells[kk]||{},{fm})});(o.bold||[]).forEach(rc=>{const[r,c]=rc.split(',').map(Number);const kk=K(r+0,c);if(cells[kk])cells[kk].b=1});
+if(cells[K(1,0)])cells[K(1,0)].b=1;const s=newSheet(t[0],cells);if(o.chart)s.charts=[o.chart];recalc();saveWB();wbSel={r1:1,c1:0,r2:1,c2:0,ar:1,ac:0};renderWB();wbMsg('Template ready. Click any blue-looking result to see its formula, change the inputs, and it updates.')};
+document.getElementById('wbTpl').onchange=e=>{useTpl(e.target.value);e.target.value=''};
+
+/* ---------- Data Studio: messy data, cleaning, health check, AI data, links ---------- */
+const PR=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pk=(R,a)=>a[Math.floor(R()*a.length)],rI=(R,a,b)=>a+Math.floor(R()*(b-a+1));
+const FIRST=['Adaeze','Tunde','Bisi','Chinedu','Funke','Emeka','Ngozi','Seyi','Ifeoma','Kunle','Amaka','Yemi','Zainab','Obinna','Halima','Femi','Kemi','Uche','Bola','Dayo','Musa','Tolu','Chioma','Ibrahim','Grace','Segun','Blessing','Aisha','Victor','Esther'];
+const LAST=['Okafor','Adeyemi','Bello','Eze','Balogun','Nwosu','Ogunleye','Ibrahim','Okonkwo','Afolabi','Lawal','Uzor','Mohammed','Adebayo','Oyelaran','Chukwu','Danjuma','Oladipo'];
+const rDate=(R,y1,m1,y2,m2)=>{const a=new Date(y1,m1-1,1).getTime(),b=new Date(y2,m2,0).getTime();return dStr(new Date(a+R()*(b-a)))};
+const PRODS=[['Rice 5kg','Grains',8500],['Beans 2kg','Grains',4200],['Garri 2kg','Grains',2600],['Evaporated milk','Dairy',900],['Powdered milk 400g','Dairy',3800],['Vegetable oil 1L','Cooking',2800],['Palm oil 1L','Cooking',2200],['Sugar 1kg','Baking',1600],['Flour 2kg','Baking',3000],['Bottled water pack','Drinks',1800],['Soft drink 50cl','Drinks',400],['Noodles carton','Snacks',9500],['Biscuits pack','Snacks',600]];
+const DRUGS=['Paracetamol 500mg','Ibuprofen 400mg','Amoxicillin 500mg','Metronidazole 400mg','Vitamin C 100mg','Artemether-Lumefantrine','ORS sachet','Cough syrup 100ml','Loratadine 10mg','Omeprazole 20mg','Ciprofloxacin 500mg','Folic acid 5mg','Multivitamin','Antacid tablets','Hand sanitizer 250ml','Gauze roll','Plaster pack','Insulin syringe','Blood tonic 200ml','Zinc tablets'];
+const THEMES={
+customers:{label:'Customer list (boutique)',key:'customer_id',cols:[['customer_id','id'],['name','name'],['phone','phone',1],['email','email',1],['area','cat'],['signup_date','date'],['total_spent','money'],['age','num',1]],
+row:(R,i)=>{const n=pk(R,FIRST)+' '+pk(R,LAST);return{customer_id:'C'+String(1001+i),name:n,phone:'0'+pk(R,['803','806','813','816','703','706','802','808','812','905','901','907'])+String(rI(R,1000000,9999999)),email:n.toLowerCase().replace(' ','.')+rI(R,1,99)+'@'+pk(R,['gmail.com','yahoo.com','outlook.com']),area:pk(R,['Lekki','Ikeja','Yaba','Surulere','Ajah','Victoria Island','Ikorodu']),signup_date:rDate(R,2025,1,2026,11),total_spent:rI(R,4,500)*500,age:rI(R,18,68)}},
+out:{col:'age',lo:16,hi:100,bad:R=>pk(R,[0,-5,150,210,999])},
+analysis:B=>{const by=sCnt(B,'area');return[{q:'Which area has the most customers?',a:sTop(by),text:1,how:'COUNTIF on the cleaned area column, or a pivot table (Rows: area, Values: Count). pandas: df.area.value_counts()'},{q:'What is the average total spent per customer (₦)? Round to the nearest naira.',a:sAvg(B.map(r=>r.total_spent)),tol:1,how:'Convert total_spent to numbers first, then =AVERAGE(). pandas: df.total_spent.mean()'}]}},
+sales:{label:'Shop sales (supermarket)',key:'order_id',cols:[['order_id','id'],['date','date'],['branch','cat'],['product','cat'],['category','cat'],['qty','num'],['unit_price','money'],['payment','cat',1]],
+row:(R,i)=>{const p=pk(R,PRODS);return{order_id:'ORD-'+String(5001+i),date:rDate(R,2026,1,2026,6),branch:pk(R,['Ikeja','Lekki','Yaba','Surulere','Ajah']),product:p[0],category:p[1],qty:rI(R,1,12),unit_price:p[2],payment:pk(R,['Cash','Transfer','POS','Transfer'])}},
+out:{col:'qty',lo:1,hi:50,bad:R=>pk(R,[0,-2,120,999,500])},
+analysis:B=>{const rev=r=>r.qty*r.unit_price;const bb={};B.forEach(r=>bb[r.branch]=(bb[r.branch]||0)+rev(r));const bm={};B.forEach(r=>{const m=r.date.slice(0,7);bm[m]=(bm[m]||0)+rev(r)});
+return[{q:'Total revenue (qty × unit_price) for valid orders, in ₦?',a:sum(B.map(rev)),tol:1,how:'Add a revenue column =qty*unit_price (after cleaning both), then =SUM(). Remove duplicates and impossible qty first. pandas: (df.qty*df.unit_price).sum()'},{q:'Which branch made the most revenue?',a:sTop(bb),text:1,how:'Pivot table: Rows = branch, Values = Sum of revenue. Or SUMIFS per branch.'},{q:'Which month had the highest revenue? (answer like 2026-03)',a:sTop(bm),text:1,alt:m=>[MON[+m.slice(5)-1],MON[+m.slice(5)-1].slice(0,3)],how:'Make a month column =LEFT(date,7) after fixing dates, then a pivot by month.'}]}},
+survey:{label:'NGO survey responses',key:'respondent_id',cols:[['respondent_id','id'],['age_group','cat'],['gender','cat'],['lga','cat'],['satisfaction','num'],['would_recommend','cat'],['sessions_attended','num',1],['survey_date','date']],
+row:(R,i)=>{const l=pk(R,['Ikorodu','Kosofe','Alimosho','Epe']);const base={Ikorodu:3.9,Kosofe:3.5,Alimosho:3.2,Epe:2.8}[l];const s=Math.max(1,Math.min(5,Math.round(base+(R()-0.5)*2.6)));return{respondent_id:'R'+String(201+i),age_group:pk(R,['18-24','25-34','35-44','45+']),gender:pk(R,['Female','Male']),lga:l,satisfaction:s,would_recommend:R()<(s>=4?0.85:0.3)?'Yes':'No',sessions_attended:rI(R,0,12),survey_date:rDate(R,2026,8,2026,10)}},
+out:{col:'satisfaction',lo:1,hi:5,bad:R=>pk(R,[0,7,9,55,-1])},
+analysis:B=>{const sat=B.filter(r=>r.satisfaction>=4).length/B.length;const f=B.filter(r=>r.gender==='Female');const lg={};B.forEach(r=>{(lg[r.lga]=lg[r.lga]||[]).push(r.satisfaction)});const lav={};Object.keys(lg).forEach(k=>lav[k]=-sAvg(lg[k]));
+return[{q:'What percentage of valid respondents are satisfied (score 4 or 5)?',a:sat,pct:1,how:'=COUNTIFS(satisfaction range,">=4")/COUNT(satisfaction range), after removing duplicates and impossible scores.'},{q:'Average satisfaction of female respondents (2 decimals)?',a:sAvg(f.map(r=>r.satisfaction)),how:'=AVERAGEIFS(satisfaction, gender, "Female") after fixing gender spellings.'},{q:'Which LGA has the LOWEST average satisfaction?',a:sTop(lav),text:1,how:'Pivot: Rows = lga, Values = Average of satisfaction.'}]}},
+loans:{label:'Microfinance loans',key:'loan_id',cols:[['loan_id','id'],['branch','cat'],['sector','cat'],['amount','money'],['tenor_months','num'],['disbursed','date'],['repaid_on_time','cat'],['days_late','num'],['officer_phone','phone',1]],
+row:(R,i)=>{const sec=pk(R,['Trading','Farming','Transport','Tailoring','Food vendor']);const p={Trading:0.12,Farming:0.3,Transport:0.22,Tailoring:0.1,'Food vendor':0.17}[sec];const late=R()<p;return{loan_id:'L'+String(7001+i),branch:pk(R,['Oshodi','Mushin','Ikotun','Yaba']),sector:sec,amount:rI(R,5,100)*10000,tenor_months:pk(R,[3,6,9,12]),disbursed:rDate(R,2025,6,2026,9),repaid_on_time:late?'No':'Yes',days_late:late?rI(R,1,120):0,officer_phone:'0'+pk(R,['803','806','813','703'])+String(rI(R,1000000,9999999))}},
+out:{col:'tenor_months',lo:1,hi:24,bad:R=>pk(R,[0,60,120,-6])},
+analysis:B=>{const dr=B.filter(r=>r.repaid_on_time==='No').length/B.length;const ss={};B.forEach(r=>{const o=ss[r.sector]=ss[r.sector]||[0,0];o[0]++;if(r.repaid_on_time==='No')o[1]++});const rate={};Object.keys(ss).forEach(k=>rate[k]=ss[k][1]/ss[k][0]);
+return[{q:'Overall default rate: what % of valid loans were NOT repaid on time?',a:dr,pct:1,how:'=COUNTIF(repaid_on_time,"No")/COUNTA(repaid_on_time) after fixing Yes/No spellings and removing duplicates.'},{q:'Which sector has the highest default rate?',a:sTop(rate),text:1,how:'Pivot: Rows = sector, Columns = repaid_on_time, Values = Count. Then No ÷ Total.'},{q:'How many valid loans were more than 30 days late?',a:B.filter(r=>r.days_late>30).length,how:'=COUNTIF(days_late,">30")'},{q:'Monthly repayment on a ₦500,000 loan over 6 months at 4% a month?',a:500000*0.04/(1-Math.pow(1.04,-6)),tol:1,how:'=-PMT(4%, 6, 500000)'}]}},
+students:{label:'School exam results',key:'student_id',cols:[['student_id','id'],['name','name'],['class','cat'],['gender','cat'],['maths','num'],['english','num'],['physics','num'],['parent_phone','phone',1]],
+row:(R,i)=>{const k=pk(R,['SS2A','SS2B','SS2C']);const b={SS2A:58,SS2B:52,SS2C:63}[k];const sc=x=>Math.max(5,Math.min(100,Math.round(b+x+(R()-0.5)*45)));const m=sc(0);return{student_id:'S'+String(301+i),name:pk(R,FIRST)+' '+pk(R,LAST),class:k,gender:pk(R,['Female','Male']),maths:m,english:sc(4),physics:Math.max(5,Math.min(100,Math.round(m*0.7+(R()-0.5)*30+15))),parent_phone:'0'+pk(R,['803','806','813','905'])+String(rI(R,1000000,9999999))}},
+out:{col:'maths',lo:0,hi:100,bad:R=>pk(R,[120,-10,150,999])},
+analysis:B=>{const tot=r=>r.maths+r.english+r.physics;const cl={};B.forEach(r=>{(cl[r.class]=cl[r.class]||[]).push(tot(r))});const ca={};Object.keys(cl).forEach(k=>ca[k]=sAvg(cl[k]));
+return[{q:'Average Maths score of valid students (2 decimals)?',a:sAvg(B.map(r=>r.maths)),how:'=AVERAGE(maths) after removing duplicates and impossible scores.'},{q:'How many valid students scored an A in Maths (70 and above)?',a:B.filter(r=>r.maths>=70).length,how:'=COUNTIF(maths,">=70")'},{q:'Which class has the highest average total (Maths + English + Physics)?',a:sTop(ca),text:1,how:'Add a total column, then a pivot: Rows = class, Values = Average of total.'},{q:'Correlation between Maths and Physics (2 decimals)?',a:sCorr(B.map(r=>r.maths),B.map(r=>r.physics)),how:'=CORREL(maths, physics)'}]}},
+pharmacy:{label:'Pharmacy stock',key:'product_id',cols:[['product_id','id'],['product','cat'],['stock_qty','num'],['avg_daily_sales','num'],['unit_cost','money'],['expiry_date','date'],['supplier_phone','phone',1]],
+row:(R,i)=>({product_id:'P'+String(101+i),product:DRUGS[i%DRUGS.length]+(i>=DRUGS.length?' (pack '+(Math.floor(i/DRUGS.length)+1)+')':''),stock_qty:rI(R,0,400),avg_daily_sales:Math.round((1+R()*24)*10)/10,unit_cost:rI(R,2,90)*50,expiry_date:rDate(R,2027,1,2028,12),supplier_phone:'0'+pk(R,['803','806','813'])+String(rI(R,1000000,9999999))}),
+out:{col:'stock_qty',lo:0,hi:5000,bad:R=>pk(R,[-20,-5,99999])},
+analysis:B=>{const days=r=>r.stock_qty/r.avg_daily_sales;const low=B.filter(r=>days(r)<7);const first={};B.forEach(r=>first[r.product]=-days(r));
+return[{q:'How many products have less than 7 days of stock left (stock ÷ daily sales)?',a:low.length,how:'Add days_left =stock_qty/avg_daily_sales, then =COUNTIF(days_left,"<7").'},{q:'Which product will run out first?',a:sTop(first),text:1,how:'Sort by days_left, smallest first, or =XLOOKUP(MIN(days_left),days_left,product).'},{q:'Total value of stock on hand (stock × unit cost), in ₦?',a:sum(B.map(r=>r.stock_qty*r.unit_cost)),tol:1,how:'=SUMPRODUCT(stock_qty, unit_cost) after converting unit_cost to numbers.'}]}},
+social:{label:'Instagram posts (food brand)',key:'post_id',cols:[['post_id','id'],['date','date'],['post_type','cat'],['reach','num'],['likes','num'],['comments','num'],['shares','num'],['saves','num']],
+row:(R,i)=>{const t=pk(R,['Reel','Carousel','Photo']);const reach=Math.round({Reel:12000,Carousel:6500,Photo:4000}[t]*(0.4+R()*1.4));const er={Reel:0.06,Carousel:0.08,Photo:0.045}[t]*(0.6+R()*0.8);const e=Math.round(reach*er);return{post_id:'IG'+String(401+i),date:rDate(R,2026,7,2026,9),post_type:t,reach,likes:Math.round(e*0.7),comments:Math.round(e*0.1),shares:Math.round(e*0.08),saves:Math.round(e*0.12)}},
+out:{col:'reach',lo:1,hi:500000,bad:R=>pk(R,[0,-100,9999999])},
+analysis:B=>{const eng=r=>r.likes+r.comments+r.shares+r.saves;const ty={};B.forEach(r=>{(ty[r.post_type]=ty[r.post_type]||[]).push(eng(r)/r.reach)});const ta={};Object.keys(ty).forEach(k=>ta[k]=sAvg(ty[k]));const mr={};B.forEach(r=>{const m=r.date.slice(0,7);mr[m]=(mr[m]||0)+r.reach});
+return[{q:'Overall engagement rate: total engagements ÷ total reach (as a %)?',a:sum(B.map(eng))/sum(B.map(r=>r.reach)),pct:1,how:'Add engagements =likes+comments+shares+saves, then =SUM(engagements)/SUM(reach).'},{q:'Which post type has the highest average engagement rate per post?',a:sTop(ta),text:1,how:'Add rate =engagements/reach per post, then a pivot: Rows = post_type, Values = Average of rate.'},{q:'How many valid posts reached more than 10,000 people?',a:B.filter(r=>r.reach>10000).length,how:'=COUNTIF(reach,">10000")'},{q:'Which month had the highest total reach? (answer like 2026-08)',a:sTop(mr),text:1,alt:m=>[MON[+m.slice(5)-1],MON[+m.slice(5)-1].slice(0,3)],how:'Month column =LEFT(date,7), then SUMIFS or a pivot.'}]}},
+staff:{label:'Staff records (HR)',key:'staff_id',cols:[['staff_id','id'],['name','name'],['department','cat'],['gender','cat'],['hire_date','date'],['monthly_salary','money'],['rating','num',1],['phone','phone',1]],
+row:(R,i)=>{const d=pk(R,['Sales','Finance','Operations','IT','HR','Sales','Operations']);return{staff_id:'E'+String(601+i),name:pk(R,FIRST)+' '+pk(R,LAST),department:d,gender:pk(R,['Female','Male']),hire_date:rDate(R,2018,1,2026,10),monthly_salary:Math.round({Sales:180000,Finance:320000,Operations:150000,IT:420000,HR:220000}[d]*(0.6+R()*0.9)/1000)*1000,rating:rI(R,1,5),phone:'0'+pk(R,['803','806','813'])+String(rI(R,1000000,9999999))}},
+out:{col:'monthly_salary',lo:30000,hi:3000000,bad:R=>pk(R,[0,500,90000000])},
+analysis:B=>{const dp={};B.forEach(r=>{(dp[r.department]=dp[r.department]||[]).push(r.monthly_salary)});const da={};Object.keys(dp).forEach(k=>da[k]=sAvg(dp[k]));
+return[{q:'Which department has the highest average monthly salary?',a:sTop(da),text:1,how:'Pivot: Rows = department, Values = Average of monthly_salary (after converting it to numbers).'},{q:'How many valid staff are in IT?',a:B.filter(r=>r.department==='IT').length,how:'=COUNTIF(department,"IT") after fixing spellings.'},{q:'How many valid staff were hired in 2024 or later?',a:B.filter(r=>r.hire_date>='2024-01-01').length,how:'Fix dates to YYYY-MM-DD, then =COUNTIF(hire_date,">=2024-01-01").'}]}}};
+function sCnt(B,k){const o={};B.forEach(r=>o[r[k]]=(o[r[k]]||0)+1);return o}
+function sTop(o){return Object.entries(o).sort((a,b)=>b[1]-a[1])[0][0]}
+function sAvg(a){return a.length?sum(a)/a.length:0}
+function sCorr(x,y){const mx=sAvg(x),my=sAvg(y);let a=0,b=0,c=0;x.forEach((v,i)=>{a+=(v-mx)*(y[i]-my);b+=(v-mx)**2;c+=(y[i]-my)**2});return a/Math.sqrt(b*c)}
+const MESS=[['dups','Duplicate rows'],['spaces','Extra spaces'],['caps','Mixed capitals'],['typos','Misspelt categories'],['blanks','Missing values'],['numtext','Numbers stored as text (₦, commas)'],['dates','Mixed date formats'],['phones','Mixed phone formats'],['outliers','Impossible values']];
+const LEVEL={light:0.05,medium:0.12,heavy:0.22};
+const typo=(R,s)=>{if(s.length<5)return s.toLowerCase();const i=rI(R,1,s.length-3);return s.slice(0,i)+s[i+1]+s[i]+s.slice(i+2)};
+const messDate=(R,d)=>{const[y,m,dd]=d.split('-');return pk(R,[dd+'/'+m+'/'+y,(+dd)+' '+MON[+m-1]+' '+y,(+dd)+'-'+MON[+m-1].slice(0,3)+'-'+y,y+'/'+m+'/'+dd])};
+const messPhone=(R,p)=>{const t=p.slice(1);return pk(R,['+234'+t,'234 '+t.slice(0,3)+' '+t.slice(3,6)+' '+t.slice(6),p.slice(0,4)+'-'+p.slice(4,7)+'-'+p.slice(7),'+234 '+t,t,p])};
+const money=v=>Math.round(v).toLocaleString('en-US');
+const genMessy=(theme,n,level,on,seed)=>{const T=THEMES[theme],R=PR(seed),p=LEVEL[level]||0.12;const B=[];for(let i=0;i<n;i++)B.push(T.row(R,i));
+const outIdx=new Set;if(on.outliers){const k=Math.max(2,Math.round(n*p*0.4));while(outIdx.size<Math.min(k,n))outIdx.add(rI(R,0,n-1));outIdx.forEach(i=>{B[i]=Object.assign({},B[i],{[T.out.col]:T.out.bad(R)})})}
+const render=row=>T.cols.map(([c,kind,opt])=>{let v=row[c];const hit=()=>R()<p;
+if(kind==='id')return String(v);
+if(on.blanks&&opt&&R()<p*0.8)return'';
+if(kind==='money'){if(on.numtext&&R()<Math.min(0.85,p*4))return pk(R,['₦'+money(v),money(v),'N'+money(v),money(v)+' ']);return String(v)}
+if(kind==='num'){if(on.numtext&&R()<p*0.5)return' '+v+' ';return String(v)}
+if(kind==='date'){if(on.dates&&R()<Math.min(0.7,p*3.5))return messDate(R,v);return v}
+if(kind==='phone'){if(on.phones&&R()<0.7)return messPhone(R,v);return v}
+let s=String(v);if(kind==='cat'&&on.typos&&hit())s=typo(R,s);
+if((kind==='cat'||kind==='name')&&on.caps&&R()<p*1.8)s=pk(R,[s.toLowerCase(),s.toUpperCase()]);
+if(kind==='email'&&on.caps&&hit())s=s.toUpperCase();
+if(on.spaces&&R()<p*1.6)s=pk(R,['  '+s,s+'  ',' '+s+' ',s.replace(' ','  ')]);return s});
+let rows=B.map(render);if(on.dups){const k=Math.round(n*p*0.9);for(let j=0;j<k;j++){const i=rI(R,0,n-1);rows.push(R()<0.5?rows[i].slice():render(B[i]))}}
+for(let i=rows.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[rows[i],rows[j]]=[rows[j],rows[i]]}
+const valid=B.filter((r,i)=>!outIdx.has(i));const Qs=[];const hdr=T.cols.map(c=>c[0]);const col=c=>hdr.indexOf(c);
+Qs.push({q:'How many rows are in the raw data (not counting the header)?',a:rows.length,how:'=COUNTA(A2:A'+(rows.length+1)+'), or select column A and read Count at the bottom. pandas: len(df)'});
+if(on.dups)Qs.push({q:'How many unique records are there? (Each '+T.key+' should appear once.)',a:n,how:'=COUNTUNIQUE(A2:A'+(rows.length+1)+') or =COUNTA(UNIQUE(A2:A'+(rows.length+1)+')). In Health check press “Remove duplicates”. pandas: df.drop_duplicates("'+T.key+'")'});
+if(on.blanks){const opts=T.cols.filter(c=>c[2]).map(c=>c[0]);if(opts.length){const c=opts[0];Qs.push({q:'How many blank cells are in the '+c+' column (raw data)?',a:rows.filter(r=>r[col(c)]==='').length,how:'=COUNTBLANK('+CL(col(c))+'2:'+CL(col(c))+(rows.length+1)+'). pandas: df["'+c+'"].isna().sum()'})}}
+if(on.outliers){const c=T.out.col;Qs.push({q:'How many '+c+' values in the raw data are impossible (below '+T.out.lo+' or above '+T.out.hi+')?',a:rows.filter(r=>{const v=parseFloat(String(r[col(c)]).replace(/[₦N,\s]/g,''));return!isNaN(v)&&(v<T.out.lo||v>T.out.hi)}).length,
+how:'=COUNTIF('+CL(col(c))+':'+CL(col(c))+',"<'+T.out.lo+'")+COUNTIF('+CL(col(c))+':'+CL(col(c))+',">'+T.out.hi+'") (convert text numbers first). pandas: ((df.'+c+'<'+T.out.lo+')|(df.'+c+'>'+T.out.hi+')).sum()'})}
+const cc=T.cols.find(c=>c[1]==='cat'&&c[0]!=='product');if(cc&&(on.typos||on.caps||on.spaces)){const by=sCnt(valid,cc[0]);const v=Object.keys(by).sort()[0];Qs.push({q:'After fixing spaces, capitals and spelling, how many valid unique records have '+cc[0]+' = “'+v+'”?',a:by[v],how:'Clean the column (=PROPER(TRIM(cell)) and fix misspellings with Find & Replace or SUBSTITUTE), remove duplicates and impossible rows, then =COUNTIF(column,"'+v+'").'})}
+const dc=T.cols.find(c=>c[1]==='date');if(dc&&on.dates){const bm=sCnt(valid.map(r=>({m:r[dc[0]].slice(0,7)})),'m');const m=sTop(bm);Qs.push({q:'How many valid unique records have a '+dc[0]+' in '+MON[+m.slice(5)-1]+' '+m.slice(0,4)+'?',a:bm[m],how:'Turn every date into YYYY-MM-DD (Health check → Fix dates), then =COUNTIFS(date,">='+m+'-01",date,"<='+m+'-31").'})}
+(T.analysis(valid)||[]).forEach(q=>Qs.push(q));
+return{hdr,rows,Qs}};
+const qCheck=(q,inp)=>{const s=String(inp).trim();if(!s)return null;if(q.text){const ok=[String(q.a)].concat(q.alt?q.alt(String(q.a)):[]).map(x=>x.toLowerCase().trim());return ok.includes(s.toLowerCase())}
+const v=parseFloat(s.replace(/[₦N,%\s]/g,''));if(isNaN(v))return false;const tol=q.tol!=null?q.tol:Math.max(0.011,Math.abs(q.a)*0.0005);if(q.pct)return Math.abs(v-q.a*100)<=Math.max(0.06,Math.abs(q.a*100)*0.001)||Math.abs(v-q.a)<=0.0006;return Math.abs(v-q.a)<=tol};
+const qShow=q=>q.text?String(q.a):q.pct?(Math.round(q.a*1000)/10)+'%':(Math.round(q.a*100)/100).toLocaleString();
+
+/* the dataset panel: questions that teach you to clean and analyse */
+const dsStore=()=>{S.ds=S.ds||{};return S.ds};
+const makeDataset=(theme,n,level,on,seed,jobId)=>{const g=genMessy(theme,n,level,on,seed);const s=newSheet((jobId?'job_':'messy_')+theme,aoaCells([g.hdr].concat(g.rows)));
+dsStore()[s.name]={theme,n,level,on,seed,job:jobId||null,qs:g.Qs.map(q=>({q:q.q,a:q.a,text:q.text||0,pct:q.pct||0,tol:q.tol,how:q.how,alt:q.alt?q.alt(String(q.a)):null})),ok:{}};recalc();saveWB();save();return s};
+const qFromStore=q=>Object.assign({},q,{alt:q.alt?()=>q.alt:null});
+const renderDS=(el,name)=>{el.textContent='';const d=dsStore()[name];if(!d){el.textContent='';return}const s=shGet(name);
+const wrap=document.createElement('div');wrap.className='card';wrap.style.marginTop='12px';
+const okN=d.qs.filter((q,i)=>d.ok[i]).length;wrap.innerHTML='<p class="muted">Dataset · sheet <b style="color:#fff">'+esc(name)+'</b>'+(s?'':' (deleted)')+' · '+THEMES[d.theme].label+'</p><h3>Clean it, then answer: '+okN+' of '+d.qs.length+' done</h3><div class="meter"><i style="width:'+Math.round(okN/d.qs.length*100)+'%"></i></div><p class="muted">Work in Sheets, the Playground or the Health check. Each question teaches one real skill. Stuck? Open “How to do it”.</p>';
+const acts=document.createElement('div');acts.className='row';const mk=(t,f,cls)=>{const b=document.createElement('button');b.type='button';b.className='btn '+(cls||'ghost');b.textContent=t;b.onclick=f;acts.appendChild(b);return b};
+if(s){mk('Open in Sheets',()=>{WBS.cur=name;wbSel={r1:1,c1:0,r2:1,c2:0,ar:1,ac:0};location.hash='sheets'},'sky');mk('Health check',()=>{document.getElementById('hcSheet').value=name;runHealth();document.getElementById('hcOut').scrollIntoView({block:'start'})});mk('Open in Playground (pandas/SQL)',()=>toPlayground(name));mk('Download CSV',()=>download(name+'.csv',csvOf(sheetAoa(name)),'text/csv'))}
+mk('Remove from list',()=>{delete dsStore()[name];save();renderDsList()});wrap.appendChild(acts);
+d.qs.forEach((q0,i)=>{const q=qFromStore(q0);const box=document.createElement('div');box.style.cssText='border-top:1px solid var(--line);padding:12px 0';
+const p=document.createElement('p');p.style.cssText='color:#fff;margin:0 0 6px';p.textContent=(i+1)+'. '+q.q;box.appendChild(p);
+const row=document.createElement('div');row.className='row';const inp=document.createElement('input');inp.style.cssText='flex:1 1 180px;max-width:280px';inp.setAttribute('aria-label','Answer to question '+(i+1));inp.autocomplete='off';
+const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Check';const r=document.createElement('span');
+const det=document.createElement('details');det.innerHTML='<summary>How to do it</summary>';const hp=document.createElement('p');hp.className='muted';hp.textContent=q.how||'';det.appendChild(hp);
+const sh=document.createElement('button');sh.type='button';sh.className='btn ghost';sh.textContent='Show answer';sh.style.minHeight='36px';sh.onclick=()=>{hp.textContent=(q.how||'')+'\nAnswer: '+qShow(q)};det.appendChild(sh);
+if(d.ok[i]){r.className='ok';r.textContent='Correct ✓';inp.value=qShow(q)}
+b.onclick=()=>{const v=qCheck(q,inp.value);if(v===null)return;if(v){r.className='ok';r.textContent='Correct! +10 XP';if(!d.ok[i]){d.ok[i]=1;touch(10,'c');save();if(d.qs.every((x,j)=>d.ok[j])){r.textContent='Correct! Dataset complete. +40 XP';touch(40);if(d.job){S.jobs=S.jobs||{};S.jobs[d.job]=Object.assign(S.jobs[d.job]||{},{done:today()});save()}}}}else{r.className='bad';r.textContent='Not yet. Check your cleaning, then try again.'}};
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')b.click()});row.append(inp,b,r);box.append(row,det);wrap.appendChild(box)});
+const ai=document.createElement('div');ai.className='row';ai.style.marginTop='6px';const out=document.createElement('div');out.className='out chat';
+const ab=document.createElement('button');ab.type='button';ab.className='btn ghost';ab.textContent='AI: what should I clean first?';ab.onclick=async()=>{const smp=s?sheetAoa(name).slice(0,25).map(r=>r.join(' | ')).join('\n'):'';ab.disabled=true;await ask(PROFILE+'\n\nThey are cleaning a messy '+THEMES[d.theme].label+' dataset ('+(s?sheetAoa(name).length-1:0)+' rows). First rows:\n'+smp+'\n\nList the data problems you can see, in the order a professional would fix them, with the exact Excel formula or step for each and the pandas equivalent. Under 230 words, plain text.',out,{o:{cache:false}});ab.disabled=false};
+ai.appendChild(ab);wrap.append(ai,out);el.appendChild(wrap)};
+const toPlayground=async name=>{location.hash='play';const msg=document.getElementById('csvMsg');msg.textContent='Loading '+name+'…';try{await loadPy()}catch(e){msg.textContent='The Python engine needs internet the first time.';return}
+const t=name.toLowerCase();pyRun('load_csv',JSON.stringify([t,csvOf(sheetAoa(name))]));if(!myT.includes(t))myT.push(t);document.getElementById('myTables').textContent=', '+myT.join(', ');renderSnips();
+document.querySelector('#pgMode [data-pm="py"]').click();document.getElementById('pgCode').value='print('+t+'.shape)\nprint('+t+'.duplicated().sum(), "exact duplicate rows")\nresult = '+t+'.head(20)';msg.textContent='Loaded “'+t+'” from Sheets. It’s a pandas DataFrame and a SQL table.'};
+
+/* health check with one-click fixes (like Power Query) */
+const colVals=(s,c)=>{const[mr]=uMax(s);const out=[];for(let r=2;r<=mr;r++){const cl=s.cells[K(r,c)];out.push({r,raw:cl&&cl.i!==undefined?cl.i:'',f:!!(cl&&cl.i&&cl.i[0]==='=')})}return out};
+const numLike=x=>/^\s*[₦N]?\s*-?[\d,]+(\.\d+)?\s*$/.test(x)&&/\d/.test(x);
+const toNum=x=>parseFloat(String(x).replace(/[₦N,\s]/g,''));
+const MONI=Object.fromEntries(MON.flatMap((m,i)=>[[m.toLowerCase(),i+1],[m.slice(0,3).toLowerCase(),i+1]]));
+const fixDate=x=>{const s=String(x).trim();let m;if(m=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/))return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+if(m=s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/))return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+if(m=s.match(/^(\d{1,2})[\s-]+([A-Za-z]+)[\s-,]+(\d{4})$/)){const mo=MONI[m[2].toLowerCase()];if(mo)return m[3]+'-'+String(mo).padStart(2,'0')+'-'+m[1].padStart(2,'0')}
+if(m=s.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/)){const mo=MONI[m[1].toLowerCase()];if(mo)return m[3]+'-'+String(mo).padStart(2,'0')+'-'+m[2].padStart(2,'0')}return null};
+const fixPhone=x=>{const d=String(x).replace(/\D/g,'');if(d.length===13&&d.startsWith('234'))return'0'+d.slice(3);if(d.length===10)return'0'+d;if(d.length===11&&d[0]==='0')return d;return null};
+const isDateLike=x=>!!fixDate(x)&&!/^\d{4}-\d{2}-\d{2}$/.test(String(x).trim());
+const healthOf=s=>{const[mr,mc]=uMax(s);const hdr=[];for(let c=0;c<=mc;c++)hdr.push(String((s.cells[K(1,c)]||{}).i||CL(c)));const rep=[];
+const seen=new Map;let dups=0;for(let r=2;r<=mr;r++){const key=hdr.map((_,c)=>String((s.cells[K(r,c)]||{}).i||'').trim().toLowerCase().replace(/\s+/g,' ')).join('\u0001');if(!key.replace(/\u0001/g,''))continue;if(seen.has(key))dups++;else seen.set(key,r)}
+const idDup=(()=>{const v=colVals(s,0).map(x=>String(x.raw).trim()).filter(Boolean);return v.length-new Set(v).size})();
+hdr.forEach((h,c)=>{const V=colVals(s,c).filter(x=>!x.f);const vals=V.map(x=>x.raw);const nonb=vals.filter(x=>String(x).trim()!=='');const o={c,h,n:vals.length,blank:vals.length-nonb.length,issues:[]};
+const sp=nonb.filter(x=>x!==x.trim()||/\s{2,}/.test(x)).length;if(sp)o.issues.push(['spaces',sp+' cells have extra spaces','TRIM']);
+const nt=nonb.filter(x=>numLike(x)&&isNaN(+x)).length+nonb.filter(x=>!isNaN(+x)&&x!==x.trim()).length;const numish=nonb.filter(x=>numLike(x)).length>nonb.length*0.6;if(numish&&nt)o.issues.push(['num',nt+' numbers are stored as text (₦, N, commas or spaces)','VALUE']);
+const dl=nonb.filter(isDateLike).length;if(dl&&nonb.filter(x=>fixDate(x)).length>nonb.length*0.6)o.issues.push(['date',dl+' dates are not in YYYY-MM-DD format','DATE']);
+const ph=nonb.filter(x=>fixPhone(x)&&!/^0\d{10}$/.test(x.trim())).length;if(ph&&/phone|mobile|tel/i.test(h))o.issues.push(['phone',ph+' phone numbers are in different formats','PHONE']);
+if(!numish&&!dl&&nonb.length){const groups={};nonb.forEach(x=>{const k=x.trim().toLowerCase().replace(/\s+/g,' ');(groups[k]=groups[k]||new Set).add(x.trim().replace(/\s+/g,' '))});const distinct=Object.keys(groups).length;
+const mixed=Object.values(groups).filter(g=>g.size>1).length;if(mixed&&distinct<=40)o.issues.push(['case',mixed+' values are written with different capitals','PROPER']);
+if(distinct<=40){const keys=Object.keys(groups),cnts={};nonb.forEach(x=>{const k=x.trim().toLowerCase().replace(/\s+/g,' ');cnts[k]=(cnts[k]||0)+1});const rare=keys.filter(k=>cnts[k]<=Math.max(2,nonb.length*0.03));
+const near=rare.map(k=>{const best=keys.filter(j=>j!==k&&cnts[j]>cnts[k]).map(j=>[j,lev(k,j)]).sort((a,b)=>a[1]-b[1])[0];return best&&best[1]<=2?[k,best[0]]:null}).filter(Boolean);if(near.length)o.issues.push(['typo',near.length+' look like misspellings: '+near.slice(0,4).map(x=>'“'+x[0]+'” → “'+x[1]+'”').join(', '),'MAP',near])}}
+if(numish){const nums=nonb.map(toNum).filter(x=>!isNaN(x)).sort((a,b)=>a-b);if(nums.length>8){const q1=qtile(nums,.25),q3=qtile(nums,.75),iq=q3-q1,lo=q1-3*iq,hi=q3+3*iq;const out=nums.filter(x=>x<lo||x>hi).length;if(out&&iq>0)o.issues.push(['out',out+' extreme values (far outside the normal range '+(Math.round(lo*100)/100)+' to '+(Math.round(hi*100)/100)+')','OUT',[lo,hi]])}}
+if(o.blank)o.issues.push(['blank',o.blank+' blank cells','BLANK']);rep.push(o)});return{hdr,dups,idDup,rep,rows:Math.max(0,mr-1)}};
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+const FIXHOW={spaces:['Extra spaces make “Lekki” and “Lekki ” look like two different areas, so counts and lookups go wrong.','Excel: =TRIM(B2) in a new column, fill down, then copy and Paste Values over the old column.','pandas: df["col"] = df["col"].str.strip()'],
+num:['Numbers stored as text (like “₦12,500”) are ignored by SUM and AVERAGE, so your totals come out too small.','Excel: =VALUE(SUBSTITUTE(SUBSTITUTE(B2,"₦",""),",","")) then Paste Values.','pandas: df["col"] = pd.to_numeric(df["col"].str.replace(r"[₦N,\\s]", "", regex=True))'],
+date:['Mixed date formats break sorting, monthly reports and anything by date.','Excel: Data → Text to Columns (DMY), or rebuild with =DATE(RIGHT(B2,4),MID(B2,4,2),LEFT(B2,2)).','pandas: pd.to_datetime(df["col"], dayfirst=True, format="mixed")'],
+phone:['Phones in different formats can’t be matched or de-duplicated.','Excel: ="0"&RIGHT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B2," ",""),"-",""),"+",""),10)','pandas: "0" + df["col"].str.replace(r"\\D", "", regex=True).str[-10:]'],
+case:['“ikeja”, “IKEJA” and “Ikeja” should be one group.','Excel: =PROPER(TRIM(B2)), then Paste Values.','pandas: df["col"] = df["col"].str.strip().str.title()'],
+typo:['Misspellings split one group into several and make your counts wrong.','Excel: Ctrl+H (Find and Replace), or =SUBSTITUTE(B2,"Ikjea","Ikeja").','pandas: df["col"] = df["col"].replace({"Ikjea": "Ikeja"})'],
+out:['Impossible or extreme values (age 999, qty −2) distort averages and totals. Check them; fix if you can, otherwise remove or flag them.','Excel: =IF(OR(B2<low,B2>high),"check","ok") to flag, then filter.','pandas: df = df[df["col"].between(low, high)]'],
+blank:['Blanks can mean “unknown”. Decide: fill them (e.g. “Unknown”), or leave them and say so in your report.','Excel: select the column → Ctrl+G → Special → Blanks, type Unknown, Ctrl+Enter.','pandas: df["col"] = df["col"].fillna("Unknown")'],
+dups:['Duplicate rows double-count customers, sales or money.','Excel: Data → Remove Duplicates, or =COUNTIF($A$2:A2,A2)>1 to flag repeats.','pandas: df = df.drop_duplicates()']};
+const applyFix=(s,kind,c,extra)=>{pushUndo(s);let n=0;const tfm=x=>x;
+if(kind==='dups'||kind==='iddups'){const[mr,mc]=uMax(s);const seen=new Set;const keep=[];for(let r=2;r<=mr;r++){const row=[];for(let cc=0;cc<=mc;cc++)row.push(s.cells[K(r,cc)]);const key=kind==='iddups'?String((row[0]||{}).i||'').trim().toLowerCase():row.map(x=>String((x||{}).i||'').trim().toLowerCase().replace(/\s+/g,' ')).join('\u0001');if(key&&seen.has(key)){n++;continue}seen.add(key);keep.push(row)}
+for(let r=2;r<=mr;r++)for(let cc=0;cc<=mc;cc++)delete s.cells[K(r,cc)];keep.forEach((row,i)=>row.forEach((cl,cc)=>{if(cl)s.cells[K(i+2,cc)]=cl}))}
+else colVals(s,c).forEach(x=>{if(x.f)return;const cl=s.cells[K(x.r,c)];let v=x.raw,nv=v;
+if(kind==='spaces')nv=String(v).trim().replace(/\s+/g,' ');
+else if(kind==='num'){if(numLike(v)||(!isNaN(+v)&&String(v).trim()!==''))nv=String(toNum(v))}
+else if(kind==='date'){const d=fixDate(v);if(d)nv=d}
+else if(kind==='phone'){const p=fixPhone(v);if(p)nv=p}
+else if(kind==='case'){if(v)nv=String(v).trim().replace(/\s+/g,' ').toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())}
+else if(kind==='upper'){if(v)nv=String(v).trim().toUpperCase()}
+else if(kind==='lower'){if(v)nv=String(v).trim().toLowerCase()}
+else if(kind==='typo'){const map=Object.fromEntries(extra||[]);const k=String(v).trim().toLowerCase().replace(/\s+/g,' ');if(map[k]){const target=colVals(s,c).map(y=>String(y.raw).trim()).find(y=>y.toLowerCase()===map[k]);nv=target||map[k]}}
+else if(kind==='blank'){if(String(v).trim()==='')nv=extra}
+else if(kind==='out'){const t=toNum(v);if(!isNaN(t)&&(t<extra[0]||t>extra[1]))nv=''}
+if(nv!==v){n++;if(cl)cl.i=nv;else s.cells[K(x.r,c)]={i:nv};if(nv==='')delete s.cells[K(x.r,c)].i}});
+recalc();saveWB();touch(3);return n};
+const runHealth=()=>{const nm=document.getElementById('hcSheet').value,out=document.getElementById('hcOut');out.textContent='';let s=shGet(nm);
+if(!s){if(isData(String(nm).toLowerCase())){out.textContent='The practice data is already clean. Pick one of your sheets, or make messy data above.'}return}
+const H=healthOf(s);const card=document.createElement('div');card.className='card';card.innerHTML='<h3>Health check: '+esc(s.name)+'</h3><p class="muted">'+H.rows+' rows, '+H.hdr.length+' columns. Each fix changes the sheet (you can Undo in Sheets) and shows you how to do the same in Excel and pandas.</p>';
+const tip=document.createElement('div');tip.className='out';tip.style.display='none';
+const fixBtn=(label,fn,kind)=>{const b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.minHeight='36px';b.textContent=label;b.onclick=()=>{const n=fn();const h=FIXHOW[kind]||['','',''];tip.style.display='block';tip.textContent='Fixed '+n+' cell'+(n===1?'':'s')+'.\n\nWhy it matters: '+h[0]+'\n'+h[1]+'\n'+h[2];setTimeout(()=>{runHealth();document.getElementById('hcOut').prepend(tip)},10)};return b};
+const top2=document.createElement('div');top2.className='row';
+if(H.dups){top2.append(Object.assign(document.createElement('span'),{className:'bad',textContent:H.dups+' duplicate rows'}),fixBtn('Remove duplicate rows',()=>applyFix(s,'dups'),'dups'))}
+if(H.idDup>H.dups){top2.append(Object.assign(document.createElement('span'),{className:'bad',textContent:(H.idDup)+' repeated IDs in column A'}),fixBtn('Keep the first row for each ID',()=>applyFix(s,'iddups'),'dups'))}
+if(!H.dups&&H.idDup<=H.dups)top2.append(Object.assign(document.createElement('span'),{className:'ok',textContent:'No duplicate rows'}));card.appendChild(top2);
+H.rep.forEach(o=>{const d=document.createElement('div');d.style.cssText='border-top:1px solid var(--line);padding:10px 0';const t=document.createElement('div');t.style.cssText='color:#fff;font-weight:600';t.textContent=CL(o.c)+' · '+o.h+(o.issues.length?'':'  ✓ looks clean');d.appendChild(t);
+o.issues.forEach(is=>{const r=document.createElement('div');r.className='row';r.style.marginTop='4px';const sp=document.createElement('span');sp.className='muted';sp.textContent=is[1];r.appendChild(sp);const k=is[0];
+if(k==='spaces')r.appendChild(fixBtn('Trim spaces',()=>applyFix(s,'spaces',o.c),'spaces'));
+if(k==='num')r.appendChild(fixBtn('Convert to numbers',()=>applyFix(s,'num',o.c),'num'));
+if(k==='date')r.appendChild(fixBtn('Fix dates (YYYY-MM-DD)',()=>applyFix(s,'date',o.c),'date'));
+if(k==='phone')r.appendChild(fixBtn('Fix phones (0XXXXXXXXXX)',()=>applyFix(s,'phone',o.c),'phone'));
+if(k==='case'){r.appendChild(fixBtn('Make Proper Case',()=>applyFix(s,'case',o.c),'case'));r.appendChild(fixBtn('MAKE UPPER',()=>applyFix(s,'upper',o.c),'case'));r.appendChild(fixBtn('make lowercase',()=>applyFix(s,'lower',o.c),'case'))}
+if(k==='typo')r.appendChild(fixBtn('Fix these spellings',()=>applyFix(s,'typo',o.c,is[3]),'typo'));
+if(k==='out')r.appendChild(fixBtn('Blank out extreme values',()=>applyFix(s,'out',o.c,is[3]),'out'));
+if(k==='blank'){const inp=document.createElement('input');inp.value='Unknown';inp.style.cssText='width:120px;min-height:36px';inp.setAttribute('aria-label','Value to fill blanks with');r.append(inp,fixBtn('Fill blanks',()=>applyFix(s,'blank',o.c,inp.value),'blank'))}
+d.appendChild(r)});card.appendChild(d)});out.append(tip,card)};
+const hcFill=()=>{const sel=document.getElementById('hcSheet');const cur=sel.value;sel.innerHTML=WBS.sheets.map(s=>'<option>'+esc(s.name)+'</option>').join('')||'<option value="">(no sheets yet)</option>';if(cur&&shGet(cur))sel.value=cur};
+document.getElementById('hcGo').onclick=runHealth;
+
+/* messy data generator UI */
+document.getElementById('mgTheme').innerHTML=Object.entries(THEMES).map(([k,t])=>'<option value="'+k+'">'+esc(t.label)+'</option>').join('');
+document.getElementById('mgMess').innerHTML=MESS.map(m=>'<label class="step" style="border:0;min-height:36px;padding:4px 0"><input type="checkbox" value="'+m[0]+'" checked><span>'+m[1]+'</span></label>').join('');
+document.getElementById('mgGo').onclick=()=>{const on={};document.querySelectorAll('#mgMess input').forEach(x=>on[x.value]=x.checked);const n=Math.max(20,Math.min(3000,+document.getElementById('mgRows').value||150));
+const s=makeDataset(document.getElementById('mgTheme').value,n,document.getElementById('mgLevel').value,on,(Date.now()%100000)+1);touch(3);renderDsList(s.name);document.getElementById('dsOne').scrollIntoView({block:'start'})};
+const renderDsList=open=>{dsOpen=open||null;const el=document.getElementById('dsList');el.textContent='';const D=dsStore();const names=Object.keys(D).filter(n=>!D[n].job);
+if(!names.length){el.innerHTML='<p class="muted">No practice datasets yet. Make one above.</p>'}else names.forEach(n=>{const d=D[n];const b=document.createElement('button');b.type='button';b.className='li'+(open===n?' cur':'');const okN=d.qs.filter((q,i)=>d.ok[i]).length;b.innerHTML='<span class="dot"></span>';b.append(n+' · '+THEMES[d.theme].label+' · '+okN+'/'+d.qs.length);if(okN===d.qs.length)b.classList.add('done');b.onclick=()=>renderDsList(n);el.appendChild(b)});
+const one=document.getElementById('dsOne');if(open)renderDS(one,open);else one.textContent='';hcFill()};
+
+/* AI data maker */
+document.getElementById('aiDataGo').onclick=async()=>{const out=document.getElementById('aiDataOut');out.classList.remove('err');const desc=document.getElementById('aiDataDesc').value.trim();if(!desc){out.textContent='Describe the data you want first.';return}
+if(!aiReady()){offMsg(out);return}const n=Math.max(5,Math.min(80,+document.getElementById('aiDataRows').value||40));const messy=document.getElementById('aiDataMessy').checked;const b=document.getElementById('aiDataGo');b.disabled=true;out.textContent='Making your data…';
+const p='Create a realistic dataset for data-analysis practice in a Nigerian context (Lagos names, places and naira amounts where they fit). Request: '+desc+'\nRows: exactly '+n+'. Up to 10 columns with snake_case names. Dates as YYYY-MM-DD. '+(messy?'Make it realistically MESSY for cleaning practice: a few duplicate rows, extra spaces, mixed capitals, a few misspelt categories, some blanks, some numbers written with ₦ and commas, a couple of impossible values. ':'Keep it clean and consistent. ')+'Return JSON only: {"title":"short_name","columns":["col1",...],"rows":[[...],...]}';
+try{const d=await aiJson(p);if(!d||!Array.isArray(d.columns)||!Array.isArray(d.rows)||!d.rows.length)throw new Error('The AI sent back no rows. Try again.');
+const aoa=[d.columns.map(String)].concat(d.rows.slice(0,200).map(r=>(Array.isArray(r)?r:Object.values(r||{})).slice(0,d.columns.length).map(x=>x==null?'':String(x))));const s=newSheet(String(d.title||'ai_data'),aoaCells(aoa));recalc();saveWB();touch(3);
+out.textContent='Made sheet “'+s.name+'” with '+(aoa.length-1)+' rows and '+d.columns.length+' columns.';const go=document.createElement('button');go.type='button';go.className='btn sky';go.textContent='Open it in Sheets';go.style.marginLeft='8px';go.onclick=()=>{WBS.cur=s.name;location.hash='sheets'};out.appendChild(go);hcFill()}
+catch(e){out.classList.add('err');out.textContent=e.message||'Couldn’t make the data. Try again.'}b.disabled=false};
+
+/* pull data from a link */
+const SRC=[['Restaurant tips (244 rows)','https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv'],['Titanic passengers (891 rows, messy)','https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv'],['Penguins (344 rows, has blanks)','https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv'],['Diamonds prices (54k rows, big)','https://raw.githubusercontent.com/mwaskom/seaborn-data/master/diamonds.csv']];
+document.getElementById('urlEx').innerHTML=SRC.map((s,i)=>'<button type="button" class="btn ghost" style="min-height:36px" data-u="'+i+'">'+esc(s[0])+'</button>').join('');
+document.getElementById('urlEx').onclick=e=>{const b=e.target.closest('[data-u]');if(b){document.getElementById('urlIn').value=SRC[+b.dataset.u][1];document.getElementById('urlGo').click()}};
+document.getElementById('urlGo').onclick=async()=>{const out=document.getElementById('urlOut');out.classList.remove('err');let u=document.getElementById('urlIn').value.trim();if(!/^https:\/\//i.test(u)){out.textContent='Paste a link that starts with https://';return}
+const gs=u.match(/docs\.google\.com\/spreadsheets\/d\/([A-Za-z0-9_-]+)/);if(gs&&!/output=csv|format=csv/.test(u))u='https://docs.google.com/spreadsheets/d/'+gs[1]+'/export?format=csv';
+const b=document.getElementById('urlGo');b.disabled=true;out.textContent='Downloading…';
+try{const r=await fetch(u);if(!r.ok)throw new Error('the site answered '+r.status);const len=+r.headers.get('content-length')||0;if(len>8e6)throw new Error('that file is over 8 MB. Download it and use the Playground instead');
+const txt=await r.text();let aoa;const t=txt.trim();if(t[0]==='['||t[0]==='{'){let j=JSON.parse(t);if(!Array.isArray(j)){const k=Object.keys(j).find(k=>Array.isArray(j[k]));j=k?j[k]:[j]}const cols=[...new Set(j.slice(0,200).flatMap(o=>Object.keys(o||{})))];aoa=[cols].concat(j.map(o=>cols.map(c=>{const v=(o||{})[c];return v==null?'':typeof v==='object'?JSON.stringify(v):String(v)})))}else aoa=parseCSV(txt);
+let n=0,keep=[];for(const row of aoa){n+=row.length;if(n>CAP)break;keep.push(row)}const nm=(u.split('/').pop().split(/[?#]/)[0].replace(/\.[^.]*$/,'')||'web_data');const s=newSheet(nm,aoaCells(keep));recalc();saveWB();touch(3);
+out.textContent='Loaded “'+s.name+'”: '+(keep.length-1).toLocaleString()+' rows ('+Math.round(txt.length/1024)+' KB downloaded)'+(keep.length<aoa.length?'. Only the first part fit in Sheets; use the Playground for the full file.':'.');const go=document.createElement('button');go.type='button';go.className='btn sky';go.textContent='Open in Sheets';go.style.marginLeft='8px';go.onclick=()=>{WBS.cur=s.name;location.hash='sheets'};const hc=document.createElement('button');hc.type='button';hc.className='btn ghost';hc.textContent='Health check it';hc.style.marginLeft='8px';hc.onclick=()=>{hcFill();document.getElementById('hcSheet').value=s.name;runHealth()};out.append(go,hc);hcFill()}
+catch(e){out.classList.add('err');out.textContent='Couldn’t get that link: '+(e.message==='Failed to fetch'?'the site blocks apps from reading it directly. Download the file and use “Open a file” instead, or use a raw CSV link (GitHub “Raw”, or Google Sheets File → Share → Publish to web → CSV).':e.message)}b.disabled=false};
+document.getElementById('stFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const out=document.getElementById('urlOut');out.classList.remove('err');out.textContent='Opening '+f.name+'…';
+try{const r=await importFile(f);out.textContent='Opened '+f.name+' as '+r.made.map(s=>s.name).join(', ')+(r.trimmed?' (only the first part fitted).':'.');const s=r.made[0];hcFill();document.getElementById('hcSheet').value=s.name;runHealth();touch(3)}catch(err){out.classList.add('err');out.textContent='Couldn’t open it: '+err.message}});
+
+/* real jobs: client briefs on messy data */
+const JOBS=[
+{id:'boutique',title:'Clean a boutique’s customer list',client:'Tolu, owner of a Lekki boutique',theme:'customers',rows:180,level:'medium',seed:4101,pay:'Common Fiverr/Upwork gig: “clean my customer list / Excel data”',
+brief:'Hi! My customer list is a mess. Some people are in it twice, phone numbers are written every way, and the amounts are typed anyhow. I want to send a promo to my best customers. Please clean it, tell me how many real customers I have, which area most of them live in, and what the average customer spends. Thanks!',
+deliver:'Send Tolu a short message: what you cleaned, the key numbers, and one idea for her promo.'},
+{id:'minimart',title:'Monthly sales report for a supermarket',client:'Mr Okafor, owner of a mini-mart chain',theme:'sales',rows:400,level:'medium',seed:4202,pay:'Common gig: “sales report / dashboard in Excel”',
+brief:'Good afternoon. My branch managers send me sales records but I can’t see the big picture. Some orders were entered twice and some quantities are clearly wrong. I need total revenue, my best branch and my best month for January to June, so I can plan stock for next year.',
+deliver:'Write Mr Okafor a one-page summary: the 3 key numbers, one chart you would show him, and 2 recommendations.'},
+{id:'ngo',title:'Survey analysis for an NGO',client:'Programme lead, youth NGO in Ikorodu',theme:'survey',rows:260,level:'medium',seed:4303,pay:'Common gig for NGOs, researchers and students: “analyse my survey”',
+brief:'We ran a satisfaction survey across 4 LGAs. Volunteers typed the data in and it’s untidy. Our donor wants to know: how satisfied are people overall, how women rated us, and which LGA needs more attention.',
+deliver:'Write 4 bullet points for the donor report with the numbers, plus one honest limitation of the data.'},
+{id:'mfb',title:'Loan repayment risk for a microfinance bank',client:'Credit manager, a Lagos microfinance bank',theme:'loans',rows:320,level:'medium',seed:4404,pay:'Real analyst work at banks, fintechs and SIWES placements',
+brief:'Our loan book export has errors. I need the overall default rate, which sector is riskiest, how many loans are more than a month late, and what a typical ₦500k, 6-month loan at 4% monthly costs the customer each month.',
+deliver:'Write a short memo to the credit manager: the risk numbers and 2 actions to reduce defaults.'},
+{id:'school',title:'Exam results analysis for a school',client:'Vice principal, a secondary school',theme:'students',rows:150,level:'light',seed:4505,pay:'Common local gig: schools pay for results analysis and report cards',
+brief:'Please analyse our SS2 results. Some scores were typed wrongly and some students appear twice. I want the Maths average, how many got A in Maths, which class did best overall, and whether Maths and Physics results move together.',
+deliver:'Write a short note to the vice principal with the findings and one suggestion for the weakest class.'},
+{id:'pharm',title:'Stock reorder plan for a pharmacy',client:'Pharmacist, a community pharmacy in Yaba',theme:'pharmacy',rows:60,level:'light',seed:4606,pay:'Small businesses pay for simple stock and reorder sheets',
+brief:'I keep running out of some drugs and overstocking others. Here’s my stock list with average daily sales. Which products will run out within a week, which runs out first, and how much is my current stock worth?',
+deliver:'Send the pharmacist a reorder list message: what to buy first and why.'},
+{id:'insta',title:'Instagram performance for a food brand',client:'Founder, a Lagos food brand',theme:'social',rows:120,level:'medium',seed:4707,pay:'Marketing analytics: brands and agencies pay for this monthly',
+brief:'We post Reels, carousels and photos but don’t know what works. Our export from the last 3 months is messy. What’s our engagement rate, which post type works best, how many posts went past 10k reach, and which month was strongest?',
+deliver:'Write the founder a content strategy note: what to post more of, with the numbers to back it.'},
+{id:'hr',title:'Staff and salary review',client:'HR officer, a mid-size company',theme:'staff',rows:200,level:'medium',seed:4808,pay:'HR analytics: a common analyst task in companies',
+brief:'Our staff records were merged from three spreadsheets. Please clean them and tell me which department pays most on average, how many people are in IT, and how many joined from 2024.',
+deliver:'Write a short note to HR with the findings and one data-quality rule they should follow from now on.'}];
+const jobOn={dups:1,spaces:1,caps:1,typos:1,blanks:1,numtext:1,dates:1,phones:1,outliers:1};
+const renderJobs=()=>{const el=document.getElementById('jobList');el.textContent='';S.jobs=S.jobs||{};
+JOBS.forEach(j=>{const st=S.jobs[j.id]||{};const ds=Object.entries(dsStore()).find(([n,d])=>d.job===j.id);const okN=ds?ds[1].qs.filter((q,i)=>ds[1].ok[i]).length:0,tot=ds?ds[1].qs.length:0;
+const c=document.createElement('div');c.className='card';c.innerHTML='<p class="muted">'+esc(j.client)+'</p><h3>'+esc(j.title)+'</h3><p class="muted">'+esc(j.pay)+'</p><p>'+(st.done?'<span class="pill ok">Completed '+esc(st.done)+'</span>':ds?'<span class="pill">'+okN+'/'+tot+' answers</span>':'<span class="pill">Not started</span>')+'</p>';
+const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=ds?'Continue':'Start this job';b.onclick=()=>openJob(j.id);c.appendChild(b);el.appendChild(c)})};
+const openJob=id=>{const j=JOBS.find(x=>x.id===id);let ds=Object.entries(dsStore()).find(([n,d])=>d.job===id);if(!ds||!shGet(ds[0])){if(ds)delete dsStore()[ds[0]];const s=makeDataset(j.theme,j.rows,j.level,jobOn,j.seed,j.id);ds=[s.name,dsStore()[s.name]]}
+const el=document.getElementById('jobOne');el.textContent='';const c=document.createElement('div');c.className='card';c.style.marginTop='14px';
+c.innerHTML='<p class="muted">New job · '+esc(j.client)+'</p><h2>'+esc(j.title)+'</h2><p class="note" style="white-space:pre-wrap">'+esc(j.brief)+'</p><p class="muted">Your data is in the sheet <b style="color:#fff">'+esc(ds[0])+'</b>. It is messy on purpose, like real client data. Clean it first, then answer the questions below.</p>';
+el.appendChild(c);const q=document.createElement('div');el.appendChild(q);renderDS(q,ds[0]);
+const r=document.createElement('div');r.className='card';r.style.marginTop='12px';r.innerHTML='<h3>Deliver to the client</h3><p class="muted">'+esc(j.deliver)+'</p><label class="f" for="jobRep">Your message or report</label><textarea id="jobRep" style="min-height:150px"></textarea><div class="row" style="margin-top:10px"><button class="btn" type="button" id="jobSend">Send to client (AI review)</button></div><div class="out chat" id="jobOut" aria-live="polite"></div>';
+el.appendChild(r);const st=(S.jobs=S.jobs||{})[id]||{};r.querySelector('#jobRep').value=st.rep||'';r.querySelector('#jobRep').oninput=e=>{S.jobs[id]=Object.assign(S.jobs[id]||{},{rep:e.target.value.slice(0,4000)});clearTimeout(noteT);noteT=setTimeout(save,700)};
+r.querySelector('#jobSend').onclick=async()=>{const txt=r.querySelector('#jobRep').value.trim();if(!txt)return;const d=dsStore()[ds[0]];const facts=d.qs.map(x=>x.q+' → '+qShow(qFromStore(x))).join('\n');const b=r.querySelector('#jobSend');b.disabled=true;
+const t=await ask(PROFILE+'\n\nRole-play. You are: '+j.client+'. Your request was: '+j.brief+'\nThe correct figures (for your judgement only, do not list them all back) are:\n'+facts+'\n\nThe student sent you this:\n'+txt+'\n\nFirst reply in 2 or 3 lines as the client, in a natural Nigerian business tone. Then a line "Coach feedback:" as a senior analyst: score out of 10, which numbers are right or wrong, what a client would find unclear, and a rewritten opening sentence. Under 230 words, plain text.',r.querySelector('#jobOut'),{o:{cache:false}});b.disabled=false;
+if(t){S.jobs[id]=Object.assign(S.jobs[id]||{},{sent:today()});touch(15);save()}};el.scrollIntoView({block:'start'})};
+
 /* ---------- boot ---------- */
-xcRecalc();renderGrid();updateAiNote();
+recalc();xcRecalc();renderGrid();updateAiNote();
 openLesson(nextLesson().id);openC(0);show();renderToday();
 (async()=>{
 const w=window.claude;if(!w||!w.use){updateAiNote();return}
@@ -1304,7 +1980,9 @@ const col=db.collection(base+'/lists/earn');earnCol=(eid)=>db.doc(base+'/lists/e
 const es=await Promise.race([col.get(),new Promise(r=>setTimeout(()=>r('timeout'),10000))]);
 if(es!=='timeout'){const remote=es.docs.map(x=>x.data()).filter(x=>x&&x.id);const ids=new Set(remote.map(x=>x.id));const localOnly=E.filter(x=>!ids.has(x.id));
 E=remote.map(x=>Object.assign({},x)).concat(localOnly);localOnly.forEach(it=>{const c=Object.assign({},it);writing=writing.then(()=>earnCol(it.id).set(c)).catch(()=>{})})}
-saveLocal();xcRecalc();renderGrid();openLesson(curL?curL.id:nextLesson().id);renderToday();show()}catch(e){}
+saveLocal();xcRecalc();renderGrid();
+try{const wd=db.doc(base+'/wb');const ws=await Promise.race([wd.get(),new Promise(r=>setTimeout(()=>r('timeout'),10000))]);if(ws!=='timeout'){if(ws.exists){const w=ws.data();if(w&&Array.isArray(w.sheets)){WBS=JSON.parse(JSON.stringify(w));ASTC.clear();recalc()}}wbDoc=wd;if(!ws.exists&&WBS.sheets.length)saveWB()}}catch(e){}
+openLesson(curL?curL.id:nextLesson().id);renderToday();show()}catch(e){}
 })();
 }
 </script>
