@@ -84,6 +84,7 @@ th{color:var(--sky)}
 .bars .t{height:14px;background:var(--deep);border-radius:999px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--sky)}
 .note{font-size:14px;color:var(--soft);border-left:3px solid var(--pink);padding-left:12px;margin:12px 0}
 .hide{display:none!important}
+#heat{display:flex;gap:3px;overflow-x:auto;padding:4px 0}.hcol{display:grid;grid-template-rows:repeat(7,13px);gap:3px}#heat i{width:13px;height:13px;border-radius:3px;background:var(--deep);display:block}#heat i.h1{background:#1d5a7a}#heat i.h2{background:#3f8fb8}#heat i.h3{background:var(--sky)}#heat i.h-1{opacity:0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:18px 0}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.kpi span{display:block;color:var(--soft);font-size:14px}.kpi b{display:block;font-size:30px;font-weight:300;overflow-wrap:anywhere}
 .dbnotes{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
@@ -136,6 +137,7 @@ span.ok{display:inline-block;animation:pop .35s ease-out}
 
 <section class="tab" id="tab-today">
 <div class="card" id="pathCard" style="margin-bottom:14px"></div>
+<div class="card" id="dcCard" style="margin-bottom:14px"></div>
 <div class="hero">
 <div class="card">
 <p class="muted" id="hello">Welcome back.</p>
@@ -173,6 +175,15 @@ span.ok{display:inline-block;animation:pop .35s ease-out}
 </div>
 </section>
 
+<section class="tab" id="tab-progress">
+<h2>My progress</h2>
+<p>Where you’re strong, where you’re weak, and exactly what to do next. Being ahead means fixing your weakest skill first.</p>
+<div class="hero"><div class="card"><h3>Skill map</h3><div id="skMap"></div><p id="skNext" style="margin-top:10px"></p></div>
+<div class="card"><h3>Last 7 days</h3><div id="wkStats" class="stats"></div><div class="row" style="margin-top:12px"><button class="btn" type="button" id="wkAi">AI coach: plan my next week</button></div><div class="out chat" id="wkOut" aria-live="polite"></div></div></div>
+<div class="card" style="margin-bottom:14px"><h3>Activity</h3><div id="heat" aria-label="Activity over the last 16 weeks"></div><p class="muted" id="heatTxt" style="margin-top:6px"></p></div>
+<div class="card"><h3>Daily challenge times</h3><div id="dcHist"></div></div>
+</section>
+
 <section class="tab" id="tab-learn">
 <div class="learn">
 <div id="syllabus"></div>
@@ -197,6 +208,9 @@ span.ok{display:inline-block;animation:pop .35s ease-out}
 <section class="tab" id="tab-practice">
 <h2>Practice lab</h2>
 <p>Real data from a made-up Lagos supermarket chain: <b style="color:#fff">sales</b> (orders) and <b style="color:#fff">branches</b>. SQL and Python run right here in your browser, and your answers are checked automatically.</p>
+<div class="card" id="spCard" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Speed round</h3><p class="muted" style="margin:4px 0 0" id="spBest"></p></div><button class="btn" type="button" id="spGo">Start: 5 questions, 5 minutes</button></div>
+<div id="spBox" class="hide" style="margin-top:10px"><p class="muted" id="spInfo"></p><h3 id="spQ"></h3><p class="muted">Type a formula on the sales data, like =COUNTIF(C2:C301,"Lekki"), or just the number. Enter submits.</p>
+<div class="row"><input id="spIn" class="mono" style="flex:1 1 260px" autocomplete="off" spellcheck="false" aria-label="Your formula or answer"><button class="btn sky" type="button" id="spOk">Submit</button><button class="btn ghost" type="button" id="spSkip">Skip</button></div><p id="spRes" style="margin-top:8px"></p></div></div>
 <div class="seg" id="mode"><button type="button" data-m="excel" class="on">Excel drills</button><button type="button" data-m="sql">SQL lab</button><button type="button" data-m="py">Python lab</button><button type="button" data-m="st">Stats lab</button></div>
 <div class="lab">
 <div class="card"><h3 id="cListT">Challenges</h3><div id="cList"></div></div>
@@ -375,6 +389,8 @@ UNIQUE, SORT, FILTER and SEQUENCE spill into the cells below, like modern Excel.
 <h2>Real jobs</h2>
 <p>Practise exactly what clients pay for. Each job has a client message, messy data, questions to answer, and a report to send. The AI plays the client and a senior analyst reviews your work. Finish them and you have real portfolio pieces.</p>
 <div class="grid" id="jobList"></div>
+<h3 style="margin:22px 0 4px">Famous real datasets</h3><p class="muted">Real data used by analysts worldwide and on Kaggle. Great for your first public notebooks.</p>
+<div class="grid" id="rpList"></div>
 <div id="jobOne"></div>
 </section>
 
@@ -398,6 +414,9 @@ UNIQUE, SORT, FILTER and SEQUENCE spill into the cells below, like modern Excel.
 <div class="scroll" id="pgTbl"></div>
 <div class="out chat" id="pgAiOut" aria-live="polite"></div>
 </div></div>
+<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3 style="margin:0">Notebook (like Jupyter or Colab)</h3><p class="muted" style="margin:4px 0 0">Cells share variables, the last line of a cell is shown, and matplotlib charts work (about 8 MB extra, first time only). Shift+Enter runs a cell.</p></div>
+<div class="row"><button class="btn ghost" type="button" id="nbSheets">Load my sheets</button><button class="btn ghost" type="button" id="nbAll">Run all</button><button class="btn ghost" type="button" id="nbReset">Restart</button><button class="btn ghost" type="button" id="nbDl">Download .ipynb</button></div></div>
+<p class="muted" id="nbMsg" style="margin-top:6px"></p><div id="nbCells"></div><button class="btn sky" type="button" id="nbAdd" style="margin-top:8px">+ Add cell</button></div>
 </section>
 
 <section class="tab" id="tab-review">
@@ -755,15 +774,15 @@ try{const r=await sample(input,Object.assign({onText:({text})=>{outEl.textConten
 catch(e){outEl.classList.add('err');outEl.textContent=e&&e.code==='rate_limited'?'Claude is busy. Wait a minute and try again.':e&&e.code==='not_granted'?'Claude access wasn’t allowed for this app.':'Something went wrong asking Claude. Try again.';return null}};
 
 /* ---------- tabs ---------- */
-const TABS=['today','learn','practice','sheets','dash','studio','jobs','port','play','review','quiz','cheats','projects','siwes','money','setup'];
-const HUBS=[['home','Home',['today']],['learn','Learn',['learn','practice','review','quiz','cheats']],['work','Work',['sheets','dash','studio','play']],['jobs','Jobs',['jobs','port','projects']],['career','Career',['siwes','money']],['setup','Setup',['setup']]];
-const TLAB={today:'Home',learn:'Lessons',practice:'Practice',review:'Flashcards & notes',quiz:'Quiz',cheats:'Cheat sheets',sheets:'Sheets',dash:'Dashboards',studio:'Data Studio',port:'Portfolio page',play:'Code (SQL & Python)',jobs:'Real jobs',projects:'Portfolio projects',siwes:'SIWES',money:'Money',setup:'Setup'};
+const TABS=['today','progress','learn','practice','sheets','dash','studio','jobs','port','play','review','quiz','cheats','projects','siwes','money','setup'];
+const HUBS=[['home','Home',['today','progress']],['learn','Learn',['learn','practice','review','quiz','cheats']],['work','Work',['sheets','dash','studio','play']],['jobs','Jobs',['jobs','port','projects']],['career','Career',['siwes','money']],['setup','Setup',['setup']]];
+const TLAB={today:'Home',progress:'My progress',learn:'Lessons',practice:'Practice',review:'Flashcards & notes',quiz:'Quiz',cheats:'Cheat sheets',sheets:'Sheets',dash:'Dashboards',studio:'Data Studio',port:'Portfolio page',play:'Code (SQL & Python)',jobs:'Real jobs',projects:'Portfolio projects',siwes:'SIWES',money:'Money',setup:'Setup'};
 const hubOf=t=>HUBS.find(x=>x[2].includes(t))||HUBS[0];
 const lastTab=hub=>{try{const t=localStorage.getItem('dh-hub-'+hub[0]);if(hub[2].includes(t))return t}catch(e){}return hub[2][0]};
 const renderNav=h=>{const hub=hubOf(h);try{localStorage.setItem('dh-hub-'+hub[0],h)}catch(e){}
 document.querySelectorAll('#nav a').forEach(a=>{const hb=HUBS.find(x=>x[0]===a.dataset.hub);a.href='#'+(hb[0]===hub[0]?h:lastTab(hb));a.classList.toggle('on',hb===hub);if(hb===hub)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 const sn=document.getElementById('subnav');sn.innerHTML=hub[2].length>1?hub[2].map(t=>'<a href="#'+t+'"'+(t===h?' class="on" aria-current="page"':'')+'>'+TLAB[t]+'</a>').join(''):'';sn.classList.toggle('hide',hub[2].length<2)};
-const show=()=>{let h=location.hash.slice(1);if(!TABS.includes(h))h='today';TABS.forEach(t=>document.getElementById('tab-'+t).classList.toggle('on',t===h));renderNav(h);window.scrollTo(0,0);if(h==='money')renderMoney();if(h==='projects')renderProjects();if(h==='quiz')renderQuizBest();if(h==='cheats')renderCheats();if(h==='siwes')renderApps();if(h==='review'){fcBuild();renderNotes()}if(h==='setup'){renderSetup();abRender()}if(h==='sheets')renderWB();if(h==='studio'){hcFill();renderDsList(dsOpen)}if(h==='today'){renderHubs();renderPath()}if(h==='jobs')renderJobs();if(h==='dash')renderDash();if(h==='port')renderPort()};
+const show=()=>{let h=location.hash.slice(1);if(!TABS.includes(h))h='today';TABS.forEach(t=>document.getElementById('tab-'+t).classList.toggle('on',t===h));renderNav(h);window.scrollTo(0,0);if(h==='money')renderMoney();if(h==='projects')renderProjects();if(h==='quiz')renderQuizBest();if(h==='cheats')renderCheats();if(h==='siwes')renderApps();if(h==='review'){fcBuild();renderNotes()}if(h==='setup'){renderSetup();abRender()}if(h==='sheets')renderWB();if(h==='studio'){hcFill();renderDsList(dsOpen)}if(h==='today'){renderHubs();renderPath();renderDaily()}if(h==='progress')renderProgress();if(h==='play')nbRender();if(h==='jobs'){renderJobs();renderRP()}if(h==='dash')renderDash();if(h==='port')renderPort()};
 addEventListener('hashchange',show);
 
 /* ---------- today ---------- */
@@ -781,7 +800,7 @@ document.getElementById('sSolved').textContent=Object.keys(S.chal).length;
 const usd=sum(E.filter(e=>e.date.startsWith(monthKey())&&e.cur==='USD').map(e=>e.amt));
 document.getElementById('sMoney').textContent='$'+usd.toLocaleString();
 document.getElementById('moneyBar').style.width=Math.min(100,usd/5)+'%';
-renderExtras();renderRank();if(typeof renderHubs==='function')renderHubs();if(typeof renderPath==='function')renderPath();
+renderExtras();renderRank();if(typeof renderHubs==='function')renderHubs();if(typeof renderPath==='function')renderPath();if(typeof renderDaily==='function')renderDaily();
 const h=new Date().getHours();document.getElementById('hello').textContent=(h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.')+(streak()?' You’re on a '+streak()+'-day streak.':' One lesson today starts your streak.');
 renderSyllabus()};
 document.getElementById('goLesson').onclick=()=>{openLesson(nextLesson().id);location.hash='learn';setTimeout(()=>document.getElementById('teach').click(),50)};
@@ -852,7 +871,7 @@ const solved=()=>{const k=key(mode,cur);if(!S.chal[k]){S.chal[k]=today();touch(1
 /* python engine */
 let py=null,pyLoading=null;
 const RUNNER=[
-'import json, io, sys, sqlite3',
+'import json, io, sys, sqlite3, ast, base64',
 'import pandas as pd, numpy as np',
 'def _c1(v):',
 '    if isinstance(v,(bool,np.bool_)): return bool(v)',
@@ -900,6 +919,34 @@ const RUNNER=[
 '    txt=buf.getvalue()',
 '    if a is not None and not isinstance(a,(pd.DataFrame,pd.Series)): txt+=("" if not txt else "\\n")+"result = "+repr(a)',
 '    return txt, _tbl200(a), _full(a)',
+'_nb={}',
+'def nb_reset():',
+'    _nb.clear()',
+'    _nb.update({"df":_sales.copy(),"sales":_sales.copy(),"branches":_branches.copy(),"pd":pd,"np":np})',
+'    _nb.update({k:v.copy() for k,v in _user.items()})',
+'def nb_sync():',
+'    if not _nb: nb_reset()',
+'    for k,v in _user.items(): _nb[k]=v.copy()',
+'def nb_run(code):',
+'    if not _nb: nb_reset()',
+'    buf=io.StringIO(); old=sys.stdout; sys.stdout=buf; img=""; tbl="null"; val=None',
+'    try:',
+'        tree=ast.parse(code); last=None',
+'        if tree.body and isinstance(tree.body[-1], ast.Expr): last=ast.Expression(tree.body.pop().value)',
+'        exec(compile(tree,"<cell>","exec"),_nb)',
+'        if last is not None: val=eval(compile(last,"<cell>","eval"),_nb)',
+'    finally:',
+'        sys.stdout=old',
+'    out=buf.getvalue()',
+'    if "matplotlib.pyplot" in sys.modules:',
+'        plt=sys.modules["matplotlib.pyplot"]',
+'        if plt.get_fignums():',
+'            b=io.BytesIO(); plt.savefig(b,format="png",dpi=90,bbox_inches="tight"); plt.close("all"); img=base64.b64encode(b.getvalue()).decode()',
+'    if val is not None:',
+'        if isinstance(val,(pd.DataFrame,pd.Series)): tbl=_tbl200(val)',
+'        elif type(val).__module__.startswith("matplotlib"): pass',
+'        else: out+=("" if not out else "\\n")+repr(val)',
+'    return out, tbl, img',
 '_sales=pd.read_csv(io.StringIO(SALES_CSV))',
 '_branches=pd.read_csv(io.StringIO(BR_CSV))',
 '_con=sqlite3.connect(":memory:")',
@@ -1344,7 +1391,7 @@ const fcBuild=()=>{const dk=document.getElementById('fcDeck').value;S.cards=S.ca
 fcQ=C.filter(c=>S.cards[c.id]&&S.cards[c.id].d<=today()).concat(C.filter(c=>!S.cards[c.id]).slice(0,10));fcNext()};
 const fcNext=()=>{fcCur=fcQ.shift()||null;const $=id=>document.getElementById(id);$('fcBack').classList.add('hide');$('fcAgain').classList.add('hide');$('fcGot').classList.add('hide');$('fcAiOut').textContent='';
 if(!fcCur){$('fcTag').textContent='';$('fcFront').textContent='All done for now.';const nx=Object.values(S.cards||{}).map(c=>c.d).filter(d=>d>today()).sort()[0];$('fcHint').textContent='Cards you know come back later, right before you’d forget them.'+(nx?' Next review: '+nx+'.':'');$('fcShow').classList.add('hide');$('fcAi').classList.add('hide');$('fcLeft').textContent='0 cards left today';return}
-$('fcShow').classList.remove('hide');$('fcAi').classList.remove('hide');$('fcTag').textContent=fcCur.deck+(S.cards[fcCur.id]?'':' · new card');$('fcFront').textContent=fcCur.f;$('fcHint').textContent=fcCur.h+'. Say the formula or code out loud, then check.';$('fcBack').textContent=fcCur.b;$('fcLeft').textContent=(fcQ.length+1)+' card'+(fcQ.length?'s':'')+' left today'};
+$('fcShow').classList.remove('hide');$('fcAi').classList.remove('hide');$('fcTag').textContent=fcCur.deck+(S.cards[fcCur.id]?'':' · new card');$('fcFront').textContent=fcCur.f;$('fcHint').textContent=fcCur.h.replace(/\.$/,'')+(fcCur.deck==='Interview questions'?'. Answer out loud first, like in the room, then check.':'. Say the formula or code out loud, then check.');$('fcBack').textContent=fcCur.b;$('fcLeft').textContent=(fcQ.length+1)+' card'+(fcQ.length?'s':'')+' left today'};
 document.getElementById('fcDeck').onchange=fcBuild;
 document.getElementById('fcShow').onclick=()=>{['fcBack','fcAgain','fcGot'].forEach(i=>document.getElementById(i).classList.remove('hide'));document.getElementById('fcShow').classList.add('hide')};
 document.getElementById('fcGot').onclick=()=>{const old=S.cards[fcCur.id];const b=old?Math.min(5,old.b+1):1;S.cards[fcCur.id]={b,d:addDays(GAPS[b])};S.rev=(S.rev||0)+1;touch(1,'r');fcNext()};
@@ -1827,12 +1874,12 @@ const qShow=q=>q.text?String(q.a):q.pct?(Math.round(q.a*1000)/10)+'%':(Math.roun
 
 /* the dataset panel: questions that teach you to clean and analyse */
 const dsStore=()=>{S.ds=S.ds||{};return S.ds};
-const makeDataset=(theme,n,level,on,seed,jobId)=>{const g=genMessy(theme,n,level,on,seed);const s=newSheet((jobId?'job_':'messy_')+theme,aoaCells([g.hdr].concat(g.rows)));
+const makeDataset=(theme,n,level,on,seed,jobId,base)=>{const g=genMessy(theme,n,level,on,seed);const s=newSheet(base||((jobId?'job_':'messy_')+theme),aoaCells([g.hdr].concat(g.rows)));
 dsStore()[s.name]={theme,n,level,on,seed,job:jobId||null,qs:g.Qs.map(q=>({q:q.q,a:q.a,text:q.text||0,pct:q.pct||0,tol:q.tol,how:q.how,alt:q.alt?q.alt(String(q.a)):null})),ok:{}};recalc();saveWB();save();return s};
 const qFromStore=q=>Object.assign({},q,{alt:q.alt?()=>q.alt:null});
 const renderDS=(el,name)=>{el.textContent='';const d=dsStore()[name];if(!d){el.textContent='';return}const s=shGet(name);
 const wrap=document.createElement('div');wrap.className='card';wrap.style.marginTop='12px';
-const okN=d.qs.filter((q,i)=>d.ok[i]).length;wrap.innerHTML='<p class="muted">Dataset · sheet <b style="color:#fff">'+esc(name)+'</b>'+(s?'':' (deleted)')+' · '+THEMES[d.theme].label+'</p><h3>Clean it, then answer: '+okN+' of '+d.qs.length+' done</h3><div class="meter"><i style="width:'+Math.round(okN/d.qs.length*100)+'%"></i></div><p class="muted">Work in Sheets, the Playground or the Health check. Each question teaches one real skill. Stuck? Open “How to do it”.</p>';
+const okN=d.qs.filter((q,i)=>d.ok[i]).length;wrap.innerHTML='<p class="muted">Dataset · sheet <b style="color:#fff">'+esc(name)+'</b>'+(s?'':' (deleted)')+' · '+(THEMES[d.theme]||{label:d.label||'Real dataset'}).label+'</p><h3>Clean it, then answer: '+okN+' of '+d.qs.length+' done</h3><div class="meter"><i style="width:'+Math.round(okN/d.qs.length*100)+'%"></i></div><p class="muted">Work in Sheets, the Playground or the Health check. Each question teaches one real skill. Stuck? Open “How to do it”.</p>';
 const acts=document.createElement('div');acts.className='row';const mk=(t,f,cls)=>{const b=document.createElement('button');b.type='button';b.className='btn '+(cls||'ghost');b.textContent=t;b.onclick=f;acts.appendChild(b);return b};
 if(s){mk('Open in Sheets',()=>{WBS.cur=name;wbSel={r1:1,c1:0,r2:1,c2:0,ar:1,ac:0};location.hash='sheets'},'sky');mk('Health check',()=>{document.getElementById('hcSheet').value=name;runHealth();document.getElementById('hcOut').scrollIntoView({block:'start'})});mk('Open in Playground (pandas/SQL)',()=>toPlayground(name));mk('Download CSV',()=>download(name+'.csv',csvOf(sheetAoa(name)),'text/csv'))}
 mk('Remove from list',()=>{delete dsStore()[name];save();renderDsList()});wrap.appendChild(acts);
@@ -1843,10 +1890,10 @@ const b=document.createElement('button');b.type='button';b.className='btn';b.tex
 const det=document.createElement('details');det.innerHTML='<summary>How to do it</summary>';const hp=document.createElement('p');hp.className='muted';hp.textContent=q.how||'';det.appendChild(hp);
 const sh=document.createElement('button');sh.type='button';sh.className='btn ghost';sh.textContent='Show answer';sh.style.minHeight='36px';sh.onclick=()=>{hp.textContent=(q.how||'')+'\nAnswer: '+qShow(q)};det.appendChild(sh);
 if(d.ok[i]){r.className='ok';r.textContent='Correct ✓';inp.value=qShow(q)}
-b.onclick=()=>{const v=qCheck(q,inp.value);if(v===null)return;if(v){r.className='ok';r.textContent='Correct! +10 XP';if(!d.ok[i]){d.ok[i]=1;touch(10,'c');save();if(d.qs.every((x,j)=>d.ok[j])){r.textContent='Correct! Dataset complete. +40 XP';touch(40);if(d.job){S.jobs=S.jobs||{};S.jobs[d.job]=Object.assign(S.jobs[d.job]||{},{done:today()});save()}}}}else{r.className='bad';r.textContent='Not yet. Check your cleaning, then try again.'}};
+b.onclick=()=>{const v=qCheck(q,inp.value);if(v===null)return;if(v){r.className='ok';r.textContent='Correct! +10 XP';if(!d.ok[i]){d.ok[i]=1;touch(10,'c');save();if(d.qs.every((x,j)=>d.ok[j])){r.textContent='Correct! Dataset complete. +40 XP';touch(40);if(d.daily){const x=(S.daily=S.daily||{})[d.daily]=S.daily[d.daily]||{start:Date.now()};if(!x.end)x.end=Date.now();save()}if(d.job){S.jobs=S.jobs||{};S.jobs[d.job]=Object.assign(S.jobs[d.job]||{},{done:today()});save()}}}}else{r.className='bad';r.textContent='Not yet. Check your cleaning, then try again.'}};
 inp.addEventListener('keydown',e=>{if(e.key==='Enter')b.click()});row.append(inp,b,r);box.append(row,det);wrap.appendChild(box)});
 const ai=document.createElement('div');ai.className='row';ai.style.marginTop='6px';const out=document.createElement('div');out.className='out chat';
-const ab=document.createElement('button');ab.type='button';ab.className='btn ghost';ab.textContent='AI: what should I clean first?';ab.onclick=async()=>{const smp=s?sheetAoa(name).slice(0,25).map(r=>r.join(' | ')).join('\n'):'';ab.disabled=true;await ask(PROFILE+'\n\nThey are cleaning a messy '+THEMES[d.theme].label+' dataset ('+(s?sheetAoa(name).length-1:0)+' rows). First rows:\n'+smp+'\n\nList the data problems you can see, in the order a professional would fix them, with the exact Excel formula or step for each and the pandas equivalent. Under 230 words, plain text.',out,{o:{cache:false}});ab.disabled=false};
+const ab=document.createElement('button');ab.type='button';ab.className='btn ghost';ab.textContent='AI: what should I clean first?';ab.onclick=async()=>{const smp=s?sheetAoa(name).slice(0,25).map(r=>r.join(' | ')).join('\n'):'';ab.disabled=true;await ask(PROFILE+'\n\nThey are cleaning a messy '+(THEMES[d.theme]||{label:d.label||'Real dataset'}).label+' dataset ('+(s?sheetAoa(name).length-1:0)+' rows). First rows:\n'+smp+'\n\nList the data problems you can see, in the order a professional would fix them, with the exact Excel formula or step for each and the pandas equivalent. Under 230 words, plain text.',out,{o:{cache:false}});ab.disabled=false};
 ai.appendChild(ab);wrap.append(ai,out);el.appendChild(wrap)};
 const toPlayground=async name=>{location.hash='play';const msg=document.getElementById('csvMsg');msg.textContent='Loading '+name+'…';try{await loadPy()}catch(e){msg.textContent='The Python engine needs internet the first time.';return}
 const t=name.toLowerCase();pyRun('load_csv',JSON.stringify([t,csvOf(sheetAoa(name))]));if(!myT.includes(t))myT.push(t);document.getElementById('myTables').textContent=', '+myT.join(', ');renderSnips();
@@ -1887,7 +1934,7 @@ typo:['Misspellings split one group into several and make your counts wrong.','E
 out:['Impossible or extreme values (age 999, qty −2) distort averages and totals. Check them; fix if you can, otherwise remove or flag them.','Excel: =IF(OR(B2<low,B2>high),"check","ok") to flag, then filter.','pandas: df = df[df["col"].between(low, high)]'],
 blank:['Blanks can mean “unknown”. Decide: fill them (e.g. “Unknown”), or leave them and say so in your report.','Excel: select the column → Ctrl+G → Special → Blanks, type Unknown, Ctrl+Enter.','pandas: df["col"] = df["col"].fillna("Unknown")'],
 dups:['Duplicate rows double-count customers, sales or money.','Excel: Data → Remove Duplicates, or =COUNTIF($A$2:A2,A2)>1 to flag repeats.','pandas: df = df.drop_duplicates()']};
-const applyFix=(s,kind,c,extra)=>{pushUndo(s);let n=0;const tfm=x=>x;
+const applyFix=(s,kind,c,extra)=>{pushUndo(s);S.fix=(S.fix||0)+1;let n=0;const tfm=x=>x;
 if(kind==='dups'||kind==='iddups'){const[mr,mc]=uMax(s);const seen=new Set;const keep=[];for(let r=2;r<=mr;r++){const row=[];for(let cc=0;cc<=mc;cc++)row.push(s.cells[K(r,cc)]);const key=kind==='iddups'?String((row[0]||{}).i||'').trim().toLowerCase():row.map(x=>String((x||{}).i||'').trim().toLowerCase().replace(/\s+/g,' ')).join('\u0001');if(key&&seen.has(key)){n++;continue}seen.add(key);keep.push(row)}
 for(let r=2;r<=mr;r++)for(let cc=0;cc<=mc;cc++)delete s.cells[K(r,cc)];keep.forEach((row,i)=>row.forEach((cl,cc)=>{if(cl)s.cells[K(i+2,cc)]=cl}))}
 else colVals(s,c).forEach(x=>{if(x.f)return;const cl=s.cells[K(x.r,c)];let v=x.raw,nv=v;
@@ -1932,7 +1979,7 @@ document.getElementById('mgMess').innerHTML=MESS.map(m=>'<label class="step" sty
 document.getElementById('mgGo').onclick=()=>{const on={};document.querySelectorAll('#mgMess input').forEach(x=>on[x.value]=x.checked);const n=Math.max(20,Math.min(3000,+document.getElementById('mgRows').value||150));
 const s=makeDataset(document.getElementById('mgTheme').value,n,document.getElementById('mgLevel').value,on,(Date.now()%100000)+1);touch(3);renderDsList(s.name);document.getElementById('dsOne').scrollIntoView({block:'start'})};
 const renderDsList=open=>{dsOpen=open||null;const el=document.getElementById('dsList');el.textContent='';const D=dsStore();const names=Object.keys(D).filter(n=>!D[n].job);
-if(!names.length){el.innerHTML='<p class="muted">No practice datasets yet. Make one above.</p>'}else names.forEach(n=>{const d=D[n];const b=document.createElement('button');b.type='button';b.className='li'+(open===n?' cur':'');const okN=d.qs.filter((q,i)=>d.ok[i]).length;b.innerHTML='<span class="dot"></span>';b.append(n+' · '+THEMES[d.theme].label+' · '+okN+'/'+d.qs.length);if(okN===d.qs.length)b.classList.add('done');b.onclick=()=>renderDsList(n);el.appendChild(b)});
+if(!names.length){el.innerHTML='<p class="muted">No practice datasets yet. Make one above.</p>'}else names.forEach(n=>{const d=D[n];const b=document.createElement('button');b.type='button';b.className='li'+(open===n?' cur':'');const okN=d.qs.filter((q,i)=>d.ok[i]).length;b.innerHTML='<span class="dot"></span>';b.append(n+' · '+(THEMES[d.theme]||{label:d.label||'Real dataset'}).label+' · '+okN+'/'+d.qs.length);if(okN===d.qs.length)b.classList.add('done');b.onclick=()=>renderDsList(n);el.appendChild(b)});
 const one=document.getElementById('dsOne');if(open)renderDS(one,open);else one.textContent='';hcFill()};
 
 /* AI data maker */
@@ -2124,6 +2171,132 @@ const years=Object.keys(by).sort();const aoa=[['year'].concat(names)].concat(yea
 const s=newSheet('wb_'+ind.split('.').slice(0,2).join('_').toLowerCase(),aoaCells(aoa));s.charts=[{rng:'A1:'+CL(names.length)+(aoa.length),type:'line',title:lab}];recalc();saveWB();S.wbData=today();touch(5);
 out.textContent='Made sheet “'+s.name+'” with '+(years.length)+' years of '+lab+' and a line chart. Blank cells mean the World Bank has no figure for that year.';const go=document.createElement('button');go.type='button';go.className='btn sky';go.style.marginLeft='8px';go.textContent='Open in Sheets';go.onclick=()=>{WBS.cur=s.name;location.hash='sheets'};out.appendChild(go);hcFill()}
 catch(e){out.classList.add('err');out.textContent='Couldn’t get it: '+(e.message==='Failed to fetch'?'no internet, or the World Bank site is busy. Try again.':e.message)}b.disabled=false};
+
+/* ---------- interview question deck ---------- */
+const IVQ=[['Tell me about yourself (data intern)','Present, past, future in 60 seconds: “I’m a statistics student at …. I clean and analyse data in Excel, SQL and Python. Recently I [project + one number]. I want to learn how [company] uses data for ….”','Keep it under a minute and end with why them.'],
+['WHERE vs HAVING?','WHERE filters rows before grouping. HAVING filters groups after GROUP BY, e.g. HAVING SUM(qty) > 100.','SQL'],
+['INNER JOIN vs LEFT JOIN?','INNER keeps only rows that match in both tables. LEFT keeps every row from the left table, with blanks where there is no match.','SQL'],
+['How do you handle missing data?','Find out why it is missing first. Then drop it, fill it (median, mode or “Unknown”) or flag it, and say what you did in your report.','Cleaning'],
+['Mean or median: which do you report?','Median when the data is skewed or has outliers (salaries, prices, loan sizes). Mean when it is roughly symmetric.','Statistics'],
+['What is a p-value?','The chance of seeing results this extreme if there were really no effect. Small (for example below 0.05) is evidence of a real effect.','Statistics'],
+['Correlation vs causation?','Correlation: two things move together. Causation: one actually changes the other. Experiments like A/B tests are the best way to show causation.','Statistics'],
+['VLOOKUP vs XLOOKUP vs INDEX/MATCH?','XLOOKUP is the modern, safest one (exact match by default, looks any direction). INDEX/MATCH works in every version. VLOOKUP needs FALSE and only looks to the right.','Excel'],
+['What is a pivot table for?','Summarising thousands of rows by group in seconds: totals, counts and averages by branch, month or product.','Excel'],
+['How do you find duplicates?','Excel: Remove Duplicates or COUNTIF(range, cell) > 1. SQL: GROUP BY the key HAVING COUNT(*) > 1. pandas: df.duplicated().','Cleaning'],
+['Walk me through a project you did.','Use STAR: Situation, Task, Action, Result. Name the question, the messy data, what you did, and one number that came out of it.','Every interview asks this'],
+['What is a KPI? Give an example.','A key number a team is judged on, such as monthly revenue, loan default rate, or customer retention.','Business'],
+['How do you check your analysis is right?','Reconcile totals with the source, spot-check rows by hand, sanity-check against common sense, and ask someone to review it.','Quality'],
+['What is a window function?','A calculation across related rows that keeps every row, e.g. RANK() OVER (PARTITION BY branch ORDER BY revenue DESC).','SQL'],
+['Explain standard deviation to a manager.','How spread out the numbers are. Small means most values sit close to the average; large means they vary a lot.','Statistics'],
+['What is an outlier and what do you do with it?','A value far from the rest. Check whether it is an error. Fix or remove errors; keep real extremes but mention them.','Cleaning'],
+['How do you present findings to non-technical people?','Lead with the answer, one chart per point, plain words, and a clear next step they can act on.','Communication'],
+['Primary key vs foreign key?','A primary key uniquely identifies each row. A foreign key points to a primary key in another table, linking the two.','SQL'],
+['Why do you want this placement?','Link your skills to their work: what you can help with now, what you want to learn there, and one specific thing you like about them.','Prepare one per company'],
+['What is A/B testing?','Randomly split people into two groups, change one thing for one group, and compare an outcome to see if the change caused a difference.','Statistics']];
+CHEATS.push(['Interview questions',IVQ.map(q=>[q[0],q[1],q[2]])]);
+IVQ.forEach((q,i)=>CARDS.push({id:'iv-'+i,deck:'Interview questions',f:q[0],h:q[2],b:q[1]}));
+document.getElementById('fcDeck').innerHTML='<option value="all">All decks ('+CARDS.length+' cards)</option>'+CHEATS.map(d=>'<option>'+esc(d[0])+'</option>').join('');
+
+/* ---------- skill map, heatmap, weekly coach ---------- */
+const frac=(a,b)=>Math.min(1,b?a/b:0);
+const lp=ids=>{const ls=LESSONS.filter(l=>ids.includes(MODS[l.mi].id));return ls.length?ls.filter(l=>S.lessons[l.id]).length/ls.length:0};
+const chN=p=>Object.keys(S.chal||{}).filter(k=>k.startsWith(p)).length;
+const SKILLS=()=>{const D=Object.values(S.ds||{});const dsOk=D.reduce((a,d)=>a+Object.keys(d.ok||{}).length,0),dsDone=D.filter(d=>d.qs.every((q,i)=>d.ok[i])).length;
+const charts=WBS.sheets.reduce((a,s)=>a+(s.charts||[]).length,0),cards=(WBS.dash||[]).reduce((a,d)=>a+(d.cards||[]).length+(d.charts||[]).length,0);const J=Object.values(S.jobs||{});
+return[['Excel and spreadsheets',0.35*lp(['excel','xl2'])+0.35*frac(chN('excel-'),20)+0.3*frac(S.calc||0,60),'Do a Speed round, then an Excel drill','#practice'],
+['SQL',0.4*lp(['sql','sql2'])+0.6*frac(chN('sql-'),30),'Solve the next SQL challenge','#practice'],
+['Python and pandas',0.4*lp(['py','ml'])+0.4*frac(chN('py-'),25)+0.2*frac(S.nbRuns||0,30),'Run a few cells in the Notebook','#play'],
+['Statistics',0.45*lp(['stats','stat2'])+0.55*frac(chN('st-'),17),'Do a Stats lab challenge','#practice'],
+['Data cleaning',0.5*frac(dsOk,40)+0.3*frac(S.fix||0,25)+0.2*frac(dsDone,3),'Do today’s daily challenge','#today'],
+['Charts and dashboards',0.3*lp(['viz','pbi','pbi2'])+0.35*frac(charts,5)+0.35*frac(cards,8),'Build or improve a dashboard','#dash'],
+['Business and communication',0.3*lp(['biz','career','pro'])+0.4*frac(J.filter(j=>j.sent).length,5)+0.3*frac(S.iv||0,10),'Send a report on a real job','#jobs']]};
+const lvl=p=>p<0.2?'Beginner':p<0.45?'Developing':p<0.7?'Strong':'Advanced';
+const renderProgress=()=>{const K=SKILLS();const el=document.getElementById('skMap');el.innerHTML='<div class="bars wide">'+K.map(k=>'<div class="b"><span>'+esc(k[0])+'</span><div class="t"><i style="width:'+Math.round(k[1]*100)+'%"></i></div><span>'+Math.round(k[1]*100)+'% · '+lvl(k[1])+'</span></div>').join('')+'</div>';
+const w=K.slice().sort((a,b)=>a[1]-b[1])[0];const nx=document.getElementById('skNext');nx.textContent='';nx.append('Weakest right now: ',Object.assign(document.createElement('b'),{textContent:w[0]}),'. Next: '+w[2]+'. ');const a=document.createElement('a');a.href=w[3];a.textContent='Go';nx.appendChild(a);
+const days=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);days.push(dStr(d))}const wk=k=>days.reduce((a,d)=>a+(((S.act||{})[d]||{})[k]||0),0);
+document.getElementById('wkStats').innerHTML=[[wk('l'),'lessons'],[wk('c'),'challenges and answers'],[wk('r'),'flashcards'],[wk('f'),'focus blocks']].map(x=>'<div><div class="big">'+x[0]+'</div><div class="muted">'+x[1]+'</div></div>').join('');
+const set=new Set(S.days||[]);const start=new Date();start.setDate(start.getDate()-start.getDay()-15*7);let h='';for(let wI=0;wI<16;wI++){h+='<div class="hcol">';for(let d=0;d<7;d++){const x=new Date(start);x.setDate(start.getDate()+wI*7+d);const k=dStr(x);const n=Object.values((S.act||{})[k]||{}).reduce((a,b)=>a+b,0)||(set.has(k)?1:0);const lv=x>new Date()?-1:n===0?0:n<3?1:n<7?2:3;h+='<i class="h'+lv+'" title="'+k+': '+n+' things done"></i>'}h+='</div>'}
+document.getElementById('heat').innerHTML=h;const act=[...set].filter(d=>d>=dStr(start)).length;document.getElementById('heatTxt').textContent=act+' active days in the last 16 weeks · current streak '+streak()+' day'+(streak()===1?'':'s');
+const D=S.daily||{};const rows=Object.entries(D).filter(([k,v])=>v.end).sort((a,b)=>a[0]<b[0]?1:-1).slice(0,10);document.getElementById('dcHist').innerHTML=rows.length?rows.map(([k,v])=>'<div class="step" style="cursor:default"><span>'+k+'</span><span class="ok">'+mmss((v.end-v.start)/1000)+'</span></div>').join(''):'<p class="muted">No daily challenges finished yet. Start today’s on Home.</p>'};
+const mmss=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600);return(h?h+'h ':'')+Math.floor(s%3600/60)+'m '+String(s%60).padStart(2,'0')+'s'};
+document.getElementById('wkAi').onclick=async()=>{const K=SKILLS().map(k=>k[0]+': '+Math.round(k[1]*100)+'%').join(', ');const b=document.getElementById('wkAi');b.disabled=true;
+await ask(PROFILE+'\n\nAct as their data career coach. Their skill levels: '+K+'. Lessons done: '+Object.keys(S.lessons).length+' of '+LESSONS.length+'. Real jobs finished: '+Object.values(S.jobs||{}).filter(j=>j.done).length+'. Current streak: '+streak()+' days. Today is '+today()+'; SIWES applications start around February and placement is April–June 2027.\nWrite a 7-day plan (one line per day, 60–90 minutes a day) inside this app (Learn, Practice, Sheets, Data Studio, Dashboards, Notebook, Jobs, SIWES). Focus on their weakest skills, include one real job and one portfolio step. End with one sentence of honest encouragement. Plain text, under 220 words.',document.getElementById('wkOut'),{o:{cache:false}});b.disabled=false};
+
+/* ---------- daily challenge ---------- */
+const dKey=()=>today().replace(/-/g,'');
+const dailyTheme=()=>{const ks=Object.keys(THEMES);const d=new Date();const n=Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return ks[n%ks.length]};
+const dailyName=()=>Object.entries(dsStore()).find(([n,d])=>d.daily===today());
+const dStreak=()=>{const D=S.daily||{};let n=0;const d=new Date();if(!(D[today()]&&D[today()].end))d.setDate(d.getDate()-1);for(;;){const k=dStr(d);if(D[k]&&D[k].end){n++;d.setDate(d.getDate()-1)}else break}return n};
+const renderDaily=()=>{const el=document.getElementById('dcCard');if(!el)return;const th=THEMES[dailyTheme()];const ex=dailyName();const st=(S.daily||{})[today()];const best=Object.values(S.daily||{}).filter(v=>v.end).map(v=>(v.end-v.start)/1000).sort((a,b)=>a-b)[0];
+el.innerHTML='<p class="muted">Daily challenge · '+today()+' · daily streak '+dStreak()+'</p>';const h=document.createElement('h3');const p=document.createElement('p');const b=document.createElement('button');b.type='button';b.className='btn';
+if(ex&&st&&st.end){h.textContent='Done in '+mmss((st.end-st.start)/1000)+' ✓';p.textContent='Come back tomorrow for a new messy dataset.'+(best?' Your best time: '+mmss(best)+'.':'');el.append(h,p);return}
+if(ex&&shGet(ex[0])){const d=ex[1];const ok=d.qs.filter((q,i)=>d.ok[i]).length;h.textContent='In progress: '+ok+' of '+d.qs.length+' answered';p.textContent='Clock started at '+new Date(st.start).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'. Clean the data, then answer every question.';b.textContent='Continue';b.onclick=()=>{location.hash='studio';setTimeout(()=>renderDsList(ex[0]),60)};el.append(h,p,b);return}
+h.textContent='Clean today’s messy '+th.label.toLowerCase();p.textContent='A fresh dataset every day. The clock starts when you press Start. Answer every question to finish.'+(best?' Your best time: '+mmss(best)+'.':'');b.textContent='Start the clock';
+b.onclick=()=>{const s=makeDataset(dailyTheme(),80,'light',{dups:1,spaces:1,caps:1,typos:1,numtext:1,dates:1,outliers:1,blanks:0,phones:0},+dKey(),null,'daily_'+dKey());const d=dsStore()[s.name];d.daily=today();S.daily=S.daily||{};S.daily[today()]={start:Date.now()};save();location.hash='studio';setTimeout(()=>renderDsList(s.name),60)};el.append(h,p,b)};
+
+/* ---------- speed round ---------- */
+let SP=null;
+const spBest=()=>{const b=(S.speed||{}).best;document.getElementById('spBest').textContent=b?'Best: '+b.score+'/5 in '+mmss(b.sec):'Five quick questions on the sales data. Answer with a formula or a number.'};
+const spShow=()=>{const it=SP.q[SP.i];document.getElementById('spInfo').textContent='Question '+(SP.i+1)+' of 5 · score '+SP.score+' · '+mmss(Math.max(0,300-(Date.now()-SP.t0)/1000))+' left';document.getElementById('spQ').textContent=it[0];const inp=document.getElementById('spIn');inp.value='';inp.focus()};
+const spEnd=()=>{clearInterval(SP.tm);const sec=Math.min(300,(Date.now()-SP.t0)/1000);S.speed=S.speed||{};const b=S.speed.best;if(!b||SP.score>b.score||(SP.score===b.score&&sec<b.sec))S.speed.best={score:SP.score,sec};S.speed.runs=(S.speed.runs||0)+1;touch(SP.score*5,'c');
+document.getElementById('spQ').textContent='Finished: '+SP.score+'/5 in '+mmss(sec);document.getElementById('spInfo').textContent='';document.getElementById('spRes').innerHTML=SP.log.map(x=>'<span class="'+(x[1]?'ok':'bad')+'">'+(x[1]?'✓ ':'✗ ')+esc(x[0])+(x[1]?'':' (answer '+(Math.round(x[2]*100)/100).toLocaleString()+')')+'</span>').join('<br>');document.getElementById('spGo').textContent='Go again';SP=null;spBest()};
+document.getElementById('spGo').onclick=()=>{const pool=EXCEL.map(x=>x).sort(()=>Math.random()-0.5).slice(0,4).concat(STATS.slice(0,8).sort(()=>Math.random()-0.5).slice(0,1));SP={q:pool,i:0,score:0,t0:Date.now(),log:[]};document.getElementById('spBox').classList.remove('hide');document.getElementById('spRes').textContent='';document.getElementById('spGo').textContent='Restart';
+clearInterval(SP.tm);SP.tm=setInterval(()=>{if(!SP)return;if(Date.now()-SP.t0>=300000)spEnd();else document.getElementById('spInfo').textContent='Question '+(SP.i+1)+' of 5 · score '+SP.score+' · '+mmss(300-(Date.now()-SP.t0)/1000)+' left'},1000);spShow()};
+const spSubmit=skip=>{if(!SP)return;const it=SP.q[SP.i],exp=it[2]();let v=NaN;const raw=document.getElementById('spIn').value.trim();const res=document.getElementById('spRes');res.className='';
+if(!skip){if(raw[0]==='='){const pd=FDEF;FDEF='sales';try{const x=fcalc(raw);v=typeof x==='number'?x:NaN}catch(e){res.className='bad';res.textContent=e.message;FDEF=pd;return}FDEF=pd}else v=parseFloat(raw.replace(/[₦,%\s]/g,''));if(isNaN(v)){res.className='bad';res.textContent='Type a formula (starting with =) or a number.';return}}
+const ok=!skip&&Math.abs(v-exp)<=Math.max(0.011,Math.abs(exp)*0.0001);if(ok)SP.score++;SP.log.push([it[0],ok,exp]);res.className=ok?'ok':'bad';res.textContent=ok?'Correct!':'Not quite. Answer: '+(Math.round(exp*100)/100).toLocaleString();SP.i++;if(SP.i>=5)spEnd();else spShow()};
+document.getElementById('spOk').onclick=()=>spSubmit(false);document.getElementById('spSkip').onclick=()=>spSubmit(true);document.getElementById('spIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();spSubmit(false)}});spBest();
+
+/* ---------- notebook ---------- */
+let mpl=false;const NBDEF=()=>[{c:'df.head()'},{c:"df['revenue'] = df.qty * df.unit_price\ndf.groupby('branch')['revenue'].sum().sort_values(ascending=False)"},{c:"import matplotlib.pyplot as plt\ndf.groupby('branch')['revenue'].sum().sort_values().plot(kind='barh', title='Revenue by branch')\nplt.tight_layout()"}];
+const nbRender=()=>{if(!Array.isArray(S.nb)||!S.nb.length)S.nb=NBDEF();const el=document.getElementById('nbCells');el.textContent='';S.nb.forEach((cell,i)=>{const box=document.createElement('div');box.style.cssText='border-top:1px solid var(--line);padding:10px 0';
+const top=document.createElement('div');top.className='row';top.style.marginBottom='6px';const lab=document.createElement('span');lab.className='muted mono';lab.textContent='In ['+(i+1)+']';const run=document.createElement('button');run.type='button';run.className='btn';run.style.minHeight='36px';run.textContent='Run';const del=document.createElement('button');del.type='button';del.className='btn ghost';del.style.minHeight='36px';del.textContent='Delete';top.append(lab,run,del);
+const ta=document.createElement('textarea');ta.className='code';ta.style.minHeight='80px';ta.spellcheck=false;ta.value=cell.c;ta.setAttribute('aria-label','Code cell '+(i+1));ta.oninput=()=>{cell.c=ta.value.slice(0,20000);clearTimeout(noteT);noteT=setTimeout(save,700)};
+const out=document.createElement('div');out.className='out';out.id='nbo'+i;const tbl=document.createElement('div');tbl.className='scroll';tbl.id='nbt'+i;const img=document.createElement('div');img.id='nbi'+i;
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.shiftKey){e.preventDefault();nbRun(i)}});run.onclick=()=>nbRun(i);del.onclick=()=>{S.nb.splice(i,1);if(!S.nb.length)S.nb.push({c:''});save();nbRender()};
+box.append(top,ta,out,tbl,img);el.appendChild(box)})};
+const nbRun=async i=>{const code=S.nb[i].c,out=document.getElementById('nbo'+i);out.classList.remove('err');out.textContent='Running…';document.getElementById('nbt'+i).textContent='';document.getElementById('nbi'+i).textContent='';
+try{await loadPy()}catch(e){out.textContent='The Python engine needs internet the first time.';return}
+try{if(!mpl&&/plt|matplotlib|\.plot\(|\.hist\(|seaborn|sns\./.test(code)){out.textContent='Loading the chart library (about 8 MB, first time only)…';await py.loadPackage('matplotlib');py.runPython("import matplotlib\nmatplotlib.use('Agg')");mpl=true}
+if(/seaborn|sns\./.test(code)){try{await py.loadPackage('seaborn')}catch(e){}}
+const r=pyRun('nb_run',code);out.textContent=r[0]||'';if(r[1]&&r[1]!=='null')drawTable(r[1],'nbt'+i);if(r[2]){const im=document.createElement('img');im.alt='Chart from cell '+(i+1);im.src='data:image/png;base64,'+r[2];im.style.cssText='max-width:100%;background:#fff;border-radius:8px;margin-top:6px';document.getElementById('nbi'+i).appendChild(im)}
+S.nbRuns=(S.nbRuns||0)+1;if(S.nbRuns%5===1)touch(2);else save()}
+catch(e){out.classList.add('err');const m=String(e.message||e).split('\n').filter(Boolean);out.textContent='Error: '+(m.slice(-1)[0]||'something went wrong');const ab=document.createElement('button');ab.type='button';ab.className='btn ghost';ab.style.cssText='min-height:34px;margin-left:8px';ab.textContent='AI: explain and fix';const ao=document.createElement('div');ao.className='out chat';
+ab.onclick=()=>ask(PROFILE+'\n\nThis Python (pandas) notebook cell failed:\n'+code+'\nError: '+(m.slice(-1)[0]||'')+'\nAvailable DataFrames: df (= sales), branches'+(myT.length?', '+myT.join(', '):'')+'. Explain the error simply and give the corrected cell. Under 150 words, plain text, code on its own lines.',ao,{o:{cache:false}});out.append(ab);out.after(ao)}};
+document.getElementById('nbAdd').onclick=()=>{if(!Array.isArray(S.nb))S.nb=NBDEF();S.nb.push({c:''});save();nbRender();const t=document.querySelectorAll('#nbCells textarea');t[t.length-1].focus()};
+document.getElementById('nbAll').onclick=async()=>{for(let i=0;i<S.nb.length;i++){await nbRun(i);if(document.getElementById('nbo'+i).classList.contains('err'))break}};
+document.getElementById('nbReset').onclick=async()=>{if(!py){nbRender();return}py.runPython('nb_reset()');nbRender();document.getElementById('nbMsg').textContent='Restarted: all variables cleared, data reloaded.'};
+document.getElementById('nbSheets').onclick=async()=>{const msg=document.getElementById('nbMsg');if(!WBS.sheets.length){msg.textContent='You have no sheets yet. Make one in Sheets or Data Studio.';return}msg.textContent='Loading your sheets…';try{await loadPy()}catch(e){msg.textContent='The Python engine needs internet the first time.';return}
+const names=[];WBS.sheets.forEach(s=>{let t=s.name.toLowerCase().replace(/[^a-z0-9_]/g,'_');if(/^\d/.test(t))t='s_'+t;if(['df','pd','np','sales','branches','plt'].includes(t))t='my_'+t;try{pyRun('load_csv',JSON.stringify([t,csvOf(sheetAoa(s.name))]));if(!myT.includes(t))myT.push(t);names.push(t)}catch(e){}});py.runPython('nb_sync()');
+document.getElementById('myTables').textContent=', '+myT.join(', ');renderSnips();msg.textContent='Loaded as DataFrames (and SQL tables): '+names.join(', ')};
+document.getElementById('nbDl').onclick=()=>{const nb={cells:[{cell_type:'markdown',metadata:{},source:['# My analysis\n','Made in Data Hub. In Colab or Jupyter, load your data first, e.g. `df = pd.read_csv("sales.csv")`.']},{cell_type:'code',metadata:{},execution_count:null,outputs:[],source:['import pandas as pd\n','import numpy as np\n','df = pd.read_csv("sales.csv")']}].concat(S.nb.map(c=>({cell_type:'code',metadata:{},execution_count:null,outputs:[],source:c.c.split('\n').map((l,i,a)=>i<a.length-1?l+'\n':l)}))),metadata:{kernelspec:{name:'python3',display_name:'Python 3',language:'python'},language_info:{name:'python'}},nbformat:4,nbformat_minor:5};
+download('analysis.ipynb',JSON.stringify(nb,null,1),'application/json');document.getElementById('nbMsg').textContent='Downloaded analysis.ipynb. Open it in Google Colab or Kaggle to show it off.'};
+nbRender();
+
+/* ---------- famous real datasets ---------- */
+const nnum=v=>{const x=parseFloat(v);return isNaN(x)?null:x};const isBl=v=>v===''||v==null||/^(na|nan|null)$/i.test(String(v).trim());
+const colOf=(A,n)=>{const i=A[0].indexOf(n);return A.slice(1).map(r=>r[i])};
+const med=a=>{const s=a.slice().sort((x,y)=>x-y);const m=s.length/2;return s.length%2?s[Math.floor(m)]:(s[m-1]+s[m])/2};
+const RP=[{id:'titanic',title:'Titanic: who survived?',src:'Kaggle’s most famous starter dataset (891 passengers)',url:'https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv',
+brief:'The classic first Kaggle project. Explore who survived the Titanic and why. It has real missing values (age, deck), so you must decide how to handle them.',
+qs:A=>{const sv=colOf(A,'survived').map(nnum),sex=colOf(A,'sex'),pc=colOf(A,'pclass').map(nnum),age=colOf(A,'age'),fare=colOf(A,'fare').map(nnum);const rate=f=>{let a=0,b=0;sv.forEach((v,i)=>{if(f(i)){b++;a+=v}});return a/b};
+return[{q:'Overall survival rate (%)?',a:rate(()=>true),pct:1,how:'=AVERAGE(survived column), since survived is 1 or 0. pandas: df.survived.mean()'},{q:'Survival rate of women (%)?',a:rate(i=>sex[i]==='female'),pct:1,how:'=AVERAGEIFS(survived, sex, "female"). pandas: df.groupby("sex").survived.mean()'},{q:'Survival rate in 1st class (%)?',a:rate(i=>pc[i]===1),pct:1,how:'=AVERAGEIFS(survived, pclass, 1)'},
+{q:'How many passengers have no age recorded?',a:age.filter(isBl).length,how:'=COUNTBLANK(age column). pandas: df.age.isna().sum()'},{q:'Median age of passengers with an age (2 decimals)?',a:med(age.filter(v=>!isBl(v)).map(Number)),how:'=MEDIAN(age column) ignores blanks. pandas: df.age.median()'},{q:'Average fare (2 decimals)?',a:fare.reduce((x,y)=>x+y,0)/fare.length,how:'=AVERAGE(fare column)'}]}},
+{id:'tips',title:'Restaurant tips: who tips most?',src:'Real restaurant bills and tips (244 meals)',url:'https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv',
+brief:'A waiter recorded every table: bill, tip, day, time and party size. Find what drives bigger tips, like an analyst for a restaurant owner.',
+qs:A=>{const tb=colOf(A,'total_bill').map(nnum),tip=colOf(A,'tip').map(nnum),day=colOf(A,'day'),tm=colOf(A,'time');const by={};day.forEach((d,i)=>by[d]=(by[d]||0)+tb[i]);
+return[{q:'Average tip ($, 2 decimals)?',a:tip.reduce((a,b)=>a+b,0)/tip.length,how:'=AVERAGE(tip column)'},{q:'Total tips as a % of total bills?',a:tip.reduce((a,b)=>a+b,0)/tb.reduce((a,b)=>a+b,0),pct:1,how:'=SUM(tip)/SUM(total_bill)'},{q:'Which day has the highest total bills?',a:sTop(by),text:1,how:'Pivot table: Rows = day, Values = Sum of total_bill.'},{q:'Correlation between bill and tip (2 decimals)?',a:sCorr(tb,tip),how:'=CORREL(total_bill, tip). pandas: df.total_bill.corr(df.tip)'},{q:'What % of meals were at dinner?',a:tm.filter(x=>x==='Dinner').length/tm.length,pct:1,how:'=COUNTIF(time,"Dinner")/COUNTA(time)'}]}},
+{id:'penguins',title:'Penguins: measure and compare species',src:'Real field data from Antarctica (344 penguins)',url:'https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv',
+brief:'Scientists measured penguins on three islands. Some measurements are missing. Compare the species like a research analyst.',
+qs:A=>{const sp=colOf(A,'species'),isl=colOf(A,'island'),bm=colOf(A,'body_mass_g'),fl=colOf(A,'flipper_length_mm');const g={};sp.forEach((s,i)=>{if(!isBl(bm[i]))(g[s]=g[s]||[]).push(+bm[i])});const ga={};Object.keys(g).forEach(k=>ga[k]=sAvg(g[k]));const gf=fl.filter((v,i)=>sp[i]==='Gentoo'&&!isBl(v)).map(Number);
+return[{q:'How many penguins have no body mass recorded?',a:bm.filter(isBl).length,how:'=COUNTBLANK(body_mass_g column), plus any “NA” text. pandas: df.body_mass_g.isna().sum()'},{q:'Which species is heaviest on average?',a:sTop(ga),text:1,how:'Pivot: Rows = species, Values = Average of body_mass_g.'},{q:'Average flipper length of Gentoo penguins (mm, 2 decimals)?',a:sAvg(gf),how:'=AVERAGEIFS(flipper_length_mm, species, "Gentoo")'},{q:'How many penguins were measured on Biscoe island?',a:isl.filter(x=>x==='Biscoe').length,how:'=COUNTIF(island,"Biscoe")'}]}}];
+const renderRP=()=>{const el=document.getElementById('rpList');if(!el)return;el.textContent='';RP.forEach(p=>{const ds=Object.entries(dsStore()).find(([n,d])=>d.job==='rp_'+p.id);const okN=ds?ds[1].qs.filter((q,i)=>ds[1].ok[i]).length:0;
+const c=document.createElement('div');c.className='card';c.innerHTML='<p class="muted">'+esc(p.src)+'</p><h3>'+esc(p.title)+'</h3><p>'+(ds?'<span class="pill'+(okN===ds[1].qs.length?' ok':'')+'">'+okN+'/'+ds[1].qs.length+' answers</span>':'<span class="pill">Not started</span>')+'</p>';const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=ds?'Continue':'Start (downloads ~60 KB)';b.onclick=()=>openRP(p.id,b);c.appendChild(b);el.appendChild(c)})};
+const openRP=async(id,btn)=>{const p=RP.find(x=>x.id===id);let ds=Object.entries(dsStore()).find(([n,d])=>d.job==='rp_'+id);
+if(!ds||!shGet(ds[0])){if(btn){btn.disabled=true;btn.textContent='Downloading…'}try{const r=await fetch(p.url);if(!r.ok)throw new Error('status '+r.status);const A=parseCSV(await r.text());const s=newSheet('real_'+id,aoaCells(A));const qs=p.qs(A);
+dsStore()[s.name]={theme:'real',label:p.title,job:'rp_'+id,qs:qs.map(q=>({q:q.q,a:q.a,text:q.text||0,pct:q.pct||0,tol:q.tol,how:q.how,alt:null})),ok:{}};recalc();saveWB();save();ds=[s.name,dsStore()[s.name]]}
+catch(e){if(btn){btn.disabled=false;btn.textContent='Try again'}document.getElementById('jobOne').innerHTML='<p class="bad">Couldn’t download the dataset: '+esc(e.message)+'. Check your internet.</p>';return}}
+const el=document.getElementById('jobOne');el.textContent='';const c=document.createElement('div');c.className='card';c.style.marginTop='14px';c.innerHTML='<p class="muted">Real dataset · '+esc(p.src)+'</p><h2>'+esc(p.title)+'</h2><p class="note">'+esc(p.brief)+'</p><p class="muted">The data is in sheet <b style="color:#fff">'+esc(ds[0])+'</b>. Explore it in Sheets, the Notebook or SQL, then answer below.</p>';el.appendChild(c);const q=document.createElement('div');el.appendChild(q);renderDS(q,ds[0]);renderRP();el.scrollIntoView({block:'start'})};
 
 /* ---------- boot ---------- */
 recalc();xcRecalc();renderGrid();updateAiNote();
