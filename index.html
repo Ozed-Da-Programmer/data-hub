@@ -84,6 +84,11 @@ th{color:var(--sky)}
 .bars .t{height:14px;background:var(--deep);border-radius:999px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--sky)}
 .note{font-size:14px;color:var(--soft);border-left:3px solid var(--pink);padding-left:12px;margin:12px 0}
 .hide{display:none!important}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.kpi span{display:block;color:var(--soft);font-size:14px}.kpi b{display:block;font-size:30px;font-weight:300;overflow-wrap:anywhere}
+.dbnotes{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+@media print{body.printing *{visibility:hidden}body.printing #dbView,body.printing #dbView *{visibility:visible}body.printing #dbView{position:absolute;left:0;top:0;width:100%;padding:16px}body.printing{background:#0a2540;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:640px){header{padding-top:12px}header h1{font-size:26px}header p{display:none}.rank{margin-left:0;width:100%}nav{padding:10px 12px 8px}nav a{padding:8px 12px;font-size:14px}.subnav{padding:0 12px 8px}main{padding:14px 12px 50px}.card{padding:14px}.fbar{grid-template-columns:minmax(0,1fr) auto}#wbName{display:none}#wbGrid{max-height:55vh}#wbTools button{min-height:36px;padding:0 9px;font-size:13px}h2{font-size:28px}.big{font-size:32px}.stats{gap:10px}}
 #tab-sheets .wbbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 #wbTools button,.wbbar>.btn,.wbbar>label.btn{min-height:38px;padding:0 12px;font-size:14px}
 #wbTools button{border-radius:8px;border:1px solid var(--line);background:var(--deep);color:var(--ink);font:600 14px 'Hanken Grotesk',Arial,sans-serif;cursor:pointer}
@@ -130,6 +135,7 @@ span.ok{display:inline-block;animation:pop .35s ease-out}
 <main>
 
 <section class="tab" id="tab-today">
+<div class="card" id="pathCard" style="margin-bottom:14px"></div>
 <div class="hero">
 <div class="card">
 <p class="muted" id="hello">Welcome back.</p>
@@ -291,7 +297,7 @@ span.ok{display:inline-block;animation:pop .35s ease-out}
 <div class="wbbar" id="wbTools">
 <button type="button" data-t="undo" title="Undo (Ctrl+Z)">Undo</button><button type="button" data-t="b" title="Bold (Ctrl+B)"><b>B</b></button><button type="button" data-t="ngn" title="Naira format">₦</button><button type="button" data-t="pct" title="Percent format">%</button><button type="button" data-t="n2" title="2 decimal places">0.00</button><button type="button" data-t="int" title="Whole numbers with commas">1,000</button><button type="button" data-t="gen" title="Remove number format">General</button>
 <button type="button" data-t="fill" title="Copy the top cell down the selection (Ctrl+D)">Fill down</button><button type="button" data-t="fillend" title="Fill the formula down as far as the data goes">Fill to last row</button>
-<button type="button" data-t="asc">Sort A→Z</button><button type="button" data-t="desc">Sort Z→A</button><button type="button" data-t="chart">Chart</button><button type="button" data-t="pivot">Pivot table</button><button type="button" data-t="health">Health check</button><button type="button" data-t="clear">Clear</button>
+<button type="button" data-t="asc">Sort A→Z</button><button type="button" data-t="desc">Sort Z→A</button><button type="button" data-t="chart">Chart</button><button type="button" data-t="pivot">Pivot table</button><button type="button" data-t="aiF">AI: write formula</button><button type="button" data-t="aiX">AI: explain cell</button><button type="button" data-t="health">Health check</button><button type="button" data-t="clear">Clear</button>
 <input id="wbFilt" placeholder="Filter: click a column, type…" aria-label="Filter rows by the selected column" style="width:210px;min-height:38px"></div>
 <div class="fbar"><input id="wbName" class="mono" readonly aria-label="Selected cell"><input id="wbF" class="mono" autocomplete="off" spellcheck="false" aria-label="Formula bar" placeholder="Type a value, or a formula like =SUM(B2:B10)"><button class="btn sky" type="button" id="wbOk" style="min-height:40px">Enter</button></div>
 <div class="sugg" id="wbSug"></div>
@@ -322,6 +328,10 @@ UNIQUE, SORT, FILTER and SEQUENCE spill into the cells below, like modern Excel.
 <label class="f" for="aiDataDesc">Describe the data</label><textarea id="aiDataDesc" style="min-height:80px"></textarea>
 <div class="row" style="margin-top:8px"><div style="flex:0 1 120px"><label class="f" for="aiDataRows">Rows (max 80)</label><input id="aiDataRows" type="number" min="5" max="80" value="40"></div><label class="step" style="border:0;align-self:flex-end"><input type="checkbox" id="aiDataMessy" checked><span>Make it messy</span></label></div>
 <div class="row" style="margin-top:8px"><button class="btn" type="button" id="aiDataGo">Make data</button></div><div class="out" id="aiDataOut"></div></div>
+<div class="card"><h3>Real Nigeria data (World Bank)</h3><p class="muted">Free official figures for Nigeria and other countries, straight from the World Bank. A tiny download (a few KB), with a ready-made line chart.</p>
+<label class="f" for="wbInd">What</label><select id="wbInd"></select><p class="f" style="margin:10px 0 0">Countries</p><div id="wbCty"></div>
+<div class="row"><div style="flex:1 1 100px"><label class="f" for="wbY1">From year</label><input id="wbY1" type="number" value="2000" min="1960" max="2025"></div><div style="flex:1 1 100px"><label class="f" for="wbY2">To year</label><input id="wbY2" type="number" value="2024" min="1960" max="2025"></div></div>
+<div class="row" style="margin-top:8px"><button class="btn" type="button" id="wbGo">Get data</button></div><div class="out" id="wbOut"></div></div>
 <div class="card"><h3>Pull data from a link, or open a file</h3><p class="muted">Paste a link to a CSV or JSON file (GitHub “Raw” links, a Google Sheet shared with “Anyone with the link”, open-data portals), or open an Excel or CSV file from your laptop.</p>
 <label class="f" for="urlIn">Link</label><input id="urlIn" placeholder="https://…/data.csv" autocomplete="off">
 <div class="row" style="margin-top:8px"><button class="btn" type="button" id="urlGo">Get data</button><label class="btn ghost" for="stFile">Open a file</label><input type="file" id="stFile" accept=".xlsx,.xls,.xlsm,.ods,.csv,.txt" class="sr"></div>
@@ -331,6 +341,34 @@ UNIQUE, SORT, FILTER and SEQUENCE spill into the cells below, like modern Excel.
 <div class="row"><select id="hcSheet" aria-label="Sheet to check" style="max-width:320px"></select><button class="btn" type="button" id="hcGo">Run health check</button></div><div id="hcOut"></div></div>
 <div class="card" style="margin-top:14px"><h3>Your practice datasets</h3><div id="dsList"></div></div>
 <div id="dsOne"></div>
+</section>
+
+<section class="tab" id="tab-dash">
+<h2>Dashboards</h2>
+<p>Put your key numbers and charts on one page, like a real analyst’s report. Send it to a manager or client as a PDF or a web page.</p>
+<div class="row"><select id="dbSel" aria-label="Choose a dashboard" style="max-width:300px"></select><button class="btn" type="button" id="dbNew">New dashboard</button></div>
+<div class="card hide" id="dbEdit" style="margin-top:12px">
+<div class="grid"><div><label class="f" for="dbTitle">Title</label><input id="dbTitle" autocomplete="off"></div><div><label class="f" for="dbBase">Main sheet (used when a formula has no sheet name)</label><select id="dbBase"></select></div></div>
+<h3 style="margin-top:14px">Add a number card (KPI)</h3><div class="row"><input id="dbCL" placeholder="Name, e.g. Total revenue" aria-label="Card name" style="flex:1 1 180px"><input id="dbCF" class="mono" placeholder="=SUM(D2:D100)" aria-label="Card formula" style="flex:2 1 220px"><select id="dbCM" aria-label="Number format" style="width:130px"><option value="">General</option><option value="ngn">₦</option><option value="pct">%</option><option value="int">1,000</option><option value="n2">0.00</option></select><button class="btn ghost" type="button" id="dbAddCard">Add card</button></div>
+<h3 style="margin-top:14px">Add a chart</h3><div class="row"><select id="dbChart" aria-label="Chart to add" style="flex:1 1 260px"></select><button class="btn ghost" type="button" id="dbAddChart">Add chart</button></div>
+<h3 style="margin-top:14px">Key findings</h3><textarea id="dbNotes" placeholder="What should the reader take away? Two to four short points with numbers."></textarea>
+<div class="row" style="margin-top:10px"><button class="btn ghost" type="button" id="dbAi">AI: write findings from my numbers</button><button class="btn sky" type="button" id="dbPrint">Print or save as PDF</button><button class="btn ghost" type="button" id="dbHtml">Download as a web page</button><button class="btn ghost" type="button" id="dbDel">Delete dashboard</button></div>
+<p class="muted" id="dbMsg" style="margin-top:8px"></p><div id="dbItems"></div></div>
+<div id="dbView" style="margin-top:14px"></div>
+</section>
+
+<section class="tab" id="tab-port">
+<h2>Portfolio page</h2>
+<p>Turn your finished jobs into a one-page portfolio website you can send to clients and SIWES employers, and put online free on GitHub.</p>
+<div class="grid"><div class="card"><h3>About you</h3>
+<label class="f" for="pfName">Name</label><input id="pfName" autocomplete="name">
+<label class="f" for="pfHead" style="margin-top:8px">Headline</label><input id="pfHead" placeholder="Data analyst · Excel, SQL, Python · Lagos">
+<label class="f" for="pfAbout" style="margin-top:8px">About (2–3 sentences)</label><textarea id="pfAbout" style="min-height:90px"></textarea>
+<label class="f" for="pfLinks" style="margin-top:8px">Links: LinkedIn, GitHub, email (separate with spaces)</label><input id="pfLinks">
+<p class="note">This stays in your browser until you download the page. Only add what you’re happy to show publicly.</p></div>
+<div class="card"><h3>Your page</h3><div class="row"><button class="btn sky" type="button" id="pfPrev">Preview</button><button class="btn" type="button" id="pfDl">Download my portfolio page</button></div><p class="muted" id="pfMsg" style="margin-top:8px"></p>
+<iframe id="pfFrame" class="hide" title="Portfolio preview" sandbox="" style="width:100%;height:520px;border:1px solid var(--line);border-radius:10px;background:#0a2540"></iframe></div></div>
+<h3 style="margin-top:16px">Case studies</h3><div id="pfJobs"></div>
 </section>
 
 <section class="tab" id="tab-jobs">
@@ -717,15 +755,15 @@ try{const r=await sample(input,Object.assign({onText:({text})=>{outEl.textConten
 catch(e){outEl.classList.add('err');outEl.textContent=e&&e.code==='rate_limited'?'Claude is busy. Wait a minute and try again.':e&&e.code==='not_granted'?'Claude access wasn’t allowed for this app.':'Something went wrong asking Claude. Try again.';return null}};
 
 /* ---------- tabs ---------- */
-const TABS=['today','learn','practice','sheets','studio','jobs','play','review','quiz','cheats','projects','siwes','money','setup'];
-const HUBS=[['home','Home',['today']],['learn','Learn',['learn','practice','review','quiz','cheats']],['work','Work',['sheets','studio','play']],['jobs','Jobs',['jobs','projects']],['career','Career',['siwes','money']],['setup','Setup',['setup']]];
-const TLAB={today:'Home',learn:'Lessons',practice:'Practice',review:'Flashcards & notes',quiz:'Quiz',cheats:'Cheat sheets',sheets:'Sheets',studio:'Data Studio',play:'Code (SQL & Python)',jobs:'Real jobs',projects:'Portfolio projects',siwes:'SIWES',money:'Money',setup:'Setup'};
+const TABS=['today','learn','practice','sheets','dash','studio','jobs','port','play','review','quiz','cheats','projects','siwes','money','setup'];
+const HUBS=[['home','Home',['today']],['learn','Learn',['learn','practice','review','quiz','cheats']],['work','Work',['sheets','dash','studio','play']],['jobs','Jobs',['jobs','port','projects']],['career','Career',['siwes','money']],['setup','Setup',['setup']]];
+const TLAB={today:'Home',learn:'Lessons',practice:'Practice',review:'Flashcards & notes',quiz:'Quiz',cheats:'Cheat sheets',sheets:'Sheets',dash:'Dashboards',studio:'Data Studio',port:'Portfolio page',play:'Code (SQL & Python)',jobs:'Real jobs',projects:'Portfolio projects',siwes:'SIWES',money:'Money',setup:'Setup'};
 const hubOf=t=>HUBS.find(x=>x[2].includes(t))||HUBS[0];
 const lastTab=hub=>{try{const t=localStorage.getItem('dh-hub-'+hub[0]);if(hub[2].includes(t))return t}catch(e){}return hub[2][0]};
 const renderNav=h=>{const hub=hubOf(h);try{localStorage.setItem('dh-hub-'+hub[0],h)}catch(e){}
 document.querySelectorAll('#nav a').forEach(a=>{const hb=HUBS.find(x=>x[0]===a.dataset.hub);a.href='#'+(hb[0]===hub[0]?h:lastTab(hb));a.classList.toggle('on',hb===hub);if(hb===hub)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 const sn=document.getElementById('subnav');sn.innerHTML=hub[2].length>1?hub[2].map(t=>'<a href="#'+t+'"'+(t===h?' class="on" aria-current="page"':'')+'>'+TLAB[t]+'</a>').join(''):'';sn.classList.toggle('hide',hub[2].length<2)};
-const show=()=>{let h=location.hash.slice(1);if(!TABS.includes(h))h='today';TABS.forEach(t=>document.getElementById('tab-'+t).classList.toggle('on',t===h));renderNav(h);window.scrollTo(0,0);if(h==='money')renderMoney();if(h==='projects')renderProjects();if(h==='quiz')renderQuizBest();if(h==='cheats')renderCheats();if(h==='siwes')renderApps();if(h==='review'){fcBuild();renderNotes()}if(h==='setup'){renderSetup();abRender()}if(h==='sheets')renderWB();if(h==='studio'){hcFill();renderDsList(dsOpen)}if(h==='jobs')renderJobs()};
+const show=()=>{let h=location.hash.slice(1);if(!TABS.includes(h))h='today';TABS.forEach(t=>document.getElementById('tab-'+t).classList.toggle('on',t===h));renderNav(h);window.scrollTo(0,0);if(h==='money')renderMoney();if(h==='projects')renderProjects();if(h==='quiz')renderQuizBest();if(h==='cheats')renderCheats();if(h==='siwes')renderApps();if(h==='review'){fcBuild();renderNotes()}if(h==='setup'){renderSetup();abRender()}if(h==='sheets')renderWB();if(h==='studio'){hcFill();renderDsList(dsOpen)}if(h==='today'){renderHubs();renderPath()}if(h==='jobs')renderJobs();if(h==='dash')renderDash();if(h==='port')renderPort()};
 addEventListener('hashchange',show);
 
 /* ---------- today ---------- */
@@ -743,7 +781,7 @@ document.getElementById('sSolved').textContent=Object.keys(S.chal).length;
 const usd=sum(E.filter(e=>e.date.startsWith(monthKey())&&e.cur==='USD').map(e=>e.amt));
 document.getElementById('sMoney').textContent='$'+usd.toLocaleString();
 document.getElementById('moneyBar').style.width=Math.min(100,usd/5)+'%';
-renderExtras();renderRank();if(typeof renderHubs==='function')renderHubs();
+renderExtras();renderRank();if(typeof renderHubs==='function')renderHubs();if(typeof renderPath==='function')renderPath();
 const h=new Date().getHours();document.getElementById('hello').textContent=(h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.')+(streak()?' You’re on a '+streak()+'-day streak.':' One lesson today starts your streak.');
 renderSyllabus()};
 document.getElementById('goLesson').onclick=()=>{openLesson(nextLesson().id);location.hash='learn';setTimeout(()=>document.getElementById('teach').click(),50)};
@@ -1605,7 +1643,7 @@ if(fn&&FHELP[fn])wbMsg(FHELP[fn][0]+'  ·  '+FHELP[fn][1]+(wbRefMode?'  ·  Clic
 
 /* toolbar */
 document.getElementById('wbTools').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
-({undo,b:()=>setFmt('b'),ngn:()=>setFmt('fm','ngn'),pct:()=>setFmt('fm','pct'),n2:()=>setFmt('fm','n2'),int:()=>setFmt('fm','int'),gen:()=>setFmt('fm',''),fill:fillDown,fillend:fillEnd,asc:()=>sortSel(1),desc:()=>sortSel(-1),chart:chartPanel,pivot:pivotPanel,clear:clearSel,health:()=>{location.hash='studio';setTimeout(()=>{document.getElementById('hcSheet').value=WBS.cur;runHealth()},50)}})[t]()});
+({undo,b:()=>setFmt('b'),ngn:()=>setFmt('fm','ngn'),pct:()=>setFmt('fm','pct'),n2:()=>setFmt('fm','n2'),int:()=>setFmt('fm','int'),gen:()=>setFmt('fm',''),fill:fillDown,fillend:fillEnd,asc:()=>sortSel(1),desc:()=>sortSel(-1),chart:chartPanel,pivot:pivotPanel,clear:clearSel,aiF:()=>aiFormulaPanel(),aiX:()=>aiExplainCell(),health:()=>{location.hash='studio';setTimeout(()=>{document.getElementById('hcSheet').value=WBS.cur;runHealth()},50)}})[t]()});
 document.getElementById('wbFilt').addEventListener('input',e=>{wbFilter={c:wbSel.ac,q:e.target.value.trim()};renderGridWB()});
 document.getElementById('wbNew').onclick=()=>{newSheet('Sheet');recalc();saveWB();wbSel={r1:1,c1:0,r2:1,c2:0,ar:1,ac:0};renderWB();g.focus()};
 
@@ -1961,6 +1999,131 @@ el.appendChild(r);const st=(S.jobs=S.jobs||{})[id]||{};r.querySelector('#jobRep'
 r.querySelector('#jobSend').onclick=async()=>{const txt=r.querySelector('#jobRep').value.trim();if(!txt)return;const d=dsStore()[ds[0]];const facts=d.qs.map(x=>x.q+' → '+qShow(qFromStore(x))).join('\n');const b=r.querySelector('#jobSend');b.disabled=true;
 const t=await ask(PROFILE+'\n\nRole-play. You are: '+j.client+'. Your request was: '+j.brief+'\nThe correct figures (for your judgement only, do not list them all back) are:\n'+facts+'\n\nThe student sent you this:\n'+txt+'\n\nFirst reply in 2 or 3 lines as the client, in a natural Nigerian business tone. Then a line "Coach feedback:" as a senior analyst: score out of 10, which numbers are right or wrong, what a client would find unclear, and a rewritten opening sentence. Under 230 words, plain text.',r.querySelector('#jobOut'),{o:{cache:false}});b.disabled=false;
 if(t){S.jobs[id]=Object.assign(S.jobs[id]||{},{sent:today()});touch(15);save()}};el.scrollIntoView({block:'start'})};
+
+/* ---------- extra jobs ---------- */
+JOBS.push(
+{id:'regional',title:'Branch performance review',client:'Regional manager, a supermarket group',theme:'sales',rows:600,level:'heavy',seed:4909,pay:'Typical analyst work in retail, FMCG and SIWES placements',
+brief:'I manage five branches and the head office wants a performance review by Friday. The export from our system is very messy: duplicates, wrong quantities, dates in all formats. Tell me total revenue, the best branch and the best month, and anything else that stands out.',
+deliver:'Write a short performance review for head office: the key numbers, one branch to praise, one to support, and what you would watch next month.'},
+{id:'promo',title:'Build a promo target list',client:'Marketing lead, a fashion brand',theme:'customers',rows:250,level:'light',seed:5010,pay:'Common gig: “clean my contact list and segment my customers”',
+brief:'We want to run a promo for our best customers by area. Our customer list has duplicates and messy phone numbers. How many real customers do we have, where do most live, and what does an average customer spend?',
+deliver:'Recommend which area to target first and what kind of offer, using the numbers.'});
+
+/* ---------- guided path on Home ---------- */
+const PATH=[
+['Turn on the free AI tutor','Paste a free Gemini key once. Then every lesson, hint and review works.',()=>aiReady(),'#setup'],
+['Do your first lesson','Press “Teach me”, answer the 2 quick questions, mark it done.',()=>Object.keys(S.lessons).length>=1,'lesson'],
+['Solve your first Excel drill','Use the built-in sheet under the question. No Excel needed.',()=>Object.keys(S.chal).some(k=>k.startsWith('excel-')),'#practice'],
+['Review 10 flashcards','Ten minutes a day makes formulas stick.',()=>(S.rev||0)>=10,'#review'],
+['Start a sheet from a template','Work → Sheets → Templates. Change the numbers and watch it update.',()=>WBS.sheets.length>=1,'#sheets'],
+['Make messy data and run a Health check','Work → Data Studio. See what real client data looks like.',()=>Object.keys(S.ds||{}).length>=1,'#studio'],
+['Clean one dataset completely','Answer every question on a messy dataset.',()=>Object.values(S.ds||{}).some(d=>d.qs.every((q,i)=>d.ok[i])),'#studio'],
+['Make a pivot table','In Sheets press “Pivot table”. It builds real SUMIFS formulas you can read.',()=>WBS.sheets.some(s=>/^Pivot_/i.test(s.name)),'#sheets'],
+['Add a chart','Select labels and numbers, then press “Chart”.',()=>WBS.sheets.some(s=>s.charts&&s.charts.length),'#sheets'],
+['Build a dashboard','Work → Dashboards. KPI cards and charts on one page you can send as a PDF.',()=>(WBS.dash||[]).some(d=>(d.cards||[]).length||(d.charts||[]).length),'#dash'],
+['Run your first SQL query','Practice → SQL lab, challenge 1.',()=>Object.keys(S.chal).some(k=>k.startsWith('sql-')),'#practice'],
+['Finish your first real job','Jobs → pick one, clean the data, answer the questions.',()=>Object.values(S.jobs||{}).some(j=>j.done),'#jobs'],
+['Send a report to the client','Write the report on the job page and get feedback.',()=>Object.values(S.jobs||{}).some(j=>j.sent),'#jobs'],
+['Pull real Nigeria data','Data Studio → World Bank data. Inflation, GDP, population and more.',()=>!!S.wbData,'#studio'],
+['Finish 10 lessons','Keep the daily habit going.',()=>Object.keys(S.lessons).length>=10,'#learn'],
+['Do a mock interview','Career → SIWES → Mock interview coach.',()=>(S.iv||0)>=1,'#siwes'],
+['Add 5 SIWES applications','Track every organisation you apply to.',()=>(S.apps||[]).length>=5,'#siwes'],
+['Build your portfolio page','Jobs → Portfolio page. Download it and put it on GitHub.',()=>!!S.portDone,'#port'],
+['Log your first income','Even $1 from clipping counts. Money → Log income.',()=>E.length>=1,'#money'],
+['Finish 3 real jobs','Three case studies is a real portfolio.',()=>Object.values(S.jobs||{}).filter(j=>j.done).length>=3,'#jobs']];
+const renderPath=()=>{const el=document.getElementById('pathCard');if(!el)return;const st=PATH.map(p=>{try{return!!p[2]()}catch(e){return false}});const done=st.filter(Boolean).length;const i=st.indexOf(false);
+el.innerHTML='';const top=document.createElement('div');
+if(i<0){top.innerHTML='<p class="muted">Your path</p><h2>All '+PATH.length+' steps done. You’re job-ready.</h2><p>Keep doing real jobs, apply widely, and pitch clients with your portfolio.</p>'}
+else{const p=PATH[i];top.innerHTML='<p class="muted">Your path · step '+(i+1)+' of '+PATH.length+' · '+done+' done</p><h2 style="margin-bottom:8px">'+esc(p[0])+'</h2><p>'+esc(p[1])+'</p>';const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Do this now';b.onclick=()=>{if(p[3]==='lesson')document.getElementById('goLesson').click();else location.hash=p[3].slice(1)};top.appendChild(b)}
+const m=document.createElement('div');m.className='meter';m.innerHTML='<i style="width:'+Math.round(done/PATH.length*100)+'%"></i>';
+const det=document.createElement('details');det.innerHTML='<summary>See all '+PATH.length+' steps</summary>';PATH.forEach((p,k)=>{const r=document.createElement('a');r.href=p[3]==='lesson'?'#learn':p[3];r.className='step'+(st[k]?' done':'');r.style.cssText='text-decoration:none;color:'+(st[k]?'var(--soft)':'var(--ink)');r.innerHTML='<span class="dot"></span><span>'+(k+1)+'. '+esc(p[0])+(st[k]?' <span class="ok">done</span>':'')+'</span>';det.appendChild(r)});
+el.append(top,m,det)};
+
+/* ---------- AI formula writer and explainer ---------- */
+const sheetHeaders=sh=>{try{return sheetFields(sh).map((h,i)=>CL(i)+'='+h).join(', ')}catch(e){return''}};
+const aiFormulaPanel=()=>{const sh=WBS.cur;const p=panel('<div class="card" style="margin-top:10px"><h3>AI: write a formula for me</h3><p class="muted">Say what you want in plain English. The AI writes the formula and explains it, so you learn it too.</p><textarea id="afIn" style="min-height:70px" placeholder="e.g. total revenue for Lekki orders paid by transfer"></textarea><div class="row" style="margin-top:8px"><button class="btn" type="button" id="afGo">Write formula</button><button class="btn ghost" type="button" id="afX">Close</button></div><div class="out" id="afOut"></div></div>');
+p.querySelector('#afX').onclick=()=>{p.textContent=''};p.querySelector('#afGo').onclick=async()=>{const q=p.querySelector('#afIn').value.trim();const out=p.querySelector('#afOut');out.classList.remove('err');if(!q)return;if(!aiReady()){offMsg(out);return}
+const nm=String(sh).toLowerCase();const N=shN(nm)+1;const others=['sales','branches'].concat(WBS.sheets.map(s=>s.name)).filter(x=>x.toLowerCase()!==nm);
+const prompt='Write ONE spreadsheet formula (Excel syntax) for this request: "'+q+'".\nThe current sheet is "'+sh+'", row 1 holds headers and data is in rows 2 to '+N+'. Columns: '+sheetHeaders(nm)+'.\nOther sheets you may reference as Name!A2:A10: '+others.slice(0,8).map(o=>o+' ('+sheetHeaders(o.toLowerCase()).slice(0,200)+')').join('; ')+'.\nUse exact ranges like C2:C'+N+' (not whole columns). Allowed functions: '+Object.keys(FN).join(', ')+'. Text criteria in double quotes. The selected cell is '+addr(wbSel.ar,wbSel.ac)+'.\nReturn JSON only: {"formula":"=...","explain":"2-4 short sentences in simple English on how it works"}';
+const b=p.querySelector('#afGo');b.disabled=true;out.textContent='Writing…';
+try{const d=await aiJson(prompt);let f=String(d&&d.formula||'').trim();if(!f)throw new Error('No formula came back. Try describing it differently.');if(f[0]!=='=')f='='+f;let ok=true,val='';const pd=FDEF;FDEF=nm;try{const v=fcalc(f);val=fshow(v)}catch(e){ok=false;val=e.message}finally{FDEF=pd}
+out.textContent='';const code=document.createElement('code');code.className='mono';code.style.cssText='display:block;color:var(--sky);font-size:16px;margin-bottom:8px;overflow-wrap:anywhere';code.textContent=f;
+const ex=document.createElement('p');ex.textContent=String(d.explain||'');const rs=document.createElement('p');rs.className=ok?'ok':'bad';rs.textContent=(ok?'Result here: ':'Check needed: ')+val;
+const ins=document.createElement('button');ins.type='button';ins.className='btn sky';ins.textContent='Put it in '+addr(wbSel.ar,wbSel.ac);ins.onclick=()=>{if(!curUser()){wbMsg('Make an editable copy or pick your own sheet first.',true);return}wbEdit={sheet:WBS.cur,r:wbSel.ar,c:wbSel.ac,orig:(curUser().cells[K(wbSel.ar,wbSel.ac)]||{}).i||''};fb.value=f;fb.focus();showHelp();wbMsg('Press Enter to save it, or edit it first.')};
+out.append(code,ex,rs,ins);S.calc=(S.calc||0)+1;save()}catch(e){out.classList.add('err');out.textContent=e.message}b.disabled=false}};
+const aiExplainCell=async()=>{const u=curUser(),nm=String(WBS.cur).toLowerCase();const cl=u&&u.cells[K(wbSel.ar,wbSel.ac)];const f=cl&&cl.i&&cl.i[0]==='='?cl.i:null;
+const p=panel('<div class="card" style="margin-top:10px"><h3>AI: explain '+addr(wbSel.ar,wbSel.ac)+'</h3><div class="out chat" id="axOut"></div><div class="row"><button class="btn ghost" type="button" id="axX">Close</button></div></div>');p.querySelector('#axX').onclick=()=>{p.textContent=''};
+if(!f){p.querySelector('#axOut').textContent='Click a cell that has a formula first (it starts with =).';return}const v=cval(nm,wbSel.ac,wbSel.ar);
+await ask(PROFILE+'\n\nExplain this spreadsheet formula step by step for a beginner: '+f+'\nSheet "'+WBS.cur+'" columns: '+sheetHeaders(nm)+'. Its current result is: '+(v&&v.e?v.e:fshow(v))+'.\nIf the result is an error, explain the cause and give the fixed formula. Then give one tip or a better alternative. Under 160 words, plain text.',p.querySelector('#axOut'),{o:{cache:false}})};
+
+/* ---------- dashboards ---------- */
+WBS.dash=WBS.dash||[];let dashCur=0;
+const allCharts=()=>{const out=[];WBS.sheets.forEach(s=>(s.charts||[]).forEach((c,i)=>out.push({sh:s.name,i,label:s.name+': '+(c.title||c.type+' '+c.rng)})));return out};
+const dashVal=(d,card)=>{const pd=FDEF;FDEF=String(d.base||'sales').toLowerCase();try{return fcalc(card.f)}catch(e){return{e:e.message}}finally{FDEF=pd}};
+const renderDash=()=>{WBS.dash=WBS.dash||[];const sel=document.getElementById('dbSel');sel.innerHTML=WBS.dash.length?WBS.dash.map((d,i)=>'<option value="'+i+'">'+esc(d.title||'Dashboard '+(i+1))+'</option>').join(''):'<option value="">(none yet)</option>';
+const ed=document.getElementById('dbEdit');if(!WBS.dash.length){ed.classList.add('hide');document.getElementById('dbView').innerHTML='<p class="muted">Make a dashboard to put your key numbers and charts on one page for a manager or client.</p>';return}
+ed.classList.remove('hide');dashCur=Math.min(dashCur,WBS.dash.length-1);sel.value=dashCur;const d=WBS.dash[dashCur];
+document.getElementById('dbTitle').value=d.title||'';document.getElementById('dbNotes').value=d.notes||'';
+document.getElementById('dbBase').innerHTML=['sales','branches'].concat(WBS.sheets.map(s=>s.name)).map(n=>'<option'+(n===d.base?' selected':'')+'>'+esc(n)+'</option>').join('');
+const ch=allCharts();document.getElementById('dbChart').innerHTML=ch.length?ch.map((c,i)=>'<option value="'+i+'">'+esc(c.label)+'</option>').join(''):'<option value="">(make a chart in Sheets first)</option>';
+const lst=document.getElementById('dbItems');lst.textContent='';(d.cards||[]).forEach((c,i)=>{const r=document.createElement('div');r.className='row';r.style.marginTop='4px';const s=document.createElement('span');s.className='muted';s.textContent='Card: '+c.label+' = '+c.f;const x=document.createElement('button');x.type='button';x.className='btn ghost';x.style.minHeight='32px';x.textContent='Remove';x.onclick=()=>{d.cards.splice(i,1);saveWB();renderDash()};r.append(s,x);lst.appendChild(r)});
+(d.charts||[]).forEach((c,i)=>{const r=document.createElement('div');r.className='row';r.style.marginTop='4px';const s=document.createElement('span');s.className='muted';s.textContent='Chart: '+c.sh+' · '+(c.title||c.rng);const x=document.createElement('button');x.type='button';x.className='btn ghost';x.style.minHeight='32px';x.textContent='Remove';x.onclick=()=>{d.charts.splice(i,1);saveWB();renderDash()};r.append(s,x);lst.appendChild(r)});
+drawDash(d)};
+const drawDash=d=>{const v=document.getElementById('dbView');let h='<div class="dbpage"><div class="dbhead"><div><h2 style="margin:0">'+esc(d.title||'Dashboard')+'</h2><p class="muted" style="margin:4px 0 0">Prepared '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'</p></div></div><div class="kpis">';
+(d.cards||[]).forEach(c=>{const val=dashVal(d,c);h+='<div class="kpi"><span>'+esc(c.label)+'</span><b class="'+(val&&val.e?'bad':'')+'">'+esc(val&&val.e?val.e.split(' ')[0]:fmtV(val,c.fm))+'</b></div>'});h+='</div><div class="grid">';
+(d.charts||[]).forEach(c=>{const s=shGet(c.sh);let svg='';try{svg=s?chartSVG(s,c):'<p class="bad">Sheet '+esc(c.sh)+' was deleted.</p>'}catch(e){svg='<p class="bad">'+esc(e.message)+'</p>'}h+='<div>'+svg+'</div>'});h+='</div>';
+if(d.notes)h+='<div class="dbnotes"><h3>Key findings</h3><p style="white-space:pre-wrap;max-width:none">'+esc(d.notes)+'</p></div>';v.innerHTML=h+'</div>'};
+document.getElementById('dbNew').onclick=()=>{WBS.dash=WBS.dash||[];WBS.dash.push({title:'Sales dashboard',base:WBS.sheets.length?WBS.sheets[WBS.sheets.length-1].name:'sales',cards:[],charts:[],notes:''});dashCur=WBS.dash.length-1;saveWB();renderDash();document.getElementById('dbTitle').focus()};
+document.getElementById('dbSel').onchange=e=>{dashCur=+e.target.value||0;renderDash()};
+const dbD=()=>WBS.dash[dashCur];
+document.getElementById('dbTitle').oninput=e=>{dbD().title=e.target.value.slice(0,80);saveWB();drawDash(dbD())};
+document.getElementById('dbNotes').oninput=e=>{dbD().notes=e.target.value.slice(0,3000);saveWB();drawDash(dbD())};
+document.getElementById('dbBase').onchange=e=>{dbD().base=e.target.value;saveWB();renderDash()};
+document.getElementById('dbAddCard').onclick=()=>{const l=document.getElementById('dbCL').value.trim(),f=document.getElementById('dbCF').value.trim(),fm=document.getElementById('dbCM').value;const msg=document.getElementById('dbMsg');msg.className='muted';
+if(!l||!f){msg.textContent='Give the card a name and a formula.';return}const d=dbD();const card={label:l.slice(0,40),f:f[0]==='='?f:'='+f,fm};const v=dashVal(d,card);if(v&&v.e){msg.className='bad';msg.textContent=v.e;return}
+d.cards=d.cards||[];d.cards.push(card);saveWB();document.getElementById('dbCL').value='';document.getElementById('dbCF').value='';msg.textContent='Added.';renderDash()};
+document.getElementById('dbAddChart').onclick=()=>{const ch=allCharts()[+document.getElementById('dbChart').value];if(!ch)return;const s=shGet(ch.sh);const c=Object.assign({sh:s.name},s.charts[ch.i]);const d=dbD();d.charts=d.charts||[];d.charts.push(c);saveWB();renderDash()};
+document.getElementById('dbDel').onclick=e=>{const b=e.currentTarget;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Click again to delete';setTimeout(()=>{b.dataset.arm='';b.textContent='Delete dashboard'},3000);return}WBS.dash.splice(dashCur,1);dashCur=0;saveWB();renderDash()};
+document.getElementById('dbAi').onclick=async()=>{const d=dbD();const facts=(d.cards||[]).map(c=>{const v=dashVal(d,c);return c.label+': '+(v&&v.e?'error':fmtV(v,c.fm))}).join('\n');const out=document.getElementById('dbMsg');out.className='muted';if(!aiReady()){offMsg(out);return}
+const b=document.getElementById('dbAi');b.disabled=true;out.textContent='Writing findings…';try{const t=await (sample?sample(PROFILE+'\n\nWrite 3 to 4 short key findings for a dashboard titled "'+(d.title||'')+'" using ONLY these numbers:\n'+facts+'\nEach finding one sentence with its number, then one recommendation line. Plain text, "- " bullets, no headings.',{cache:false}).then(r=>r.text):aiText([{role:'user',content:PROFILE+'\n\nWrite 3 to 4 short key findings for a dashboard titled "'+(d.title||'')+'" using ONLY these numbers:\n'+facts+'\nEach finding one sentence with its number, then one recommendation line. Plain text, "- " bullets, no headings.'}]));d.notes=clean(t);saveWB();renderDash();out.textContent='Findings added. Edit them to make them yours.'}catch(e){out.className='bad';out.textContent=e.message||'Couldn’t write findings.'}b.disabled=false};
+document.getElementById('dbPrint').onclick=()=>{document.body.classList.add('printing');setTimeout(()=>{try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('printing'),500)},50)};
+const DASHCSS='body{margin:0;background:#0a2540;color:#fff;font:16px/1.5 Arial,sans-serif;padding:24px}.dbpage{max-width:1100px;margin:0 auto}.muted{color:#c6d8ec;font-size:14px}h2{font-weight:300;font-size:34px}h3{margin:0 0 6px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}.kpi{background:#0f3157;border:1px solid #1f4a78;border-radius:12px;padding:14px}.kpi span{display:block;color:#c6d8ec;font-size:14px}.kpi b{display:block;font-size:30px;font-weight:300}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}.dbnotes{background:#0f3157;border:1px solid #1f4a78;border-radius:12px;padding:14px;margin-top:12px}.bad{color:#ffb3c6}';
+document.getElementById('dbHtml').onclick=()=>{const d=dbD();drawDash(d);const html='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(d.title||'Dashboard')+'</title><style>'+DASHCSS+'</style></head><body>'+document.getElementById('dbView').innerHTML+'</body></html>';download((d.title||'dashboard').replace(/[^A-Za-z0-9]+/g,'_')+'.html',html,'text/html');document.getElementById('dbMsg').textContent='Downloaded. Open it in any browser, or send it on WhatsApp or email.'};
+
+/* ---------- portfolio page ---------- */
+const renderPort=()=>{S.prof=S.prof||{};S.jobs=S.jobs||{};['pfName','pfHead','pfAbout','pfLinks'].forEach(id=>{const k={pfName:'name',pfHead:'head',pfAbout:'about',pfLinks:'links'}[id];document.getElementById(id).value=S.prof[k]||''});
+const list=document.getElementById('pfJobs');list.textContent='';const done=JOBS.filter(j=>S.jobs[j.id]&&(S.jobs[j.id].done||S.jobs[j.id].sent));
+if(!done.length){list.innerHTML='<p class="muted">Finish a real job first (Jobs → Real jobs). Each finished job becomes a case study here.</p>'}
+done.forEach(j=>{const st=S.jobs[j.id];const c=document.createElement('div');c.className='card';c.style.marginTop='10px';c.innerHTML='<h3>'+esc(j.title)+'</h3><p class="muted">'+esc(j.client)+(st.done?' · completed '+esc(st.done):'')+'</p>';
+const ta=document.createElement('textarea');ta.value=st.cs||'';ta.placeholder='Case study: the problem, what you did, the results (with numbers), and the tools you used.';ta.setAttribute('aria-label','Case study for '+j.title);ta.oninput=()=>{st.cs=ta.value.slice(0,3000);clearTimeout(noteT);noteT=setTimeout(save,700)};
+const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='AI: draft this case study';const out=document.createElement('div');out.className='out';
+b.onclick=async()=>{const ds=Object.entries(dsStore()).find(([n,d])=>d.job===j.id);const facts=ds?ds[1].qs.map(q=>q.q+' → '+qShow(qFromStore(q))).join('\n'):'';if(!aiReady()){offMsg(out);return}b.disabled=true;out.textContent='Writing…';
+try{const p=PROFILE+'\n\nWrite a short portfolio case study (110-160 words) in first person for this practice project. Be honest: say it is a practice project with realistic data. Sections on separate lines: Problem:, What I did:, Results:, Tools:. Client brief: '+j.brief+'\nKey results:\n'+facts+'\nTheir report to the client: '+(st.rep||'(none)')+'\nPlain text, no markdown.';
+const t=sample?(await sample(p,{cache:false})).text:await aiText([{role:'user',content:p}]);st.cs=clean(t);ta.value=st.cs;save();out.textContent=''}catch(e){out.textContent=e.message}b.disabled=false};
+c.append(ta,b,out);list.appendChild(c)})};
+['pfName','pfHead','pfAbout','pfLinks'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{S.prof=S.prof||{};S.prof[{pfName:'name',pfHead:'head',pfAbout:'about',pfLinks:'links'}[id]]=e.target.value.slice(0,1500);clearTimeout(noteT);noteT=setTimeout(save,700)}));
+const portHTML=()=>{const P=S.prof||{};const skills=MODS.filter(m=>{const ls=LESSONS.filter(l=>l.mi===MODS.indexOf(m));return ls.length&&ls.filter(l=>S.lessons[l.id]).length/ls.length>=0.3}).map(m=>m.n.replace('Level up: ',''));
+const base=['Excel and Google Sheets','Data cleaning','Pivot tables and dashboards','SQL','Python (pandas)','Statistics'];const sk=[...new Set(base.concat(skills))];
+const jobs=JOBS.filter(j=>S.jobs&&S.jobs[j.id]&&(S.jobs[j.id].done||S.jobs[j.id].sent));
+const links=String(P.links||'').split(/\s+/).filter(x=>/^https?:\/\//i.test(x)||/@/.test(x)).map(x=>/@/.test(x)&&!/^https?:/i.test(x)?'<a href="mailto:'+esc(x)+'">'+esc(x)+'</a>':'<a href="'+esc(x)+'">'+esc(x.replace(/^https?:\/\/(www\.)?/,''))+'</a>').join(' · ');
+return'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(P.name||'My portfolio')+' · Data analyst</title><style>body{margin:0;background:#0a2540;color:#fff;font:17px/1.6 Arial,sans-serif}main{max-width:860px;margin:0 auto;padding:48px 20px}h1{font-weight:300;font-size:44px;margin:0}h2{font-weight:300;font-size:28px;margin:40px 0 12px}.lead{color:#8fd3ff;font-size:20px;margin:6px 0 18px}p{color:#c6d8ec}a{color:#8fd3ff}.tags span{display:inline-block;background:#0f3157;border:1px solid #1f4a78;border-radius:999px;padding:4px 12px;margin:0 6px 8px 0;font-size:14px}.case{background:#0f3157;border:1px solid #1f4a78;border-radius:14px;padding:20px;margin-bottom:14px}.case h3{margin:0 0 4px}.case .who{color:#8fd3ff;font-size:14px;margin:0 0 10px}.case p{white-space:pre-wrap}</style></head><body><main><h1>'+esc(P.name||'Your Name')+'</h1><p class="lead">'+esc(P.head||'Data analyst · Excel, SQL, Python, statistics')+'</p><p>'+esc(P.about||'')+'</p><p>'+links+'</p><h2>Skills</h2><div class="tags">'+sk.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div><h2>Case studies</h2>'+
+(jobs.length?jobs.map(j=>'<div class="case"><h3>'+esc(j.title)+'</h3><p class="who">Practice project · '+esc(j.client)+'</p><p>'+esc(S.jobs[j.id].cs||'Cleaned a messy dataset and answered the client’s questions. Case study coming soon.')+'</p></div>').join(''):'<p>Case studies coming soon.</p>')+'<p style="margin-top:40px;font-size:14px">Built with Data Hub.</p></main></body></html>'};
+document.getElementById('pfPrev').onclick=()=>{const f=document.getElementById('pfFrame');f.classList.remove('hide');f.srcdoc=portHTML()};
+document.getElementById('pfDl').onclick=()=>{download('index.html',portHTML(),'text/html');S.portDone=today();touch(20);document.getElementById('pfMsg').textContent='Downloaded as index.html. To put it online free: on GitHub make a new public repo called portfolio, upload this file, then Settings → Pages → Deploy from main. Your link will be yourname.github.io/portfolio.'};
+
+/* ---------- World Bank data ---------- */
+const WBI=[['FP.CPI.TOTL.ZG','Inflation (consumer prices, annual %)'],['NY.GDP.MKTP.KD.ZG','GDP growth (annual %)'],['NY.GDP.PCAP.CD','GDP per person (US$)'],['PA.NUS.FCRF','Exchange rate (local currency per US$)'],['SP.POP.TOTL','Population'],['SL.UEM.TOTL.ZS','Unemployment (% of labour force)'],['IT.NET.USER.ZS','Internet users (% of population)'],['SE.PRM.ENRR','Primary school enrolment (% gross)'],['SH.DYN.MORT','Under-5 deaths per 1,000 births'],['EG.ELC.ACCS.ZS','Access to electricity (% of population)']];
+const WBC=[['NGA','Nigeria'],['GHA','Ghana'],['KEN','Kenya'],['ZAF','South Africa'],['EGY','Egypt'],['WLD','World']];
+document.getElementById('wbInd').innerHTML=WBI.map(x=>'<option value="'+x[0]+'">'+esc(x[1])+'</option>').join('');
+document.getElementById('wbCty').innerHTML=WBC.map((c,i)=>'<label class="step" style="border:0;min-height:36px;padding:4px 0;display:inline-flex;margin-right:12px"><input type="checkbox" value="'+c[0]+'"'+(i<3?' checked':'')+'><span>'+c[1]+'</span></label>').join('');
+document.getElementById('wbGo').onclick=async()=>{const out=document.getElementById('wbOut');out.classList.remove('err');const ind=document.getElementById('wbInd').value,lab=WBI.find(x=>x[0]===ind)[1];const cs=[...document.querySelectorAll('#wbCty input:checked')].map(x=>x.value);
+if(!cs.length){out.textContent='Pick at least one country.';return}const y1=+document.getElementById('wbY1').value||2000,y2=+document.getElementById('wbY2').value||2024;const b=document.getElementById('wbGo');b.disabled=true;out.textContent='Getting data from the World Bank…';
+try{const r=await fetch('https://api.worldbank.org/v2/country/'+cs.join(';')+'/indicator/'+ind+'?format=json&per_page=2000&date='+Math.min(y1,y2)+':'+Math.max(y1,y2));if(!r.ok)throw new Error('the World Bank answered '+r.status);const j=await r.json();const rows=Array.isArray(j)&&Array.isArray(j[1])?j[1]:[];if(!rows.length)throw new Error('no data came back for that choice');
+const names=cs.map(c=>(WBC.find(x=>x[0]===c)||[c,c])[1]);const by={};rows.forEach(x=>{const y=x.date,c=(x.countryiso3code||'').toUpperCase();(by[y]=by[y]||{})[c]=x.value});
+const years=Object.keys(by).sort();const aoa=[['year'].concat(names)].concat(years.map(y=>[y].concat(cs.map(c=>by[y][c]==null?'':Math.round(by[y][c]*1000)/1000))));
+const s=newSheet('wb_'+ind.split('.').slice(0,2).join('_').toLowerCase(),aoaCells(aoa));s.charts=[{rng:'A1:'+CL(names.length)+(aoa.length),type:'line',title:lab}];recalc();saveWB();S.wbData=today();touch(5);
+out.textContent='Made sheet “'+s.name+'” with '+(years.length)+' years of '+lab+' and a line chart. Blank cells mean the World Bank has no figure for that year.';const go=document.createElement('button');go.type='button';go.className='btn sky';go.style.marginLeft='8px';go.textContent='Open in Sheets';go.onclick=()=>{WBS.cur=s.name;location.hash='sheets'};out.appendChild(go);hcFill()}
+catch(e){out.classList.add('err');out.textContent='Couldn’t get it: '+(e.message==='Failed to fetch'?'no internet, or the World Bank site is busy. Try again.':e.message)}b.disabled=false};
 
 /* ---------- boot ---------- */
 recalc();xcRecalc();renderGrid();updateAiNote();
